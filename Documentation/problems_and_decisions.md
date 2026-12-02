@@ -2311,12 +2311,88 @@ The score combines null-space structure with cross-sample disagreement, so it ne
 
 **Two caveats, both real.** (a) This is measured against a mock with a known 10x spread contrast between hallucinating and clean regions; a real prior's contrast is unknown, so **re-measure once T2.2 lands**. (b) The first attempt at this measurement used a *spatially uniform* mock spread and produced a meaningless plateau at ~0.9 — with homogeneous noise `s_disagree` estimates the same constant in every region, carries no ranking signal, and the correlation then measures the mock rather than the score. The mock's spread must be heteroscedastic or the experiment is void. Recorded because the same trap applies to any future re-measurement.
 
-### Q4 — What experiment shows weighted recalibration beating the Mondrian backbone? [OPEN, owned by T1.4]
+### Q4 — What experiment shows weighted recalibration beating the Mondrian backbone? — **ANSWERED 26 November 2026 (D108): no experiment in this project's design can, and the one that could is specified below and will not be run here**
 D3 makes Mondrian the guaranteed backbone and D4 makes operator-distance weighted recalibration the headline contribution. But Mondrian is *exact* in the known-finite-operator regime and weighted CP is only approximate there (D6), so a reviewer will reasonably ask why the approximate method is the contribution. The background research reached the same conclusion independently, calling group-conditional CP "a serious competitor to the whole merger, and arguably the honest primary method."
 
 The answer exists and is defensible — weighting buys what Mondrian structurally cannot: (a) **thin groups**, where per-regime calibration data is too scarce for a stable threshold, exactly the high-acceleration regimes D10 warns about; and (b) **continuous operator change**, where there is no finite group to calibrate within. But neither case is currently an explicit line in the blueprint's experimental protocol (§16), which means the paper's headline method has no experiment that demonstrates its advantage over its own baseline. T1.4 must name that experiment: sweep calibration-set size per regime down to where Mondrian's thresholds become noisy and weighting wins, and include off-grid deployment operators that no group covers. Report both, not just the coverage curve.
 
-### Q5 — Scoop recheck — **done August 2026 (D30); standing, repeat at write-up**
+#### The answer, 26 November 2026 (D108)
+
+**Q4 asked for an experiment, and the ruling is that this project does not have one and could
+not have built one on the banks it has.** Closing it as "answered negatively by T1-C" would be
+wrong, and the reason is the sharper finding: **T1-C's design cannot rank arms at all.**
+
+**1. T1-C did not answer Q4 and could not have.** Its verdict is real — no validity claim and
+no efficiency claim on the stamped bank (D100), with the deployable operator-aware arms
+reaching the same-split matched control on all three limited-angle folds and **0 of 4**
+sparse-view. But D102 established why that is not Q4's answer: **each fold has exactly one
+deployment operator**, so every arm is a single threshold there and all of them lie on that
+fold's own area–coverage curve by construction. No arm *ranking* is available from this
+design, in either direction. A verdict about Tool 2's efficiency against Mondrian cannot come
+out of it.
+
+**2. Route (a), thin groups, is untested and was untestable here.** The intended advantage is
+that weighting borrows from neighbouring operators where a group's own calibration data is too
+thin for a stable threshold. On the stamped bank **every** group is thin in effective terms —
+design effects **47 to 186**, effective n **13 to 154 per operator** — and the measured T1-C
+failure was attributed to exactly that, a **within-operator** sample-size effect. So the
+donors are as thin as the recipients, and a thin-group advantage cannot be separated from the
+thin-group noise that is already the dominant term. **The experiment needs deliberately
+unequal group sizes**, with thin recipients and well-determined donors.
+
+**3. Route (b), continuous operator change, is now theoretically constrained.** This is the
+regime where Mondrian does not apply at all, so weighting is the only candidate — and it is
+also where TCC's **Theorem 3.1** (ICML 2026) binds: a label-free procedure required to be valid
+uniformly over every distribution with a fixed target marginal must return **near-vacuous**
+sets. Distance-weighted recalibration is label-free. The theorem does not say the method
+cannot work; it says **uniform** validity is unavailable without assuming a link between
+observable quantities and the unobservable label-conditional score law. So a Q4 experiment on
+this route has to **name the link it assumes** and give up uniform validity, rather than hope
+tuning will supply it.
+
+Our own measurement is consistent with the theorem's shape: on the stamped bank **the only arm
+valid at every fold is `max_quantile`, the trivially-safe one** — which is the near-vacuous
+outcome. State that as a consistency and not as a corollary; the two settings differ (per-region
+binary flagging under a known finite operator set, against label-free cross-space transfer),
+and Tool 2 never claimed uniform validity.
+
+#### What a design that could answer Q4 would need
+
+Three conditions, none of which the current grid meets:
+
+| | requirement | why the present banks fail it |
+|---|---|---|
+| i | **Several deployment operators per held-out fold** | one each, so every arm is one threshold and no ranking exists (D102) |
+| ii | **Deliberately unequal group sizes** — thin recipients, well-determined donors | every group is thin (design effect 47–186), so donor and recipient noise are the same term |
+| iii | **Off-grid deployment operators that no group covers**, with the assumed observable-to-score link stated in advance | the grid is a product of two knobs and every deployment operator is on it |
+
+**This project will not run it.** It is a new bank at minimum, the operator-aware layer is
+refuted on four independent fronts already (D89, D91, D100, D102), and a fifth test designed
+after four failures is not where the remaining time belongs. **Recorded as a specification so
+the next person does not have to rediscover the three conditions** — and so that "weighting was
+never given its fair test" is answerable with what a fair test would have required.
+
+**For the paper:** §6.3 reports the four refinements as measured negatives and should not claim
+Q4's experiment was run. The honest sentence is that **the comparison Q4 asks for needs a grid
+this study does not have**, stated beside the negatives rather than instead of them.
+
+### Q5 — Scoop recheck — **repeated 26 November 2026 (D104, Phase 3 gate); still standing, next instance at submission**
+
+**November 2026 repeat.** Four searches. **The targeted gap is still open** — nothing
+calibrates a conformal procedure at one acquisition operator, deploys at another and restores
+coverage. Two items change what the paper must do, both written up in the Phase 3 gate's §Q5:
+**TCC** (arXiv 2609.10737, Sep 2026), the closest mechanism match, which is not prior art
+(classification, input/sensor shift, operator never changed, guarantees *marginal* by its own
+statement) but whose **impossibility result for label-free valid correction supports Tool 2's
+measured failure**; and **sFRC** (arXiv 2603.04673, May 2026), a second published alternative
+label covering **CT sparse-view and subsampled MRI at patch granularity**, which makes the
+label's external-validation limit read *"a matching alternative exists and has not been run"*
+rather than *"none exists"*. The groups named below remain the ones to watch; Schniter/Ahmad's
+2511.13533 is confirmed to evaluate MRI to R=8 under exchangeability and still has not taken
+the step.
+
+**Original August 2026 entry follows.**
+
 The two "verified empty" cells (operator-shift-robust conformal coverage; flow-matching × conformal) were verified as of **mid-2026**, and the research documents explicitly flag that absence of evidence is not proof, naming VOILA (Fridovich-Keil), Schniter/Ahmad and Sulam as the groups to monitor monthly across cs.CV, eess.IV and stat.ME. D11 already mandates an early preprint for priority. The sweep has not been repeated since the research was written. Repeat it before further design work, and again at write-up.
 
 ### Q6 — Does `s_free` fire on detailed anatomy rather than on hallucination? [**ANSWERED on a development bank — D43**; standing until a reportable bank exists; owned by T1.1/T1.4]
@@ -2379,10 +2455,10 @@ _Not started. Owns Q4._ Carries four inherited instructions: operator grids spre
 See `T1.5_cross_track_integration.md`. _Week 1 sign-off delivered_ — D19–D24 close `Documentation/week1_kickoff.md` §G. Standing work: the shared interfaces (score bank, operator registry) and adjudication continue through the term.
 
 ### T1.6 — Analysis and course correction
-See `T1.6_analysis_and_course_correction.md`. **Phase 1 gate delivered** — `T1.6_analysis_and_course_correction.md`. Verdict: Phase 1 complete but for reproduced baselines (T2.6), blocked on solver integration (T2.2); feasibility demonstrated; no scope reduction warranted. Scoop recheck done (D30); novelty framing tightened (D31). Standing from here: owns Q5 and each subsequent phase gate.
+See `T1.6_analysis_and_course_correction.md`. **Three of four gates delivered.** *Phase 1 (Aug 2026)* — complete but for reproduced baselines (T2.6), blocked on solver integration (T2.2); feasibility demonstrated; no scope reduction; scoop recheck done (D30) and novelty framing tightened (D31). *Phase 2 (Oct 2026)* — central claim demonstrated in both modalities, secondary claim not and not possible from this prior; coverage claims survive the label's defects and detection claims do not. *Phase 3 (Nov 2026, D104)* — **all artefacts delivered and the phase's own result is negative:** the operator-aware layer is refuted or unsupported on the only bank that carries claims while the backbone is stamped at 9 of 9; a measured scope boundary rather than a generalisation, so §23's publication sequence is re-scoped and the narrowed cut is promoted to *the* method paper. Q5 repeated. *Phase 4's gate is due at submission* and carries Q5's next instance. Standing from here: owns Q5 and each remaining gate.
 
 ### T1.7 — Technical authoring
-_Not started._
+See `T1.7_manuscript_method_and_analysis.md` and `T1.7_preprint_draft.md`. **The narrowed preprint cut is drafted and self-contained** — every number is one Track 2 measured, each table labelled as development output under D-016. D77 puts Tools 2 and 3 and all detection claims out of this cut. **The Phase 3 gate promotes it from "the lesser version" to the method paper** (D104): the gap-versus-distance strand it leaves out has no stamped support, so the paper the blueprint planned cannot be written and this one can. **T1-E delivered 26 Nov (D105)** as §3.6 of the manuscript document — the circularity section and the evaluation caution, contribution (iv) in D-070's order, and the one Track 1 contribution that stands without the score being good. Three stale sections of the same document were corrected with it (§3.5 carried the clause D102 refuted; §4 listed two closed threats; §5's five remaining items are all delivered). Remaining: **T1-F**, the final cut, after the 28 November exam.
 
 ---
 
@@ -3863,7 +3939,7 @@ Sorting Track 1's results by which bank carries them:
 | result | bank | state |
 |---|---|---|
 | coverage fails under operator shift, graded | both | **holds** |
-| group-conditional calibration restores nominal | LIDC | **holds**, 9 of 9 operators, 0.892 to 0.905 |
+| group-conditional calibration restores nominal | LIDC | **holds**, 9 of 9 operators, 0.892 to 0.905 **as the mean over 13 patient splits** (0.795–0.856 on the registry split alone, 0 of 9 at nominal; per-draw sd 0.051) |
 | signed distance orders the gap, rho = +0.976 | face-prior | 8 pairs, 13-split means |
 | T1-A safety rule | LIDC | **REFUTED** (D89): pooled false-safe 0.361 [0.09, 0.67] against trivial 0.319 |
 | T1-B gap prediction | LIDC | reportable on **0 of 4** cells (D91); blocked entirely (D100) |
@@ -4113,3 +4189,978 @@ duplication and the 1-in-24 ceiling from the stored numbers rather than assertin
 **No run is requested.** The diagnostic this entry originally asked for had already been
 done — T2.11 §1e's 13-split table — which is recorded above as the correction. Nothing in
 D102 waits on Track 2, and nothing waits on a bank pass.
+
+---
+
+### D103 — A frozen declaration's justification was wrong by 8×, the declaration was right, and the banner's "merely unreviewed" sections were the ones carrying inversions (26 Nov)
+
+**No bank pass, no new run.** Everything here is off `ordered_pairs.csv` and
+`matched_control.csv` as delivered in `d94_results_for_angshuman.zip`, plus T2.11 §1e's
+published table and the repository's own documents. The face-prior bank was not consulted.
+
+#### 1. What prompted it
+
+D101's banner on `PROJECT_STATUS.md` said six sections were *inverted* and that §2, §4 and
+§7 were "still unreviewed". Reading them is what this entry is. **Stale and inverted are not
+the same thing, and only reading finds out which a section is** — on 24 Nov the same banner
+had written §3a and §3b off the same way, and both turned out to be inversions.
+
+| section | what it said | state |
+|---|---|---|
+| §4c | the surviving cross-domain claim includes "the distance ordering demonstrated where the distance is a genuine scalar" | **inverted.** That is the clause D102 refuted: arc ratio +0.8524 against the distance's −0.5046 |
+| §4d | weight sensitivity "established at 9 of 11 weightings" | **unlabelled face-prior number.** `random1d R2 → R8`, T2.9 §5. Never run on a stamped bank |
+| §5a | the M4Raw deadlock is "stuck, neither has moved in three weeks" | **resolved by D82**, which is in this log |
+| §5b | "CT is where the results are strongest anyway: ρ = +0.976, the Tool 2 win, the graded failure" | **two of three withdrawn** — by the run this section successfully argued for |
+| §7a | "Eight times now… five of the eight were Track 1's own" | **miscounted its own table** (six of eight), and was missing D102's instance |
+| §7c | four live risks | **three closed, one obsolete.** T3.6/T3.7 exist, the deadlock is resolved, the licence is settled, "nothing reportable" went with D82 |
+| §1 | T3.6 and T3.7 "do not exist" | **contradicted Appendix B of the same file**, which was corrected on 24 Nov and says they do |
+| §2 | Tool 2 is "the primary novel contribution" | kept, with a pointer: that is a statement about *ambition*. On the stamped bank Tool 1 is 9 of 9 and Tool 2 is 0 of 2 claims |
+| §3d, §4b, §6, §7b | — | **survived review unchanged** |
+
+#### 2. The measurement: `GAP_DEFINITION_SENSITIVITY`'s reason
+
+`GAP_DEFINITION` was declared in advance (D88) and the module justified naming it then:
+
+> On T2-A's bank the two differ by the matched-cell spread (0.892 to 0.905, so at most about
+> 0.013) against gaps reaching 0.5, so the choice should not change the verdict.
+
+`0.892 to 0.905` is **the 13-split mean**, and every T1-B and T1-C number is on the registry
+split. The two definitions differ by exactly `matched(b) − 0.90`, so:
+
+| estimator | offset range | max \|offset\| | one-signed? | share of the median gap |
+|---|---|---|---|---|
+| 13-split mean | −0.0080 to +0.0050 | 0.0080 | 7 of 9 negative | ~6% |
+| **registry split** | **−0.1052 to −0.0441** | **0.1052** | **9 of 9 negative** | **~55%** |
+
+**Eight times the quoted bound, and one-signed at every operator.** The docstring argued the
+choice was harmless *because the difference was small*; on the split the analyses actually ran
+on, it is not small.
+
+**The conclusion was already established, by this log, before I measured anything.** This is
+rule 7 again — *read the document that already has the data* — and it narrows what is left of
+this entry to a documentation defect. Three things were already recorded:
+
+- **D88 §(sensitivity) runs all four arm × definition combinations "every time"**, and D91
+  reports T1-B's verdict as the **same in all four**. The empirical question was answered.
+- **D88 recorded the prediction before the fit:** *"the registry arm and the across-split arm
+  will agree far more closely for the gap than they do for the level."* That is exactly what
+  the rank agreement below shows. A confirmed pre-registered prediction, not a discovery.
+- **D86 already had the magnitude:** Track 2's numbers put the registry displacement at a
+  median **−0.061** on transfer cells "and a comparable amount on matched ones". My measured
+  median matched offset is **0.0626**, which agrees — so the project held a number eight times
+  the docstring's bound and the docstring was never updated.
+
+**So the finding is narrow and it is real: a frozen module states a bound its own project had
+already measured to be eight times larger.** Not a measurement discovery. The reason survives
+being wrong only because the rank structure saves it, and that structure is recorded in D88,
+not in the docstring that needed it.
+
+The offset barely moves the *ranks*, so the two definitions order the 72 pairs almost
+identically — which is the confirmation of D88's prediction, now with the pair-level numbers:
+
+| | all 72 | within-family 36 | cross-family 36 |
+|---|---|---|---|
+| ρ(gap_matched, gap_nominal), registry split | +0.9945 | +0.9755 | +0.9951 |
+| ρ(gap_matched, gap_nominal), 13-split mean | +0.9975 | +0.9972 | +0.9892 |
+| largest shift in ρ(signed_distance, gap) | 0.0220 | 0.0497 | 0.0273 |
+
+No cell changes sign under either definition on either estimator. So `GAP_DEFINITION` stands
+and its *argument* is replaced — **a frozen choice whose justification was wrong while the
+choice itself was right.** Recording that distinction is the point; the alternative is to
+discover later that a declaration rests on an eight-fold arithmetic error and have to decide
+in a hurry whether the choice goes with it.
+
+**What I actually contributed here, stated plainly:** the correction to the docstring, the
+qualifier moving into code behind a test, and the pair-level rank numbers that D88 had
+predicted but not tabulated at this granularity. Not the conclusion, which D91 had, and not
+the displacement magnitude, which D86 had. The honest summary is that **a third reading of my
+own found the same registry-split confusion in a third place, and this time the project's own
+log had already corrected the arithmetic and nobody had carried it into the module.**
+
+#### 3. What this is NOT
+
+- **Not a result about the declared predictor.** `signed_distance` is the column the bank
+  ships; `GAP_PREDICTION_DISTANCE` is `null_space_growth`, which is **not in
+  `ordered_pairs.csv`**. Nothing here evaluates it.
+- **Not a new refutation.** The within-family ρ(signed_distance, gap) ≈ **−0.70** on both
+  estimators is the downhill-over-covers / uphill-under-covers asymmetry already listed in
+  `GAP_DECLARATION_KNEW`. It is not D102's finding again and must not be quoted as one.
+- **Not an eighth disagreement.** The operator-name → id mapping for §1e's table was verified
+  against `matched_control.csv`'s independent registry column at 9 of 9 operators *before*
+  anything was computed from it. Had it failed, every number above would be a different
+  operator's.
+- **Not a new empirical result at all.** See §2: D91 had the verdict, D88 had the prediction,
+  D86 had the magnitude. Anyone citing D103 as evidence that the gap definition does not
+  matter should cite **D91** instead, which tested it.
+
+#### 4. The qualifier is now in code, not only in prose
+
+The 24 Nov correction established that `0.892 to 0.905` must always carry "as the mean over 13
+patient splits". It was then applied to `PROJECT_STATUS.md` and nowhere else. Two frozen
+constants still quoted it bare — `BANK_RESULTS_ARE_NOT_INTERCHANGEABLE`, which is the constant
+that states *what survives*, and `GAP_DECLARATION_KNEW`. Both now carry both estimators, and
+`test_no_frozen_string_quotes_the_headline_bare` fails on any frozen string that mentions
+0.892 without naming an estimator. **This is the third place the registry-split/13-split
+confusion has appeared** (the others: D102 §2's "calibration defect", and this entry's §2), so
+the rule is now a test rather than a habit.
+
+**And it has to be a test, because the fingerprint cannot see either defect.** `as_dict()`
+stores amendments as `[date for date, _ in AMENDMENTS]` — dates only, no prose — and `#:`
+docstring comments are not in it at all. So **both of the things this entry corrects are
+invisible to `fingerprint()`**: a module whose stated reasoning is wrong by 8× fingerprints
+identically to one whose reasoning is right. That is the correct design — the fingerprint
+identifies the *configuration*, so that two result tables with the same stamp were produced
+under the same choices — but it means the stamp is no guarantee that the recorded *reasons*
+are sound, and nothing but a test will catch a reason that rots. Worth knowing before anyone
+treats a matching fingerprint as a clean bill of health.
+
+#### 5. Two counting errors of my own, in the same session
+
+`PROJECT_STATUS.md` §7a said "five of the eight were Track 1's own" where its own table shows
+six, and the memory ledger carried "six of the nine" where its table shows seven. Both are the
+ordinal D102 added a rule against — *check an ordinal before writing it* — broken twice more
+while writing the rule's enforcement. §7a now has an **owner column**, so the count is
+checkable against the table instead of asserted beside it. The fix is structural, because the
+rule by itself has now failed three times.
+
+#### 6. Status
+
+| item | state |
+|---|---|
+| `GAP_DEFINITION`, `GAP_DEFINITION_SENSITIVITY` | **unchanged.** Reason replaced, declaration kept |
+| 13-split qualifier | in `prereg`, enforced by test |
+| `PROJECT_STATUS.md` | every section now read against D85–D102; four sections survived unchanged |
+| Amendment | **21**, fingerprint `979a8dab4176` → `65e39284b403` |
+| Tests | **1,237 passing, 7 skipped**; 7 added, all recomputing from the stored table |
+| New run requested | **None**, of either partner |
+
+---
+
+### D104 — Phase 3 gate: the phase delivered every artefact and returned a negative, so §23's publication sequence is re-scoped and the narrowed cut becomes the paper (26 Nov)
+
+**No bank pass.** The gate is in `T1.6_analysis_and_course_correction.md`; this entry records
+the three things in it that are decisions rather than assessment. Q5's current instance is
+closed by it and **Q5 stays standing**, next at submission.
+
+#### 1. The verdict, and why it is not a scope reduction
+
+Every Phase 3 artefact exists — second-modality bank (twice, including the stamped one),
+weighted recalibration, gap curves in both modalities, ill-posedness scaling past interim —
+and Phase 4's two analytical items arrived early as well. **The phase's own result is
+negative:** on the only bank that carries claims, all four operator-aware refinements are
+unsupported, while the backbone under them is stamped at 9 of 9 operators. So Phase 3
+produced a **measured scope boundary** rather than a generalisation.
+
+No scope reduction is warranted, for the same reason as at the Phase 1 gate: the blueprint's
+risk register makes the appendix domain and stretch results cuttable first and neither is on
+the critical path. What changes is the *claim*, not the scope.
+
+**The clause-by-clause verdict on the central claim is now three different answers:** the
+guarantee fails and is restored — **holds, stamped**; in both modalities — **holds in the weak
+form only**, and the strong form is measured and fails; the gap is bounded by a computable
+operator distance — **the bound holds at 72 of 72 and the distance's ordering role does
+not.**
+
+**Track 3 and Track 1 reached that last negative independently, from opposite ends.** T3.6
+row 5: within a family the distance does not order the *score-law* shift (ρ −0.16 to +0.18 on
+66 of 72 pairs). D102: on the cross-family *threshold gap* a scalar read off the operator name
+beats it (+0.8524 against −0.5046, the distance backwards). Two tracks, two response
+variables, one answer — which is what makes "refuted" the right word and not "unfinished".
+
+#### 2. Ruling: the narrowed cut is promoted to the method paper
+
+§23 plans preprint (core) → primary paper (method + cross-modality + **gap-versus-distance**)
+→ separate analytical paper. **The primary paper as specified cannot be written**, because its
+third component has no support on a stamped bank. Ruling: the method paper is *the
+group-conditional backbone across two modalities, with a measured scope boundary on
+operator-aware refinement, and the bound as its theory.* `T1.7_preprint_draft.md` under D77 is
+already that paper and is promoted rather than treated as a reduced version. The **analytical
+paper is unaffected** — Theorem 1 is the one strand that landed as planned.
+
+This is the decision the gate exists to make, and it is better made now than discovered during
+T1-F.
+
+#### 3. Ruling: a standing scope limit changes wording, because a second alternative label exists
+
+The limit read: *"No external validation of the label. The one published alternative (Tivnan
+2024) disagrees at κ ≈ 0 and mostly flags background."* **sFRC** (Kc, Zeng, Soni, Badano;
+arXiv 2603.04673 v2, May 2026; **all four authors at the U.S. FDA**, CDRH, the work produced
+in the course of their official duties) performs Fourier Ring Correlation over patches scanned
+across output and reference, produces localised hallucination maps, and covers **CT
+sparse-view and subsampled MRI** — both of this project's modalities, both of its
+undersampling regimes, at the granularity the region grid uses. **It also positions itself
+explicitly against Tivnan's Hallucination Index**, the one alternative this project already
+cites, on the grounds that a distribution- or full-image metric *"may fail to capture locally
+confined hallucinations"*.
+
+**Ruling: the limit now reads "a matching alternative exists and has not been run."** That is
+narrower and less comfortable than the old wording, which is the reason to change it. Three
+facts travel with it, the third added from the PDF (D108): sFRC **requires a reference**, and
+the reference is itself a *fully-sampled analytic reconstruction* (FBP or iFFT), so it
+validates the *label* and does not compete with the *score*; its parameters need a tuning set
+with **annotated hallucinations**, so it carries a real annotation cost; and **the
+imaging-theory route to that threshold would make the check circular**, because it tunes on
+the same null-space reasoning our own criterion rests on. **If it is run, the threshold must
+come from expert annotation**, or the result is a consistency check and not external
+validation.
+
+**One genuine related-work find, from reading sFRC's own related work (D108).** It cites
+**Bhadra et al.** for *"a formal linear operator theory-based mathematical model to deduce
+hallucination maps"* built on the **SVD of the forward operator's system matrix** — which is
+the nearest published thing to this project's null-space decomposition, and we had not cited
+it. sFRC's objection to it is that *"developers may not have access to the system matrix"*.
+**That objection does not apply here:** a known linear/affine forward operator is a stated
+scope condition of this work, which is precisely the regime Bhadra et al. need and sFRC
+declines to assume. Add it to related work, and say why the objection does not bind.
+
+> **Cross-track contract, recorded and NOT requested.** Running sFRC against `err_free` on the
+> LIDC bank would be the project's first external validation of its label. It is a Track 2
+> Phase 4 option. Nothing is requested of either partner before 3 December; this is here so
+> the Phase 4 gate inherits it costed instead of rediscovering it.
+
+#### 4. The one finding that helps
+
+**TCC** (Doula, **ICML 2026**, PMLR 306; arXiv 2609.10737) is the closest mechanism match that
+exists — a conformal procedure that transports a calibration set across a shift — and it is
+**not prior art**: classification, input/sensor shift (CIFAR-100-C, SAR→RGB), the forward
+operator never changed, and its guarantees marginal by its own statement.
+
+What it gives us is better than the absence of a competitor. **Theorem 3.1 shows that a
+label-free procedure required to be valid uniformly over all distributions with a fixed target
+marginal must produce near-vacuous prediction sets**, so anything nontrivial has to assume a
+link between observable quantities and the unobservable label-conditional score distribution.
+Tool 2 is a label-free correction. Its measured failure on the stamped bank therefore has
+independent theoretical company, which is the difference between a tuning failure and a scope
+boundary. **Cite it in the limitations, not the related work.** Its weighted arm also reports
+**effective sample size**, the diagnostic §15.2 already lists.
+
+> **CORRECTED 26 Nov (D108), from the PDF.** Two statements above were taken from an abstract
+> rendering and were wrong: this is a **published ICML paper**, not a preprint, and **there is
+> no "fails below ESS 50%" threshold anywhere in it** — ESS% is a qualitative weight-stability
+> signal. What the paper does report over **328 configurations** is that transport-only
+> calibration under-covers by more than 1pp in **11 cases (3.4%)** and TCC-KS restores validity
+> in **all 11**, at 1.82× set inflation. Theorem 3.1's scope is also narrower than the first
+> paraphrase implied — see the Phase 3 gate's §Q5 for the statement and for the two gaps in
+> the analogy to Tool 2.
+
+#### 5. The risk the Phase 2 gate named has materialised, wider than stated
+
+Phase 2 wrote that the project might finish with no supportable claim that its own score beats
+a dispersion baseline, and named the DPS ablation as the one experiment that could change it.
+The ablation ran and did not. **And the risk was understated — it named detection, and the
+coverage axis went the same way:** safety rule refuted (D89), gap prediction 0 of 4 cells and
+then refuted on its own response variable (D91, D102), weighted recalibration with no validity
+and no efficiency claim (D100), distance ordering withdrawn (D102).
+
+**The risk that replaces it, recorded because a gate is where it belongs:** the one stamped
+claim is Tool 1, which is Mondrian calibration on a new partition — the contribution there is
+the demonstration and the measurement, not the estimator. So **Track 1 is at risk of finishing
+with no positive result of its own**, holding instead the negatives, the pre-registration
+machinery and the scope boundaries. That is a presentation problem, not a measurement one, and
+the answer is to write the boundary *as the result*: a pre-registered operator-shift benchmark
+on a stamped medical-prior bank on which four plausible refinements are each measured and each
+fails, with an impossibility result explaining why one of them must.
+
+#### 6. Status
+
+| item | state |
+|---|---|
+| Phase 3 gate | **Delivered**, `T1.6_analysis_and_course_correction.md` |
+| Q5 | repeated; **gap still open**; two new required citations; **stays standing**, next at submission |
+| §23 sequence | **re-scoped.** Narrowed cut promoted to the method paper; analytical paper unaffected |
+| Label external-validation limit | **reworded**: a matching alternative exists and has not been run |
+| Phase 4 entry | **met, and partly overshot** — T3.6/T3.7 written, ablations done, plan executing since 18 Nov |
+| Track 1 remaining | **T1-E** (local), **T1-F** (after 28 Nov), Phase 4 gate |
+| New run requested | **None**, of either partner |
+
+---
+
+### D105 — T1-E delivered: the circularity is a property of the prior, not of the decomposition, and the field's validation protocol is blind in exactly the regime it is most used in (26 Nov)
+
+**No bank pass and no new measurement.** Every number is Track 2's, from T2.11 §3 (T2-D) and
+T2.10 §6a, plus T2-C's `cos θ` on the full LIDC bank. The section is
+`T1.7_manuscript_method_and_analysis.md` **§3.6**, and it is contribution **(iv)** in D-070's
+order — the evaluation caution. Seven tests in `tests/test_protocol_replication.py`.
+
+#### 1. What the section establishes
+
+The exact identity `err_free² = s_free² + free_content² − 2·s_free·free_content·cos θ` means
+that **at `cos θ = 0` the criterion is `hypot(s_free, free_content)`** — the label is a
+function of the score. That is not a defect of this label; it follows from the decomposition
+plus a measured property of the bank. So the question was always *how far from zero `cos θ`
+is*, and the answer turns out to depend on the prior and not on the modality.
+
+| bank | prior | `cos θ` | spread AUROC | scale-only AUROC | margin |
+|---|---|---|---|---|---|
+| fastMRI knee | face | +0.073 | 0.932 | **0.978** | +0.046 to the control |
+| TotalSegmentator CT | face | +0.074 | 0.994 | **0.997** | +0.003 to the control |
+| M4Raw brain | BraTS | +0.596 | **0.937** | 0.895 | −0.042 to the spread |
+| TotalSegmentator CT | **LIDC (stamped)** | **+0.882** | **0.920** | 0.801 | −0.119 to the spread |
+
+**Two modalities per prior class, and the sign of the margin follows the class both times.**
+Under a mismatched prior the scale-only null — `‖P_N x̂‖`, carrying no posterior information
+whatsoever — beats the posterior spread at **9 of 9** operators on both face banks with
+intervals clear of zero, and on fastMRI that is against the literature's own full-image
+spread. Under a matched prior the spread is ahead (7 of 9 on M4Raw; the control matches at
+**0 of 9** on the stamped bank).
+
+#### 2. The reading that matters for the paper: the margin, not the level
+
+The null still reaches **0.895** and **0.801** AUROC with no posterior information. So what
+the posterior contributes is **0.042** and **0.119**, not the 0.937 and 0.920 a paper would
+quote. A reported AUROC near 1 on this protocol is consistent with a map that carries no
+uncertainty at all, and nothing in the protocol lets a reader tell the two cases apart.
+
+**The actionable fix is three extra columns:** run a scale-only null in the same pass, report
+the margin over it rather than the level, and report `cos θ` or an equivalent alignment
+measure so the regime is visible.
+
+#### 3. Two checks that the identity is the mechanism rather than a story told afterwards
+
+Both were available from the algebra before the numbers were read, and both hold.
+
+- The identity says that at `cos θ ≈ 0` the error **is** the null-space magnitude, so the
+  measured component should carry nothing. Measured: `s_free` at 0.978 and 0.997 while
+  `s_range` (brightness) is **below chance** at 0.427 and 0.371.
+- On M4Raw the control's deficit is largest at the two R2 one-dimensional masks (−0.165 at
+  `random1d` R2, −0.105 at `equispaced1d` R2) — the operators with the **least null space for
+  a scale to live in**.
+
+#### 4. The statistic deliberately not computed
+
+A rank correlation between `cos θ` and the margin across the four banks is the obvious next
+move and it would be worthless: four banks, with modality, substrate, prior, region count and
+test-patient count all moving together. **A rank statistic on four objects has almost no
+resolution** — D102 reported one that turned out to be its own null's attainable maximum on
+six pairs drawn from four operators. The claim is written as a 2×2 with a measured mediator,
+and a test asserts the refusal stays in the text and flags it for revisiting if a fifth bank
+lands.
+
+#### 5. What it is not, stated in the section
+
+- **Not a detection result, and weakening the circularity did not produce one.** The identity
+  does weaken on a matched prior (Spearman 0.991 → 0.486 on CT, 0.97 → 0.65 on MRI), which is
+  what makes the *label* interpretable there. The *score* still fails: under the direction
+  label it beats the anatomy control at **1 of 8** operators on M4Raw and **0 of 9** on CT.
+  **Circularity and detection are two separate failures and fixing the first did not fix the
+  second.** A test pins that sentence, because this is the section most likely to be misread
+  as a rescue.
+- **Not a claim that the posterior spread is useless.** On a matched prior it wins. The claim
+  is about what the protocol *demonstrates*.
+
+#### 6. The limits, and the one that binds
+
+1. **The literature's own quantity — the full-image pixelwise spread — has not been run on the
+   stamped bank.** Only fastMRI and M4Raw have regenerated draws; the other rows substitute
+   `s_disagree`, the same spread measured in the null space. The substitution is validated
+   where both exist: on M4Raw they agree within **0.008 AUROC**. This is the largest limit on
+   the headline row and it is stated there.
+2. **Two of four rows are face-prior banks that carry no claims.** The argument for the caution
+   surviving that: it is indexed on `cos θ`, a *measured property*, not on the bank's identity,
+   and it concerns an evaluation protocol's discriminative power rather than coverage or
+   detection — the two claims a stamp gates. Recorded **as an argument**, with the fallback
+   beside it: the two medical rows alone support "the protocol separates when the prior is
+   matched", and the stamped row alone is the strongest single cell.
+3. **The two CT rows are not a fully controlled prior contrast** — same substrate, same 51
+   subjects, same nine operators, but 117,504 against 183,600 regions. Flagged, not explained.
+4. **15 test patients** on M4Raw, and **one solver family** (DDNM) carries every row.
+5. **The stamped bank's per-operator table is not published.** The "0 of 9 matched" count is
+   Track 2's, from the T2.11 hand-off, and is attributed as such. Its per-operator differences
+   and intervals are the one piece of data the section still wants. **Not requested** —
+   nothing is asked of either partner before 3 December — and the section reads correctly
+   without them.
+
+#### 7. Three stale sections of the same document, found while writing into it
+
+- **§3.5** stated the cross-domain claim as *"with the ordering by distance demonstrated where
+  the distance is a genuine scalar"* — the clause D102 refuted, the same wording
+  `PROJECT_STATUS.md` §4c carried. Struck, with both tracks' numbers.
+- **§4**, threats to validity, had *"the prior is not a medical prior"* (closed by D79/D80/D82)
+  and *"no external validation of the criterion"* (sFRC exists, D104) as live threats, and
+  recorded the DPS ablation as the open question it no longer is.
+- **§5**, what remains before submission, listed five items **all of which have been
+  delivered**. What they returned is now the paper's content.
+
+#### 8. Status
+
+| item | state |
+|---|---|
+| T1-E | **DELIVERED.** `T1.7_manuscript_method_and_analysis.md` §3.6 |
+| Pre-registration | satisfied: `CIRCULARITY_CONTROL`, `CIRCULARITY_CONTROL_CONCURRENT`, both frozen before any number was read, and Track 2 ran the control in the same pass |
+| Tests | 7 added, **1,244 passing, 7 skipped** — the identity and all four margins recomputed, not asserted |
+| Track 1 remaining | **T1-F** (after 28 Nov) and the Phase 4 gate. Nothing else |
+| New run requested | **None**, of either partner |
+
+---
+
+### D106 — T1-F cut: every headline number moves to a bank that carries claims, the abstract's distance claim is withdrawn, and the public README is rewritten for a reader who is not on this project (26 Nov)
+
+**No bank pass, no new measurement.** Every number is one Track 2 or Track 3 already
+reported. What changed is **which bank the paper quotes** and **which direction its
+operator-aware section points**.
+
+#### 1. The thing that had to be fixed first
+
+The preprint's **abstract** read: *"the coverage gap is **ordered by a signed operator
+distance computable from the two forward operators alone** … rank correlation +0.976 on CT."*
+
+That is 8 pairs of 13-split means on the **face-prior bank, which carries no claims**, and the
+ordering is **refuted** on the stamped bank (D101, D102). It was the paper's third headline
+claim, in its abstract, in a **public** repository. Withdrawn, with a line in §6.3 saying it
+should not be cited *including from our own preprints* — because it has been written down in
+this repository since D77 and anyone who read the draft read that sentence.
+
+The same sweep moved every other magnitude: the abstract's CT figures (0.890→0.693,
+0.902–0.923) and MRI figures (0.884–0.901) were all face-prior. The stamped numbers are
+**stronger**, which is the part worth noticing — a mismatched prior *understates* the problem.
+
+| was (face-prior) | now (stamped) |
+|---|---|
+| CT naive 0.890 → 0.693 as views thin | **36 of 72 ordered pairs below nominal, 22 below 0.80, worst 0.377** — and the certificate reading: the worst cell **catches 26.9% where it promises 90%** |
+| CT group-conditional 0.902–0.923 | **0.892–0.905 at all nine, as the mean over 13 patient splits**, within 0.008 of nominal, per-draw sd **0.051** reported beside it |
+| MRI naive, 10–13 of 13 splits | **0.000 to 0.159**, below nominal on 13 of 13 |
+| MRI group-conditional 0.884–0.901 | **0.80–0.91** |
+
+#### 2. §6.3 inverted: from the headline positive to the headline negative
+
+It was *"The gap is ordered by operator distance on CT, and only weakly on MRI."* It is now
+*"Operator identity is usable; operator distance, on this evidence, is not"* — a table of four
+refinements, each with the baseline it was required to beat, each failing, plus Track 3's
+independent verdict from the score-law side.
+
+**Written to be readable as evidence rather than as absence**, which is the whole difficulty
+with a paper whose three main findings are negative. Three things do that work: every
+refinement was frozen in a configuration recorded in the repository *before* the evaluation
+bank finished running, with a fingerprint; the baselines were named in advance; and the
+published impossibility result for label-free valid correction is cited in §7 as support,
+which turns "our weighting did not work" into "this class of correction may not be fixable by
+tuning".
+
+It also states its own boundary: the grid varies views and arc as a product, so no subset
+isolates the geometric distance from both trivial scalars, and on the one subset where both
+are constant the distance is a **rank duplicate** of the arc (ρ = +1.0000). The grid that would
+separate them is specified and **not built**, and the paper says what it would have to show.
+
+#### 3. The rest of the cut
+
+- **§6.4** gains T1-E's four-bank table and becomes the paper's one standalone contribution —
+  it does not depend on our score being good. Carries its own largest limitation in place: the
+  literature's full-image spread has **not** been run on the stamped bank.
+- **§6.5** goes from *"The result does not depend on the component weighting"* to **"Weight
+  sensitivity is unmeasured on any bank that may be quoted."**
+- **§0** rewritten: Tool 3 is no longer excluded because "T3.6 does not exist" — it exists and
+  the bound holds **72 of 72** — but because §23 gives it its own paper, which D104 leaves
+  intact. A third title option is offered: *What operator shift breaks in conformal
+  reconstruction certificates, and what it does not break.*
+- **§7** limitations replaced: the two closed gates removed, and five live ones added
+  including the per-draw spread, the single grid, and the unrun alternative criterion.
+- **Before submission** now says **no blockers remain** — what is left is writing.
+- A **revision log** sits at the top of the document. A paper draft has to read clean, so the
+  body is rewritten rather than struck through, and the log carries the audit trail instead.
+
+#### 4. The README, which is public and was not written for a stranger
+
+`gh repo view` reports the repository as **PUBLIC**, under `Angshuman1211/CALIBER` — the
+`Ganglet/CALIBER` remote redirects to it. The memory note describing it as private was wrong.
+So the README is an outward-facing artefact, and it was carrying withdrawn claims where anyone
+could read them.
+
+Rewritten end to end. What was wrong with it, beyond staleness:
+
+- It opened by announcing itself as *"the shared repository for all three tracks"* and then
+  explained the track split, the blueprint's section numbers, and the two independent
+  numbering axes. **A stranger does not have a stake in who owns which task.**
+- It carried a **thirty-row documentation table** listing every per-week record with its owner,
+  one row of which ran to a paragraph of embedded results.
+- Three per-track task tables, a four-phase timeline table, and a numbering warning about `D12`
+  versus `D-012`.
+- Stale or withdrawn content on display: `D1…D82` for a log at D105, **1,001 tests** for a
+  suite at 1,244, *"the first CT bank"*, *"Development banks only: the prior is a face model"*
+  (closed by D79/D80/D82), ρ = +0.976 with no bank named, Tool 2 *"valid but no better than
+  the conservative fallback"*, and Phase 4 as *"Not started"* while it was executing.
+
+The replacement leads with the question, states the five findings with the negatives among
+them, puts the scope limits **before** the quick start rather than after, and reduces the
+documentation section to **four entry points** with a note that the log is authoritative where
+documents disagree. The three workstreams are mentioned once, at the end, as development
+organisation.
+
+#### 5. Repository description set
+
+Set via `gh repo edit` (322 characters): the failure, the fix at 9 of 9, four refinements each
+refuted, and the evaluation caution. Public, and reversible.
+
+#### 6. Status
+
+| item | state |
+|---|---|
+| T1-F | **DELIVERED.** `T1.7_preprint_draft.md`, revision log at the top |
+| Withdrawn abstract claim | removed, with an explicit do-not-cite line in §6.3 |
+| Every headline number | on a bank that carries the claim being made |
+| README | rewritten for a reader outside the project; no documentation table |
+| Repository description | set |
+| Tests | **1,244 passing, 7 skipped** |
+| Track 1 remaining | **the Phase 4 gate, at submission**, carrying Q5's next instance. Nothing else |
+| New run requested | **None**, of either partner |
+
+---
+
+### D107 — Three result figures generated from the delivered CSVs, the Apache appendix filled in, and the attribution record split into a legal file and a prose one (26 Nov)
+
+**No bank pass.** The figures are drawn from `ordered_pairs.csv` and `matched_control.csv` as
+delivered, plus T2.11 §3a's and T2.10 §6a's published tables. Every value in them was checked
+against the documented figure before it was plotted.
+
+#### 1. The figures, and the one check that matters
+
+`Documentation/figures/`, six SVG files — three figures × light and dark, embedded with `<picture>` so
+the right one is served on either GitHub theme. No raster, no build step, no dependency: the
+generator writes SVG markup directly, because `matplotlib` does not import under this
+project's Python (a NumPy 2.x ABI mismatch, unrelated to anything here).
+
+| figure | form | what it carries |
+|---|---|---|
+| **The failure and the fix** | strip plot, 9 deployment operators × 8 calibration sources | all 72 ordered pairs against nominal, with the group-conditional arm on the same axis |
+| **The certificate reading** | single bar against a target marker | 26.9% caught where 90% is promised |
+| **The evaluation caution** | diverging bars, zero baseline | posterior spread minus the scale-only null, four banks, ordered by `cos θ` |
+
+**The check:** recomputing the strip plot's inputs from the CSV reproduces the documented
+figures exactly — **36 of 72** below nominal, **22** below 0.80, worst **0.377** at
+limited-angle 90° → sparse-view 120. A figure that disagreed with the prose would have meant
+one of them was wrong; this one agrees.
+
+> **Caught before it shipped:** the figures were first written to `docs/figures/`, and
+> `.gitignore` line 114 ignores `docs/` wholesale ("course/planning docs kept locally"). They
+> would never have been committed, and every `<img>` in a **public** README would have 404'd.
+> `git check-ignore` is the check; it is worth running on any new directory a committed
+> document links into.
+
+**One thing the figure shows that the prose had not.** Ordering rows by the physical
+acquisition axis makes sparse-view 120's anomaly visible at a glance — **all eight** of its
+transfers fail, more than any other operator including the most aggressive — which is a
+picture of exactly why the gap is not ordered by operator distance. The caption says so and
+points at finding 3 rather than leaving the reader to notice.
+
+#### 2. What was deliberately *not* drawn
+
+**The four refinements are left as a table.** They are a false-safe rate, an out-of-sample MAE
+difference, a validity count and a rank correlation; putting them on one axis would be a
+dual-axis chart in all but name. A table is the honest form for heterogeneous quantities.
+
+**No trend line on the four-bank figure**, and the caption says no trend is fitted. Four
+banks, with modality, substrate, prior and region count all moving together — the figure
+displays a 2 × 2 with a measured mediator, and a reader who draws a line through four points
+is doing what D102 was logged for.
+
+Palette and marks follow a published data-visualisation method rather than taste; both the
+light and dark palettes were run through its colour-blindness and contrast validator and pass
+every check on both surfaces. Each figure carries `<title>` and `<desc>` for screen readers,
+and each has a visible caption in the README.
+
+#### 3. The licence was carrying the Apache template
+
+`LICENSE` still ended with the appendix's `Copyright [yyyy] [name of copyright owner]`. That
+block *is* a template and is often shipped verbatim, but Apache's own instruction is to
+replace the bracketed fields, and a reader seeing brackets reads "unfinished". Filled in with
+the year and the three authors, taken from the repository's own commit metadata. `NOTICE` had
+no copyright line of its own and now does; `pyproject.toml` had no `authors` field and now
+does.
+
+**`NOTICE` was otherwise already complete and correct** — the adapted file, the four datasets
+with their licences and required citations, and the statement that no weights and no data are
+distributed. It did not need rewriting, only a copyright line and a pointer.
+
+#### 4. Two attribution documents, because they do different jobs
+
+- **`NOTICE`** is the legal record: the licences, the required citations, the adapted source
+  file. It governs where the two disagree, and it says so.
+- **`ACKNOWLEDGEMENTS.md`** credits the same work in prose and adds what carries no licence
+  obligation — the solvers, the conformal-prediction literature the backbone rests on, the
+  software stack, and the two independently published papers that shaped what this work
+  claims (TCC's impossibility result, which supports one of our negatives, and sFRC, which is
+  the external criterion we name as available and have not run).
+- **`CITATION.cff`** gives GitHub's "Cite this repository" button real metadata. The
+  given/family split for two of the three names is a guess from commit metadata, and the file
+  says so in a comment rather than silently asserting it — misattributing a real person's name
+  is not the kind of placeholder to leave quiet.
+
+The acknowledgements close on the thing worth saying out loud: this project trains nothing and
+collects nothing, so the machinery is almost entirely other people's, and its own contribution
+is the measurement.
+
+#### 5. Status
+
+| item | state |
+|---|---|
+| Figures | **3 × light/dark SVG** in `Documentation/figures/`, embedded with `<picture>`, palettes validated |
+| Figure data | recomputed from the delivered CSVs; reproduces 36 of 72, 22 below 0.80, worst 0.377 |
+| `LICENSE` | Apache appendix filled with year and authors |
+| `NOTICE` | copyright line added; otherwise unchanged and already correct |
+| `ACKNOWLEDGEMENTS.md`, `CITATION.cff` | **new** |
+| `pyproject.toml` | `authors` added |
+| README | figures, a pipeline diagram, and links to all four attribution files |
+| New run requested | **None**, of either partner |
+
+---
+
+### D108 — Both new citations read from their PDFs, which corrected three recorded facts; a published relative of our own decomposition surfaced; and Q4 is answered by specifying the experiment rather than by running it (26 Nov)
+
+**No bank pass.** Two PDFs fetched and read, and one open question ruled on. The Q6 re-run
+that was also on the list **cannot be done here** — see §4.
+
+#### 1. TCC, read in full: a published ICML paper, and two of my records were wrong
+
+| recorded | actual |
+|---|---|
+| "arXiv 2609.10737, Sep 2026" | **ICML 2026**, Proceedings of the 43rd ICML, Seoul; **PMLR 306**. A published paper, not a preprint |
+| "its weighted arm fails below **ESS 50%**" | **No such threshold exists in the paper.** `ESS% = 100·(Σw)²/(N·Σw²)` is a qualitative weight-stability signal; the guidance is "TCC-KS when validity is paramount, weighted-TCC when ESS is sufficiently high" |
+| *"the guarantees remain marginal rather than conditional or group-specific"* | a summary's paraphrase. The paper's own sentence: *"As in standard conformal prediction, our guarantees are marginal; group- or stratified-coverage objectives can be incorporated with standard techniques, while stronger conditional guarantees remain complementary."* |
+
+**Both errors came from the same place** — an alphaXiv rendering read in place of the paper —
+and both were written into a decision entry, a gate, and the memory before anyone checked. The
+fabricated ESS threshold is the worse of the two, because it is the kind of specific number
+that reads as having been verified.
+
+**What the paper actually reports**, now quotable: over **328 configurations**, transport-only
+calibration under-covers by more than 1 percentage point in **11 cases (3.4%)**; TCC-KS
+restores valid coverage in **all 11**, at a mean **1.82×** set-size inflation.
+
+**Theorem 3.1 in full**, since we lean on it. For set-valued classification with `|Y| ≥ 2`:
+any procedure given labelled *transported* calibration data and unlabelled target inputs,
+**required to satisfy marginal coverage uniformly over every distribution with a fixed target
+marginal**, must satisfy `sup_P E[|Γ(X)|] ≥ (1−α)|Y|` — near-vacuous sets. The authors'
+implication: anything nontrivial *"must assume some relationship between observable quantities
+… and the unobservable true-label score distribution."*
+
+**Our result has the theorem's shape, and that is a consistency, not a corollary.** On the
+stamped bank the only arm valid at every fold is `max_quantile`, the trivially-safe one — the
+near-vacuous outcome. **Two gaps belong in the sentence every time it is written:** our setting
+is per-region binary flagging under a *known finite* operator set rather than label-free
+cross-space transfer, and the theorem binds procedures required to be valid *uniformly over
+all P*, which Tool 2 never claimed.
+
+#### 2. sFRC, read in full: a federal publication, and the circularity trap in using it
+
+All four authors are at the **U.S. FDA**, Center for Devices and Radiological Health, and the
+paper records that it was produced by federal employees in the course of their official
+duties. That makes it a regulatory-body publication rather than a regulatory-adjacent one.
+
+Three operational facts the abstract did not give:
+
+- **The reference is itself a reconstruction** — *"obtained using a fully sampled acquisition
+  - restored using analytical methods (like Filtered Backprojection (FBP) or inverse Fast
+  Fourier Transform (iFFT))"*.
+- **Algorithm 1 requires a tuning set with annotated hallucinations**: patch size, an FRC
+  threshold `Y` set from the imaging system's resolving power (~0.5 CT, ~0.75 MR), and a
+  hallucination threshold `x_h` from ROIs *"confirmed by experts to be hallucinated or by
+  imaging-theory-based limiting conditions"*.
+- **It positions itself explicitly against Tivnan's Hallucination Index**, the one alternative
+  this project already cites, on the grounds that a full-image metric misses locally confined
+  hallucinations.
+
+**The trap, and it is the one this project keeps walking into.** `x_h` may be set from
+imaging-theory hallucination maps — which here would mean tuning the "external" check on the
+**same null-space reasoning our own criterion is built from**. That is §6.4's circularity in
+different clothes. **Ruling: if sFRC is run, `x_h` comes from expert annotation, or the
+result is reported as a consistency check and not as external validation.**
+
+#### 3. One genuine related-work find, from sFRC's own related work
+
+sFRC cites **Bhadra et al.** for *"a formal linear operator theory-based mathematical model to
+deduce hallucination maps"* built on the **SVD of the forward operator's system matrix**. That
+is the **nearest published relative of this project's null-space decomposition**, and we had
+not cited it — through three scoop rechecks.
+
+sFRC's objection to it is that *"developers may not have access to the system matrix"*. **That
+objection does not bind here:** a known linear/affine forward operator is a stated scope
+condition of this work. So Bhadra et al. is the regime we are in, and sFRC is the method for
+the regime we explicitly excluded. Both belong in related work, with that distinction stated.
+
+**Why three sweeps missed it:** every search was for *conformal* × operator shift. Bhadra et
+al. is not conformal, so no query reached it, and it took reading a competitor's related-work
+section to surface. **Add a non-conformal arm to Q5's next sweep** — hallucination maps from
+operator theory, regardless of whether they carry a coverage guarantee.
+
+#### 4. The Q6 re-run is not available here
+
+Q6's empirical half was to be re-run on a reportable bank, and the entry calls it one command.
+**It is one command on a bank this machine does not have.** `banks/` holds a manifest and the
+local `runs/` are phantom and demo banks; every stamped bank is on Track 2's disk. So Q6 is a
+**bank-pass request, not local work**, and nothing is requested before 3 December. Listing it
+as cheap was my error and is corrected here rather than quietly dropped.
+
+#### 5. Q4 answered — by specifying the experiment, not by running it
+
+Full ruling at Q4. In short: **T1-C did not answer Q4 and could not have**, because each fold
+has one deployment operator, so every arm is a single threshold there and no efficiency
+ranking exists in the design (D102). Route (a), thin groups, is untestable on banks where
+*every* group is thin (design effects 47–186, effective n 13–154), so donor and recipient
+noise are the same term. Route (b), continuous operator change, is where Theorem 3.1 binds
+hardest.
+
+A design that could answer it needs three things the present grid lacks: **several deployment
+operators per fold**, **deliberately unequal group sizes**, and **off-grid deployment
+operators with the assumed observable-to-score link named in advance**. **This project will
+not run it** — the operator-aware layer is refuted on four independent fronts already, and a
+fifth test designed after four failures is not where the remaining time belongs. Recorded as a
+specification so that *"weighting was never given a fair test"* has an answer: here is what a
+fair test would have required, and here is why it was out of reach.
+
+#### 6. Status
+
+| item | state |
+|---|---|
+| TCC | **confirmed from PDF.** ICML 2026; ESS-50% claim **withdrawn**; Theorem 3.1 stated in full with its two analogy gaps |
+| sFRC | **confirmed from PDF.** FDA publication; reference is an analytic reconstruction; `x_h` must come from expert annotation or the check is circular |
+| Bhadra et al. | **new related work**, and a gap in the scoop method: add a non-conformal arm to Q5 |
+| Q4 | **ANSWERED** — experiment specified, not run |
+| Q6 | **not local** — a bank-pass request, deferred past 3 Dec |
+| New run requested | **None**, of either partner |
+
+---
+
+### D109 — The README led with the project's worst number and buried the fix below it; the framing is corrected, and Bhadra et al. is written into the preprint's related work (26 Nov)
+
+**No bank pass, no new measurement.** Two documentation changes, both arising from the same
+complaint: a reader arriving cold could not tell whose assumption had failed.
+
+#### 1. The complaint, which was about framing and not about the results
+
+The README opened with *"They do not"* and the first figure was the certificate's worst cell —
+26.9% caught where 90% is promised. Read cold, that parses as **this project's method is
+broken**, which is the wrong reading: the assumption that fails is one a growing conformal-
+reconstruction literature makes, and this project is the thing that measured it. Finding 2 —
+the fix, nominal at 9 of 9 — sat below the fold, behind the worst number in the repository.
+
+**The results were not the problem and were not changed.** D106's rewrite made the README
+legible to a stranger; it did not make the contribution legible, and those are different
+jobs.
+
+#### 2. What changed
+
+| change | detail |
+|---|---|
+| **Opening** | names the failing assumption as the field's, not ours, and lists the three positives (first quantification, the fix, the evaluation caution) with the four-refinement boundary as a fourth item |
+| **Lead figure** | `coverage-failure` is promoted to the top, because it is the only figure that carries **both** the hazard and the fix in one frame. The certificate figure stays under finding 1, where it belongs as the motivating number |
+| **Finding 2** | no longer repeats the figure; it back-references the top of the page and keeps only the sparse-view-120 detail that finding 3 needs |
+
+**The caption was wrong twice before it was right.** The first draft described a nominal
+**band** and the group-conditional arm as **squares**. Reading the SVG: the nominal 0.90 is a
+single 2px vertical rule, the naive transfers are 72 blue circles, and the group-conditional
+arm is a 3px orange tick per row. *A caption asserted from memory of a figure is as
+unreliable as a number asserted from a summary of a paper* — the same failure as D108's
+ESS-50%, in a different medium. Both marks were checked against the file before the caption
+was rewritten.
+
+#### 3. Bhadra et al. into §2, closing D108's one open writing item
+
+D108 ruled that sFRC and Bhadra et al. *"both belong in related work, with that distinction
+stated"*, and the preprint's *Before submission* entry said **"§2 should say so"**. §2 itself
+had not been touched. It now splits the hallucination-detection strand **three ways**:
+
+- **spread-based** — posterior dispersion, hallucination indices; §6.4 is the caution about how
+  this strand is evaluated;
+- **reference-based** — sFRC, whose reference is a fully sampled analytic reconstruction; named
+  as the closest published external criterion and recorded as unrun;
+- **operator-theoretic** — Bhadra et al., hallucination maps from the **SVD of the forward
+  operator's system matrix**, and no reference image required.
+
+**The sentence that matters** is the one that separates us from the third: *what we share is
+the decomposition; what differs is the calibration layer on top of it.* That has a direct
+consequence for how §6.3 reads — **the four refuted refinements are failures of the
+calibration layer, not evidence against the null-space decomposition**, which is a distinction
+the section did not previously make and a reviewer would otherwise be entitled to collapse.
+
+sFRC's reason for setting the operator-theoretic route aside — developers may lack the system
+matrix — is recorded together with why it does not bind: a known operator is a stated
+condition at §3.1, so this work sits inside the regime Bhadra et al. assume.
+
+**Still open:** full bibliographic entries for all three citations. Not a blocker; §2's prose
+is written, the keys are not.
+
+---
+
+### D110 — Bhadra et al. read in full: it is the source of §3.2's definition, not a relative of it, and D31's August instruction to cite at that point had never been carried out (26 Nov)
+
+**No bank pass.** One paper read end to end from its PDF. This entry **corrects D108's
+assessment** of the same paper and **closes an instruction open since August**.
+
+#### 1. What D108 got wrong, and what the log already knew
+
+D108 called Bhadra et al. *"the nearest published relative of this project's null-space
+decomposition."* **It is not a relative. It is the source.** Confirmed equation by equation:
+
+| in the paper | in this project |
+|---|---|
+| **Definition II.1** — `θ_meas = P_meas θ = H_P⁺Hθ`, `θ_null = P_null θ = [I − H_P⁺H]θ` (Eqs. 11–12) | §3.2's `P_R = A⁺A`, `P_N = I − P_R` |
+| **Eq. 13** — at `P = R` the generalized null space reduces to the true null space `{θ : Hθ = 0}` | the full-rank case, which is the one we use |
+| **Definition III.2** — null-space hallucination map `1(θ̂_null) ⊙ (θ̂_null − θ_null)` (Eq. 21) | §3.2's *"hallucination is structure in `P_N x̂` that is not in `P_N x`"* |
+
+**And the project already knew the shape of this.** D30/D31 (August) ruled that
+*"null-space/range decomposition of the forward operator"* is published under a fixed
+operator, that **novelty rests on operator shift alone**, and that the manuscript must *"cite
+CHEM at the point the decomposition is introduced rather than after a reviewer finds it."*
+
+**That instruction was never executed.** Before today §3.2 introduced the decomposition with
+no citation of any kind, and **CHEM appeared zero times in the preprint.** This is the
+D103 pattern again, one level worse: there, a frozen declaration's stated reason was wrong
+while the declaration stood; here a correct ruling was recorded and then not applied to the
+artefact it governed. *A framing constraint in the log is not in the paper until it is in the
+paper.*
+
+What is genuinely new from the read is the **identity** of the right citation. D31 names CHEM
+and gestures at *"the fundamental-limits line before it"* without naming it. CHEM is the
+conformal application; **Bhadra et al. 2021 is where the definition comes from.**
+
+#### 2. The finding that helps, and it is not small
+
+From the paper's own discussion of what remains open:
+
+> *"Depending on the sampling pattern involved in the data acquisition process, different
+> system matrices **H** will have different null space characteristics. This, in turn, may
+> lead to different properties in the corresponding hallucination maps that would allow a
+> comparison of reconstruction methods under a variety of data acquisition strategies."*
+
+**Varying the acquisition is named as future work by the authors who defined the framework.**
+That is a far stronger related-work position than "nearest relative": the gap this project
+occupies is one the originating paper flagged and did not fill. Quoted in §2.
+
+#### 3. What the paper does not do, which is what preserves the contribution
+
+Checked against the full text, not an abstract. Bhadra et al. have **no calibration, no
+conformal prediction, no coverage statement, no guaranteed miss rate, no ROC or AUC, and no
+baseline detector.** Their comparison axis is *reconstruction method* (U-Net, PLS-TV, DIP) and
+their shift is *object distribution* (in- versus out-of-distribution objects), not operator.
+Metrics are median SSIM over hallucination-map support (their Table I) and qualitative map
+comparison. The study is **simulated single-coil MRI** at acceleration 3, 320×320.
+
+Decisively, **their map requires the true object**: *"for the computation of the hallucination
+map in the generalized null space, one must have full knowledge of the generalized null
+component of the true object."* It is an instrument for analysing reconstruction methods, not
+a detector that can be deployed. **The score here needs no truth at deployment and the
+calibration supplies the guarantee.** That is the difference the paper turns on, and §3.2 now
+says it in those words.
+
+#### 4. One limitation this created, now stated
+
+Their projectors use a **truncated** pseudoinverse, stopping at singular values invertible
+within a stability tolerance. We use `A⁺A` untruncated. **So do they, in their own
+experiments** — so this is not a departure from their practice, and the entry does not inflate
+it into one. But for sparse-view and limited-angle CT the trailing singular values are small,
+so part of what we treat as pinned by the measurements is only weakly determined, and
+`s_free` is a mildly optimistic account of what the prior had to invent. Added as **§7.5**;
+sensitivity to the truncation level is unmeasured and the direction of any bias is not
+established.
+
+The paper also concedes the system-matrix objection sFRC raises against it, and routes around
+it (Wilson–Barrett iterative projections, randomised SVD, Kuo et al.). So **sFRC's reason for
+setting the operator-theoretic line aside is weaker than D108 recorded**, independently of the
+fact that it does not bind here.
+
+#### 5. Changes made
+
+| file | change |
+|---|---|
+| `T1.7_preprint_draft.md` §3.2 | opens by attributing the decomposition and the definition; adds the truncation note, the truth-requirement, and the statement that the contribution is the calibration layer and the operator axis |
+| §2 | Bhadra recast from parallel strand to source; the future-work quote added; **CHEM added** as the closest prior work, executing D31 |
+| §6.4 | separates T1-E's caution from the published "error maps are insufficient" claim — theirs is which map to compute, ours is how a detector on it is validated; they evaluate no detector |
+| §7 | new item 5 (truncation); list renumbered 1–12, which also fixed a pre-existing restart at item 7 |
+| *Before submission* | full citation recorded; **D30's CHEM sourcing caveat reopened** — abstract-level only, method section unverified; bibliography keys listed as unwritten |
+| `ACKNOWLEDGEMENTS.md` | Bhadra entry rewritten as the definitional source; CHEM added |
+
+#### 6. Status
+
+| item | state |
+|---|---|
+| Bhadra et al. | **read in full from PDF.** Source of §3.2; cited in §2, §3.2, §6.4, §7 |
+| D31's instruction | **executed**, 3 months late |
+| CHEM | **cited at last**, but still **unverified beyond its abstract** — the one open sourcing risk before submission |
+| Novelty claim | unchanged in substance, now correctly bounded: the operator axis and the calibration layer |
+| New run requested | **None**, of either partner |
+
+---
+
+### D111 — The supplementary material, read after D110, narrows two of D110's own statements and supplies one objection the paper has to pre-empt (26 Nov)
+
+**No bank pass.** D110 was written from the main text. The full PDF including supplementary
+material was then read. **Two claims in D110 were too broad and are corrected here**; nothing
+in the ruling changes.
+
+#### 1. The decomposition is older than Bhadra et al.
+
+D110 said Bhadra et al. is *"the source of §3.2's definition."* Precisely: they are the source
+of the **hallucination definition**. The **measurement/null split itself** they take from
+**Wilson and Barrett, "Decomposition of images and objects into measurement and null
+components," Optics Express 2(6):254–260, 1998**, and from Barrett and Myers, *Foundations of
+Image Science* — their refs [46] and [20]. D31's August phrase *"the fundamental-limits line
+before it"* was pointing at exactly this, unnamed; it now has a name.
+
+**Corrected in §3.2, §2 and the Before-submission entry.** The practical difference is small
+and the honest difference is not: *"we adopt their definition"* is right, *"they invented the
+decomposition"* would have been wrong in a way a reviewer in this subfield would catch.
+
+#### 2. Only one of their two maps requires the truth
+
+D110 said flatly that *"their map requires the true object."* They define **two**:
+
+| map | formula | needs truth? |
+|---|---|---|
+| **null-space** (Def. III.2) | `1(θ̂_null) ⊙ (θ̂_null − θ_null)` | **yes** — and Algorithm 1 takes `θ` as an input |
+| **measurement-space** (Def. III.1) | `θ̂_meas − θ̂_tp` | **no** — *"requires no knowledge of the true object"* |
+
+The null-space map is the one this project's criterion corresponds to, so **the deployability
+argument survives intact** — but it has to be stated about that map rather than about their
+work in general. The measurement-space map measures the prior's deviation from the stably
+recoverable solution, which is not hallucination in our sense. §3.2 now says this in the form
+above.
+
+A second refinement to the same sentence: the certificate does not need *no* ground truth, it
+needs none **on the case under test**. The calibration set needs labels. §3.2 said "not access
+to the truth"; it now says where the truth is required.
+
+#### 3. The objection this pre-empts, which is the useful part
+
+Their supplementary §S.III analyses an **assumed** system matrix `H` against the **true** one
+`H̃`: with `g = H̃θ + n`, `θ̂_tp ≈ H_P⁺H̃θ + H_P⁺n` while `θ_meas ≡ H_P⁺Hθ`, so once
+`‖H − H̃‖²` or `‖n‖²` is non-trivial the measurement-space hallucination map and the
+measurement-component error map carry different information.
+
+**That is the nearest thing in the prior art to this paper's subject, and it is not the same
+thing.** It is operator **mis-specification within a single acquisition**; ours is operator
+**change between two acquisitions, both known and correctly specified**, breaking
+exchangeability between a calibration set and a deployment set. Theirs is a property of one
+reconstruction; ours is a property of a calibration procedure. Had this gone unaddressed, *"the
+2021 paper already handled operator error"* is a review comment with surface plausibility.
+Addressed in §3.2 and expanded into **§7.10**, which now states that mis-specification is
+excluded by assumption and that its interaction with operator shift is unmeasured.
+
+#### 4. What re-reading confirmed rather than changed
+
+Everything else in D110 held against the full text: Definitions II.1/III.2 and Eq. 13 as
+quoted; their own experiments untruncated (*"the true pseudoinverse was considered without any
+truncation"*); **no calibration, conformal prediction, coverage, miss rate, ROC, AUC or
+baseline detector anywhere**, main text or supplementary; axes are reconstruction method
+(U-Net, PLS-TV, DIP) and object distribution (IND/OOD), never the operator; metrics are median
+SSIM over hallucination-map support and centroid scatter; and the future-work sentence naming
+**data acquisition strategies** is verbatim as quoted in §2.
+
+**Provenance note:** the PDF is arXiv:2012.00646v3, 27 Sep 2021, and **carries no journal
+line**. The IEEE TMI volume, pages and DOI in the Before-submission entry come from indexing
+pages, not from this document, and are still to be checked against IEEE Xplore.
+
+#### 5. The lesson, which is the same one twice in two days
+
+D108: read the paper, not the rendering. D110: read the paper, not its description in another
+paper. **D111: read the supplementary too.** The pattern across all three is that each
+successive source was *closer to the original* and each one changed a recorded fact. The
+supplementary held the one objection a reviewer is most likely to raise, and nothing in the
+main text would have surfaced it.
+
+| item | state |
+|---|---|
+| D110 §1 "source of the definition" | **narrowed** — hallucination definition theirs, decomposition Wilson & Barrett 1998 |
+| D110 §3 "their map requires the true object" | **narrowed** — true of the null-space map, false of the measurement-space map |
+| Deployability argument | **unchanged**, now stated about the correct map |
+| `H` vs `H̃` mis-specification | **newly distinguished** from operator shift; §7.10 |
+| Novelty claim | unchanged: the operator axis and the calibration layer |
+| New run requested | **None**, of either partner |
