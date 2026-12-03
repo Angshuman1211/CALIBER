@@ -23,6 +23,48 @@ the decision id in Part II where one exists, so the two halves cannot drift.
 
 ### Still open
 
+#### P-46 - A CT bank's numbers do not come back when its config is re-run on the GPU
+
+**Open - decides:** Track 2 (the cause and a fix), Track 1 (what the manuscript says about reproducibility) - **See:** D-041, D-012, P-45, T2.12 §3.2
+
+**How it showed up.** sFRC needs the reconstructions, and a bank does not keep them, so
+`scripts/regenerate_reconstructions.py` re-ran the solver for 180 pairs of the LIDC bank
+(20 test subjects, 9 operators) from the bank's own per-pair seeds and compared the
+recomputed columns with the stored rows. By the rule `dispersion_baseline.py` uses (the
+99th percentile of the per-region relative difference in `s_disagree` within 1e-2), 72 of
+180 pairs reproduce: 0 of 20 at limited-angle 120 and 90 degrees, 4 at limited-angle 150,
+5 at sparse-view 180, 10 at sparse-view 120, 13 or 14 at each of the other four.
+
+**How large.** The median region's `err_free` is within 1% of the stored value in 168 of
+180 pairs and within 5% in 179 (median over pairs 0.18%). The tail is wide: the 99th
+percentile of the relative difference is above 10% in 22 pairs and reaches 43%.
+`err_total`, which uses no projector at scoring time, moves by up to 4.3% in the median
+region, so it is the reconstruction that differs and not only its projection.
+
+**The projector alone** (`runs/w13_requests/projector_repro.py`): `free_content` depends on
+the truth and the operator only. On two subjects at nine operators, two GPU calls and one
+CPU call usually agree with the bank to about 1e-4, but in 5 of 18 cells at least one
+comparison is off by 0.4% to 3.7% in the median region and 3% to 29% at the 99th
+percentile. That includes two back-to-back GPU calls on the same input (sparse-view 30,
+median 1.7%). The off cells in that test are at sparse-view 30 and the three limited-angle
+operators.
+
+**Likely cause, read from the code and not traced.** `CTProjectionOperator.adjoint` is a backward
+pass through `grid_sample`, which PyTorch lists among its non-deterministic GPU
+operations. `pinv_cg` then returns the lowest-residual iterate and bails out when the
+residual exceeds four times the best one. Both are discrete choices on float32 sums, so a
+rounding difference can change which iterate is returned, and DDNM calls this inverse at
+every step. Not yet tried: a fixed iteration count with the last iterate returned, CG in
+float64, or an explicit adjoint that does not go through autograd.
+
+**What it touches.** The bank's stored numbers are what was computed, and everything read
+from them stands. What does not hold on CT is "the same config gives the same bank" beyond
+the seeds (D-041): a rebuilt CT bank would differ region by region, mostly by under 1% and
+in the tail by tens of percent. The MRI operators use an exact projector with no CG and
+were not tested here. For T2.12's sFRC comparison the effect is measured: reading the
+`err_free` recomputed from each regenerated image in place of the bank's row moves the
+rank correlation by at most 0.009.
+
 #### P-45 - `label_comparison.py` refuses the LIDC bank: 0.48% of regions fail the identity
 
 **Open - decides:** Track 2 (the cause), Track 1 (the guard's tolerance) - **See:** D38, D74, T2.11 §1f, T2.6
