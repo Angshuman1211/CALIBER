@@ -1,0 +1,571 @@
+% CALIBER - bibliography for the T1.7 method paper and the companion analytical paper.
+%
+% PROVENANCE RULE (D108-D114). Every entry carries a `% src:` line naming where its
+% fields came from. The permitted sources, strongest first:
+%
+%   pdf        - read from the work's own PDF in this project
+%   pubmed     - PubMed/NLM structured record (date given); authoritative for
+%                journal metadata, but see the surname warnings below
+%   publisher  - publisher, proceedings or indexing landing page, date given
+%   refs:<key> - the reference list of another work we read as a PDF
+%   repo       - this repository's own NOTICE / ACKNOWLEDGEMENTS record
+%
+% Any field we could not source is NOT guessed. It is omitted and listed on a
+% `% VERIFY:` line. Do not fill a VERIFY line from memory -- that is the exact
+% failure mode D108, D110, D111, D112 and D113 record.
+%
+% SURNAME WARNING. PubMed records for the two largest author lists here contain
+% garbled surnames (see knoll2020fastmri and armato2011lidc). They are reproduced
+% as PubMed gives them and flagged individually. Check each against the publisher
+% PDF before submission. Do NOT "correct" one from memory.
+
+% =====================================================================
+% Conformal prediction - method, used as given
+% =====================================================================
+
+@book{vovk2022alrw,
+  author    = {Vovk, Vladimir and Gammerman, Alexander and Shafer, Glenn},
+  title     = {Algorithmic Learning in a Random World},
+  edition   = {2},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2022},
+  doi       = {10.1007/978-3-031-06649-8}
+}
+% src: publisher (Springer; Royal Holloway research portal), 29 Nov 2026.
+% note: 1st edition Springer 2005. THIS IS THE MONDRIAN CITATION. Section 4.4
+%       credits the group-conditional estimator here (D113).
+% RESOLVED (D114): the 2003 "Mondrian Confidence Machine" technical report could
+%       not be pinned to a report number or host series from any source, so the
+%       speculative @techreport entry has been REMOVED rather than left dangling.
+%       Cite this book alone for Mondrian. Do not cite a section number - the
+%       Mondrian section number was not confirmed either.
+
+@inproceedings{tibshirani2019covariateshift,
+  author    = {Tibshirani, Ryan J. and Barber, Rina Foygel and
+               Cand{\`e}s, Emmanuel J. and Ramdas, Aaditya},
+  title     = {Conformal Prediction Under Covariate Shift},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {32},
+  year      = {2019},
+  eprint    = {1904.06019},
+  archivePrefix = {arXiv},
+  primaryClass  = {stat.ME}
+}
+% src: publisher (papers.nips.cc; arXiv listing), 29 Nov 2026.
+% note: page range deliberately omitted -- NeurIPS 32 is conventionally cited
+%       without pages and no source consulted gave one.
+
+@article{barber2023beyondexchangeability,
+  author  = {Barber, Rina Foygel and Cand{\`e}s, Emmanuel J. and
+             Ramdas, Aaditya and Tibshirani, Ryan J.},
+  title   = {Conformal Prediction Beyond Exchangeability},
+  journal = {The Annals of Statistics},
+  volume  = {51},
+  number  = {2},
+  pages   = {816--845},
+  year    = {2023},
+  doi     = {10.1214/23-AOS2276},
+  eprint  = {2202.13415},
+  archivePrefix = {arXiv}
+}
+% src: publisher (Project Euclid / DOI landing page), 29 Nov 2026.
+
+@inproceedings{romano2019cqr,
+  author    = {Romano, Yaniv and Patterson, Evan and Cand{\`e}s, Emmanuel},
+  title     = {Conformalized Quantile Regression},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {32},
+  year      = {2019}
+}
+% src: refs:li2026chem [56].
+
+@inproceedings{angelopoulos2022rcps,
+  author    = {Angelopoulos, Anastasios N. and Kohli, Amit Pal and
+               Bates, Stephen and Jordan, Michael and Malik, Jitendra and
+               Alshaabi, Thayer and Upadhyayula, Srigokul and Romano, Yaniv},
+  title     = {Image-to-Image Regression with Distribution-Free Uncertainty
+               Quantification and Applications in Imaging},
+  booktitle = {International Conference on Machine Learning},
+  series    = {PMLR},
+  pages     = {717--730},
+  year      = {2022}
+}
+% src: refs:li2026chem [4]. Cited in sections 6.4 and 7.2 as RCPS.
+
+@inproceedings{doula2026tcc,
+  author    = {Doula, Achref},
+  title     = {Conformal Calibration Transfer},
+  booktitle = {International Conference on Machine Learning},
+  series    = {PMLR},
+  volume    = {306},
+  year      = {2026},
+  eprint    = {2609.10737},
+  archivePrefix = {arXiv}
+}
+% src: pdf (read in full, D108).
+% note: cited in the LIMITATIONS, not in related work -- its Theorem 3.1 supports a
+%       negative result of ours. There is NO "fails below ESS 50%" threshold in this
+%       paper; that was fabricated in D104 and withdrawn in D108.
+% VERIFY: page range in PMLR 306. Still not sourced.
+
+% =====================================================================
+% Hallucination - the criterion, its sources, and the alternatives
+% =====================================================================
+
+@article{wilson1998decomposition,
+  author  = {Wilson, Donald W. and Barrett, Harrison H.},
+  title   = {Decomposition of Images and Objects into Measurement and Null
+             Components},
+  journal = {Optics Express},
+  volume  = {2},
+  number  = {6},
+  pages   = {254--260},
+  year    = {1998},
+  doi     = {10.1364/OE.2.000254}
+}
+% src: refs:bhadra2021hallucinations [46] for the citation; volume/issue/pages
+%       corroborated by publisher (University of Arizona research portal),
+%       29 Nov 2026.
+% note: the measurement/null decomposition itself. It predates the application to
+%       hallucination and section 3.2 credits it first (D111).
+% RESOLVED (D116): the DOI is CONFIRMED by Crossref, which returns this exact
+%       title, Optics Express, volume 2 issue 6 page 254, issued 1998-03-16, authors
+%       Wilson and Barrett. It is no longer an aggregator-only value.
+
+@book{barrett2004foundations,
+  author    = {Barrett, Harrison H. and Myers, Kyle J.},
+  title     = {Foundations of Image Science},
+  series    = {Wiley Series in Pure and Applied Optics},
+  publisher = {Wiley-Interscience},
+  year      = {2004},
+  isbn      = {978-0-471-15300-9}
+}
+% src: repo (ACKNOWLEDGEMENTS) + publisher (Wiley product page, University of
+%       Arizona and Texas A&M library catalogues), 29 Nov 2026.
+% RESOLVED (D114): the 2004-vs-2013 conflict flagged in D113 is NOT an error in
+%       either source. It is three manifestations of one book:
+%         - Wiley's own product page gives October/November 2003 (release date)
+%         - library catalogues give 2004 (the year we and most citations use)
+%         - 2013 is the Wiley ELECTRONIC REISSUE, which is what CHEM cited
+%       Keep 2004. A reviewer who sees 2003 or 2013 elsewhere is not seeing a
+%       mistake.
+% VERIFY (minor): 2003 vs 2004 from the book's own copyright page, if to hand.
+
+@article{bhadra2021hallucinations,
+  author  = {Bhadra, Sayantan and Kelkar, Varun A. and Brooks, Frank J. and
+             Anastasio, Mark A.},
+  title   = {On Hallucinations in Tomographic Image Reconstruction},
+  journal = {IEEE Transactions on Medical Imaging},
+  volume  = {40},
+  number  = {11},
+  pages   = {3249--3260},
+  year    = {2021},
+  doi     = {10.1109/TMI.2021.3077857},
+  eprint  = {2012.00646},
+  archivePrefix = {arXiv}
+}
+% src: pdf (arXiv v3, main text + supplementary, read in full D110/D111) for the
+%       content; journal fields corroborated THREE ways -- refs:li2026chem [9],
+%       publisher (PMC8673588), and the indexing pages; DOI from publisher,
+%       29 Nov 2026 (D113). Nothing here is unsourced.
+% note: THE SOURCE of section 3.2's definition, not a relative of it. Their
+%       Definition II.1 is our projectors, their Definition III.2 our hallucination
+%       definition. The arXiv PDF carries no journal line, which is why the journal
+%       fields needed three sources.
+
+@article{li2026chem,
+  author  = {Li, Jianfei and Rosellon-Inclan, Ines and Kutyniok, Gitta and
+             Starck, Jean-Luc},
+  title   = {{CHEM}: Estimating and Understanding Hallucinations in Deep Learning
+             for Image Processing},
+  year    = {2026},
+  eprint  = {2512.09806},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  note    = {arXiv:2512.09806v2}
+}
+% src: pdf (v2, 20 May 2026, read in full D112).
+% note: wavelets/shearlets + conformalized quantile regression. It BENCHMARKS
+%       AGAINST the null-space map; it is not built on it. Cite v2 specifically --
+%       the comparison section we quote may not be in v1.
+% RESOLVED (D114): still a PREPRINT. The authors' own institutional listing (MCML,
+%       Munich Center for Machine Learning) marks it "Preprint Dec. 2025", and no
+%       proceedings entry exists. Checked 2 Dec 2026. Recheck at submission.
+
+@misc{kc2026sfrc,
+  author = {Kc, Prabhat and Zeng, Rongping and Soni, Nirmal and Badano, Aldo},
+  title  = {{sFRC} for Assessing Hallucinations in Medical Image Restoration},
+  year   = {2026},
+  eprint = {2603.04673},
+  archivePrefix = {arXiv}
+}
+% src: pdf (v2, read D108).
+% note: all four authors at the U.S. FDA / CDRH. The alternative external criterion
+%       we name and have not run (section 7.2).
+% RESOLVED (D114): NOT indexed in PubMed as of 2 Dec 2026, so treat as a preprint.
+% VERIFY: exact title string against the arXiv listing, and whether v2 is latest.
+
+@article{giannakopoulos2026pixelwise,
+  author  = {Giannakopoulos, Ilias I. and Gautham Muthukumar, Lokesh B. and
+             Lui, Yvonne W. and Lattanzi, Riccardo},
+  title   = {Pixel-Wise Uncertainty Quantification of Accelerated {MRI}
+             Reconstruction},
+  journal = {Magnetic Resonance in Medicine},
+  volume  = {96},
+  number  = {6},
+  pages   = {2937--2949},
+  year    = {2026},
+  doi     = {10.1002/mrm.70526},
+  eprint  = {2601.13236},
+  archivePrefix = {arXiv}
+}
+% src: pdf (arXiv v3, 25 Jun 2026, read in full D113) for the content;
+%       journal fields from pubmed (PMID 42503300), 2 Dec 2026.
+% RESOLVED (D114): IT IS PUBLISHED, and not where D113 guessed. Magnetic Resonance
+%       in Medicine (Wiley) 96(6):2937-2949, Dec 2026, e-pub 26 Jul 2026 -- NOT an
+%       IEEE journal, despite the two-column IEEE-style preprint. CITE THE JOURNAL,
+%       not the preprint: this is a peer-reviewed paper in the field's flagship MR
+%       methods journal, which is materially stronger for section 2.
+% CORRECTION (D114): the second author's family name is "Gautham Muthukumar", not
+%       "Muthukumar" -- D113's entry had it wrong. PubMed's structured record gives
+%       last_name "Gautham Muthukumar", fore_name "Lokesh B".
+% note: THE MATCHED-OPERATOR BASELINE. CQR on fastMRI brain + knee, separate
+%       network and separate uncertainty module per acceleration factor 2/4/6/8/10,
+%       fixed masks, per-acceleration lambda = 1.31/1.54/1.59/1.74/1.87 (brain).
+%       Cited in section 2 for that, and in section 6.4 for its validation protocol
+%       (Pearson of the uncertainty map against |error|, 0.39 unblurred vs >0.90
+%       blurred at sigma=2, ResM baseline 0.69 brain / <0.25 knee).
+% note: the PREPRINT title is "Pixelwise ..."; the JOURNAL title is "Pixel-Wise
+%       ...". The hyphen is not a typo on our part.
+% VERIFY (minor): the arXiv preprint marks the first two authors as equal
+%       contributors; whether the journal version keeps that note is unchecked.
+
+@misc{zhao2026whenuncertaintyfails,
+  author = {Zhao, Chulin and Xu, Yiran and Yang, Gao and Liu, Shu},
+  title  = {When Uncertainty Fails to Localize Error: Voxel-Wise Reliability for
+            Sparse-View {CT} Reconstruction},
+  year   = {2026},
+  eprint = {2607.13682},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  note   = {arXiv:2607.13682v6}
+}
+% src: pdf (v6, 30 Nov 2026, read 2 Dec 2026, D115). First two authors contributed
+%       equally.
+% note: INDEPENDENT CONVERGENCE ON SECTION 6.4's DIRECTION, in our own modality.
+%       Restricting the evaluation region from whole volume to object foreground
+%       takes the dispersion-error Spearman correlation from 0.809 to 0.146, with
+%       the reconstruction and score map held fixed, across 15 scenes and all three
+%       uncertainty constructions. Mechanism is the EVALUATION REGION, not a null
+%       baseline, and not the same finding as ours.
+% note: it uses NO conformal prediction, reports NO coverage, has NO ROC/AUROC and
+%       does NOT use the measurement/null decomposition (all verified by full-text
+%       search). Its own contribution is a learned error predictor; the dispersion
+%       result is a property of the baselines it improves on (D112's owns-vs-
+%       benchmarks check applied).
+% note: it also implies a limitation in OUR evaluation -- section 7 item 4 and
+%       section 6.4 now record that our grid-partition regions include
+%       non-anatomical area and the anatomy-restricted recomputation is unrun.
+% VERIFY (minor): v6 is the version read; recheck at submission, it has been
+%       revised six times and was last revised two days before this reading.
+
+@misc{deng2026acus,
+  author = {Deng, Zihan and Xu, Chuanzhi and Huang, Quankeng and Liu, Yujie and
+            Gong, Zhenzhen and Huang, Junjie and Niu, Tianye and Yu, Lequan},
+  title  = {{ACUS}: An Angular Calibrated Uncertainty Score for Incomplete-View
+            {CT}},
+  year   = {2026},
+  eprint = {2611.23752},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  note   = {arXiv:2611.23752v1}
+}
+% src: pdf (v1, 18 Nov 2026, read 2 Dec 2026, D115).
+% note: THE CLOSEST PUBLISHED WORK TO OUR HEADLINE, and it is not prior art.
+%       Winkler interval score of a nominal 90% predictive interval on held-out
+%       projections in sparse-view AND limited-arc CT -- both our CT families --
+%       binned by angular distance from the acquired views, with only 0.07 to 0.15
+%       of query-angle forward projections falling inside the interval.
+% note: WHY IT IS NOT PRIOR ART, in their words: "all orbits are simulated
+%       cone-beam renderings on one 50-view, 180 degree geometry, so a transfer
+%       experiment changes the object and the specialist, not the angular grid."
+%       One geometry throughout; their transfer varies anatomy (dental -> chest, a
+%       stated negative control) and model, never the operator. Their gap is
+%       within-scan view spacing in the PROJECTION domain; ours is an image-domain
+%       threshold carried between two acquisitions. `exchangeable`: 0 occurrences.
+% note: cited in section 2 for the above, and in section 6.3 because their angular
+%       gap DOES order interval scale where our between-operator distance does not
+%       -- a reader will conflate the two distances, and section 6.3 pre-empts it.
+
+% =====================================================================
+% Solvers and priors - treated as black boxes, none modified
+% =====================================================================
+
+@inproceedings{chung2023dps,
+  author    = {Chung, Hyungjin and Kim, Jeongsol and McCann, Michael T. and
+               Klasky, Marc L. and Ye, Jong Chul},
+  title     = {Diffusion Posterior Sampling for General Noisy Inverse Problems},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2023},
+  eprint    = {2209.14687},
+  archivePrefix = {arXiv}
+}
+% src: author list + eprint from refs:li2026chem [15]; venue from repo
+%       (ACKNOWLEDGEMENTS records ICLR 2023).
+
+@inproceedings{wang2023ddnm,
+  author    = {Wang, Yinhuai and Yu, Jiwen and Zhang, Jian},
+  title     = {Zero-Shot Image Restoration Using Denoising Diffusion Null-Space
+               Model},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2023},
+  eprint    = {2212.00490},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+% src: publisher (arXiv listing; iclr.cc virtual listing, oral / top 25%),
+%       2 Dec 2026. RESOLVED (D114): the missing arXiv id is 2212.00490.
+
+@inproceedings{kim2025flowdps,
+  author    = {Kim, Jeongsol and Kim, Bryan Sangwoo and Ye, Jong Chul},
+  title     = {{FlowDPS}: Flow-Driven Posterior Sampling for Inverse Problems},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer
+               Vision (ICCV)},
+  year      = {2025},
+  eprint    = {2503.08136},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+% src: publisher (arXiv listing; iccv.thecvf.com virtual poster listing),
+%       2 Dec 2026.
+% RESOLVED (D114): this entry did not exist before today. FlowDPS is D7's PRIMARY
+%       solver family and had no author, venue or identifier recorded anywhere in
+%       the repository. Authors at KAIST; ICCV 2025.
+% CORRECTION (D114): ACKNOWLEDGEMENTS described it as "flow-matching posterior
+%       sampling". Its actual title is "Flow-DRIVEN Posterior Sampling".
+% VERIFY (minor): ICCV 2025 proceedings page range.
+
+@inproceedings{song2022inverse,
+  author    = {Song, Yang and Shen, Liyue and Xing, Lei and Ermon, Stefano},
+  title     = {Solving Inverse Problems in Medical Imaging with Score-Based
+               Generative Models},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2022},
+  eprint    = {2111.08005},
+  archivePrefix = {arXiv}
+}
+% src: repo (ACKNOWLEDGEMENTS / NOTICE) for the venue; eprint from publisher
+%       (arXiv API query on the exact title), 3 Dec 2026.
+% RESOLVED (D116): the arXiv id is 2111.08005. Supplies the BraTS and LIDC score
+%       models.
+
+% =====================================================================
+% Data - none distributed with this repository
+% =====================================================================
+
+@article{knoll2020fastmri,
+  author  = {Knoll, Florian and Zbontar, Jure and Sriram, Anuroop and
+             Muckley, Matthew J. and Bruno, Mary and Defazio, Aaron and
+             Parente, Marc and Geras, Krzysztof J. and Katsnelson, Joe and
+             Chandarana, Hersh and Zhang, Zizhao and Drozdzalv, Michal and
+             Romero, Adriana and Rabbat, Michael and Vincent, Pascal and
+             Pinkerton, James and Wang, Duo and Yakubova, Nafissa and
+             Owens, Erich and Zitnick, C. Lawrence and Recht, Michael P. and
+             Sodickson, Daniel K. and Lui, Yvonne W.},
+  title   = {{fastMRI}: A Publicly Available Raw k-Space and {DICOM} Dataset of
+             Knee Images for Accelerated {MR} Image Reconstruction Using Machine
+             Learning},
+  journal = {Radiology: Artificial Intelligence},
+  volume  = {2},
+  number  = {1},
+  pages   = {e190007},
+  year    = {2020},
+  doi     = {10.1148/ryai.2020190007}
+}
+% src: pubmed (PMID 32076662), 2 Dec 2026. All 23 authors, no `others`.
+% RESOLVED AGAINST ME (D116): D114 wrote this surname as "Drozdzal", assuming the
+%       trailing v in PubMed's "Drozdzalv" was a data-entry artifact. **Crossref --
+%       the publisher's own deposited metadata for this DOI -- also gives
+%       "Drozdzalv".** Two independent sources agree against the correction, so it
+%       has been REVERTED to "Drozdzalv": that is what the article of record says.
+%       If this is a typo it is the journal's, and ours is not the place to fix it.
+%       NO FIELD IN THIS FILE NOW DEPARTS FROM ITS SOURCE.
+
+@article{zhao2022fastmriplus,
+  author  = {Zhao, Ruiyang and Yaman, Burhaneddin and Zhang, Yuxin and
+             Stewart, Russell and Dixon, Austin and Knoll, Florian and
+             Huang, Zhengnan and Lui, Yvonne W. and Hansen, Michael S. and
+             Lungren, Matthew P.},
+  title   = {{fastMRI+}, Clinical Pathology Annotations for Knee and Brain Fully
+             Sampled Magnetic Resonance Imaging Data},
+  journal = {Scientific Data},
+  volume  = {9},
+  number  = {1},
+  pages   = {152},
+  year    = {2022},
+  doi     = {10.1038/s41597-022-01255-z}
+}
+% src: pubmed (PMID 35383186), 2 Dec 2026. All 10 authors.
+% note: the PUBLISHED title ends "Magnetic Resonance Imaging Data". The repo's
+%       ACKNOWLEDGEMENTS recorded "... Multi-Coil MRI Data", which is the preprint
+%       title. The published form is used here.
+
+@article{lyu2023m4raw,
+  author  = {Lyu, Mengye and Mei, Lifeng and Huang, Shoujin and Liu, Sixing and
+             Li, Yi and Yang, Kexin and Liu, Yilong and Dong, Yu and
+             Dong, Linzheng and Wu, Ed X.},
+  title   = {{M4Raw}: A Multi-Contrast, Multi-Repetition, Multi-Channel {MRI}
+             k-Space Dataset for Low-Field {MRI} Research},
+  journal = {Scientific Data},
+  volume  = {10},
+  number  = {1},
+  pages   = {264},
+  year    = {2023},
+  doi     = {10.1038/s41597-023-02181-4}
+}
+% src: pubmed (PMID 37164976), 2 Dec 2026. All 10 authors. CC BY 4.0.
+
+@article{wasserthal2023totalsegmentator,
+  author  = {Wasserthal, Jakob and Breit, Hanns-Christian and Meyer, Manfred T.
+             and Pradella, Maurice and Hinck, Daniel and Sauter, Alexander W. and
+             Heye, Tobias and Boll, Daniel T. and Cyriac, Joshy and Yang, Shan and
+             Bach, Michael and Segeroth, Martin},
+  title   = {{TotalSegmentator}: Robust Segmentation of 104 Anatomic Structures in
+             {CT} Images},
+  journal = {Radiology: Artificial Intelligence},
+  volume  = {5},
+  number  = {5},
+  pages   = {e230024},
+  year    = {2023},
+  doi     = {10.1148/ryai.230024}
+}
+% src: pubmed (PMID 37795137), 2 Dec 2026. All 12 authors. CC BY 4.0.
+
+@article{armato2011lidc,
+  author  = {Armato III, Samuel G. and McLennan, Geoffrey and Bidaut, Luc and
+             McNitt-Gray, Michael F. and Meyer, Charles R. and
+             Reeves, Anthony P. and Zhao, Binsheng and Aberle, Denise R. and
+             Henschke, Claudia I. and Hoffman, Eric A. and Kazerooni, Ella A. and
+             MacMahon, Heber and van Beek, Edwin J. R. and Yankelevitz, David and
+             Biancardi, Alberto M. and Bland, Peyton H. and Brown, Matthew S. and
+             Engelmann, Roger M. and Laderach, Gary E. and Max, Daniel and
+             Pais, Richard C. and Qing, David P. Y. and Roberts, Rachael Y. and
+             Smith, Amanda R. and Starkey, Adam and Batra, Poonam and
+             Caligiuri, Philip and Farooqi, Ali and Gladish, Gregory W. and
+             Jude, C. Matilda and Munden, Reginald F. and Petkovska, Iva and
+             Quint, Leslie E. and Schwartz, Lawrence H. and Sundaram, Baskaran and
+             Dodd, Lori E. and Fenimore, Charles and Gur, David and
+             Petrick, Nicholas and Freymann, John and Kirby, Justin and
+             Hughes, Brian and Vande Casteele, Alessi and Gupte, Sangeeta and
+             Sallam, Maha and Heath, Michael D. and Kuhn, Michael H. and
+             Dharaiya, Ekta and Burns, Richard and Fryd, David S. and
+             Salganicoff, Marcos and Anand, Vikram and Shreter, Uri and
+             Vastagh, Stephen and Croft, Barbara Y. and Clarke, Laurence P.},
+  title   = {The Lung Image Database Consortium ({LIDC}) and Image Database
+             Resource Initiative ({IDRI}): A Completed Reference Database of Lung
+             Nodules on {CT} Scans},
+  journal = {Medical Physics},
+  volume  = {38},
+  number  = {2},
+  pages   = {915--931},
+  year    = {2011},
+  doi     = {10.1118/1.3528204}
+}
+% src: publisher (Crossref deposit for 10.1118/1.3528204), 3 Dec 2026, which
+%       supersedes the pubmed (PMID 21452728) list D114 used. ALL 56 AUTHORS.
+% RESOLVED (D116): Crossref CONFIRMS all four surnames D114 wrote in conventional
+%       form against corrupted PubMed strings -- "van Beek", "Batra",
+%       "Vande Casteele", "Sallam". Those four corrections were right.
+% CORRECTED (D116): **PubMed's record omits an author.** Crossref lists 56, PubMed
+%       55; the missing one is Laurence P. Clarke, now added as the 56th. D114's
+%       entry cited a 56-author paper with 55 authors.
+% note: NEW entry (D114). TCIA asks that BOTH this paper and the data citation
+%       below accompany any use of LIDC-IDRI.
+
+@misc{armato2015lidcdata,
+  author       = {Armato III, Samuel G. and McLennan, Geoffrey and Bidaut, Luc and
+                  McNitt-Gray, Michael F. and Meyer, Charles R. and
+                  Reeves, Anthony P. and Zhao, Binsheng and Aberle, Denise R. and
+                  Henschke, Claudia I. and Hoffman, Eric A. and
+                  Kazerooni, Ella A. and MacMahon, Heber and
+                  Van Beek, Edwin J.R. and Yankelevitz, David and
+                  Biancardi, Alberto M. and Bland, Peyton H. and
+                  Brown, Matthew S. and Engelmann, Roger M. and
+                  Laderach, Gary E. and Max, Daniel and Pais, Richard C. and
+                  Qing, David P.Y. and Roberts, Rachael Y. and Smith, Amanda R.
+                  and Starkey, Adam and Batra, Poonam and Caligiuri, Philip and
+                  Farooqi, Ali and Gladish, Gregory W. and Jude, C. Matilda and
+                  Munden, Reginald F. and Petkovska, Iva and Quint, Leslie E. and
+                  Schwartz, Lawrence H. and Sundaram, Baskaran and
+                  Dodd, Lori E. and Fenimore, Charles and Gur, David and
+                  Petrick, Nicholas and Freymann, John and Kirby, Justin and
+                  Hughes, Brian and Casteele, Alessi Vande and Gupte, Sangeeta
+                  and Sallam, Maha and Heath, Michael D. and Kuhn, Michael H. and
+                  Dharaiya, Ekta and Burns, Richard and Fryd, David S. and
+                  Salganicoff, Marcos and Anand, Vikram and Shreter, Uri and
+                  Vastagh, Stephen and Croft, Barbara Y. and Clarke, Laurence P.},
+  title        = {Data From {LIDC-IDRI}},
+  howpublished = {The Cancer Imaging Archive},
+  year         = {2015},
+  doi          = {10.7937/K9/TCIA.2015.LO9QL9SX}
+}
+% src: publisher (DataCite registry record for this DOI), 3 Dec 2026.
+% RESOLVED (D116): both halves of D114's VERIFY are closed from the DOI registry
+%       itself. The DOI is 10.7937/K9/TCIA.2015.LO9QL9SX, title "Data From
+%       LIDC-IDRI", publisher The Cancer Imaging Archive, 2015. The data citation
+%       carries **56 creators**, not the 7-name short form D114 guessed at -- the
+%       guess is replaced by the registry's list.
+% note: TCIA renders two names differently from the Crossref deposit for the
+%       companion paper -- "Van Beek, Edwin J.R." (capital V) and "Casteele,
+%       Alessi Vande" (inverted). Each entry follows ITS OWN source; the
+%       difference is the registries', not ours.
+% note: the required NCI/FNIH acknowledgement sentence is reproduced verbatim in
+%       ACKNOWLEDGEMENTS.md and must accompany any use.
+
+@article{menze2015brats,
+  author  = {Menze, Bjoern H. and Jakab, Andras and Bauer, Stefan and
+             Kalpathy-Cramer, Jayashree and Farahani, Keyvan and Kirby, Justin and
+             Burren, Yuliya and Porz, Nicole and Slotboom, Johannes and
+             Wiest, Roland and Lanczi, Levente and Gerstner, Elizabeth and
+             Weber, Marc-Andr{\'e} and Arbel, Tal and Avants, Brian B. and
+             Ayache, Nicholas and Buendia, Patricia and Collins, D. Louis and
+             Cordier, Nicolas and Corso, Jason J. and Criminisi, Antonio and
+             Das, Tilak and Delingette, Herv{\'e} and Demiralp, {\c C}a{\u g}atay
+             and Durst, Christopher R. and Dojat, Michel and Doyle, Senan and
+             Festa, Joana and Forbes, Florence and Geremia, Ezequiel and
+             Glocker, Ben and Golland, Polina and Guo, Xiaotao and
+             Hamamci, Andac and Iftekharuddin, Khan M. and Jena, Raj and
+             John, Nigel M. and Konukoglu, Ender and Lashkari, Danial and
+             Mariz, Jos{\'e} Anton{\'i}o and Meier, Raphael and
+             Pereira, S{\'e}rgio and Precup, Doina and Price, Stephen J. and
+             Raviv, Tammy Riklin and Reza, Syed M. S. and Ryan, Michael and
+             Sarikaya, Duygu and Schwartz, Lawrence and Shin, Hoo-Chang and
+             Shotton, Jamie and Silva, Carlos A. and Sousa, Nuno and
+             Subbanna, Nagesh K. and Szekely, Gabor and Taylor, Thomas J. and
+             Thomas, Owen M. and Tustison, Nicholas J. and Unal, Gozde and
+             Vasseur, Flor and Wintermark, Max and Ye, Dong Hye and
+             Zhao, Liang and Zhao, Binsheng and Zikic, Darko and
+             Prastawa, Marcel and Reyes, Mauricio and Van Leemput, Koen},
+  title   = {The Multimodal Brain Tumor Image Segmentation Benchmark ({BRATS})},
+  journal = {IEEE Transactions on Medical Imaging},
+  volume  = {34},
+  number  = {10},
+  pages   = {1993--2024},
+  year    = {2015},
+  doi     = {10.1109/TMI.2014.2377694}
+}
+% src: pubmed (PMID 25494501), 2 Dec 2026. All 68 authors.
+% note: NEW entry (D114). BraTS was named in ACKNOWLEDGEMENTS as the training
+%       corpus of the brain-MRI score model with no citation recorded anywhere.
+%       This is the canonical benchmark paper. If the specific BraTS release used
+%       by the score model matters, the Bakas et al. data descriptor may be needed
+%       in addition -- the score model's own provenance (song2022inverse) does not
+%       record which release.
+
+% =====================================================================
+% Named in ACKNOWLEDGEMENTS prose but NOT cited in the paper, so no key:
+%   Papadopoulos et al. (inductive confidence machines), Lei et al.
+%   (distribution-free predictive inference), SegGuidedDiff, ddpm-celebahq-256.
+% Add entries only if the manuscript starts citing them.
+% =====================================================================

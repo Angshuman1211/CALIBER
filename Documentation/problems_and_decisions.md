@@ -223,6 +223,8 @@ Full assessment in `T1.6_analysis_and_course_correction.md` (Phase 1 Gate sectio
 
 **Sourcing caveat:** abstract- and HTML-level reads. CHEM's PDF exceeded the fetch limit, so its Null-HM description comes from the abstract and summary text. Verify against the method section before citing specifics.
 
+**Superseded in part by D112 (27 Nov).** The caveat was warranted and the CHEM sentence above is wrong: Null-HM is **one of two baselines CHEM benchmarks against**, not CHEM's method, which is wavelet/shearlet coefficients plus conformalized quantile regression. *“Independent convergence on the D21 criterion's form”* is **withdrawn** — there is no second group converging on the label, and CHEM must not be cited as corroboration. CHEM remains the closest prior work on the conformal-plus-hallucination axis. See D112.
+
 **Q5 stays standing** — repeat at write-up, per its original terms.
 
 ### D31 — Novelty rests on operator shift alone; the decomposition is not a contribution [T1.6, framing constraint]
@@ -230,7 +232,7 @@ Following D30: "conformal + distribution-free hallucination localisation" (CHEM)
 
 **What CALIBER contributes is the operator-shift axis and nothing else on this list:** the demonstrated coverage failure under acquisition change, its restoration by group-conditional and operator-distance-weighted calibration, the cross-modality collapse, and the operator-distance bound. The operator-aware score is *machinery in service of that*, not a result.
 
-**How to apply:** in the manuscript, the score section is method, not contribution. Cite CHEM at the point the decomposition is introduced rather than after a reviewer finds it. D2 remains a correct design decision; it is simply not a novel one, and the earlier framing in D2 and `T1.1_score_design.md` reads more proprietary than the literature now permits. This is the D6/D17 discipline — claim narrowly, on the record — applied to the score.
+**How to apply:** in the manuscript, the score section is method, not contribution. Cite CHEM at the point the decomposition is introduced rather than after a reviewer finds it. **Re-attributed by D110/D111/D112:** both bars hold, but the decomposition bar is owned by **Bhadra et al. and Wilson & Barrett**, not CHEM — so the citation at that point is Bhadra et al.'s, with CHEM cited in related work. D31's conclusion is unaffected. D2 remains a correct design decision; it is simply not a novel one, and the earlier framing in D2 and `T1.1_score_design.md` reads more proprietary than the literature now permits. This is the D6/D17 discipline — claim narrowly, on the record — applied to the score.
 
 ---
 
@@ -2395,9 +2397,22 @@ the step.
 
 The two "verified empty" cells (operator-shift-robust conformal coverage; flow-matching × conformal) were verified as of **mid-2026**, and the research documents explicitly flag that absence of evidence is not proof, naming VOILA (Fridovich-Keil), Schniter/Ahmad and Sulam as the groups to monitor monthly across cs.CV, eess.IV and stat.ME. D11 already mandates an early preprint for priority. The sweep has not been repeated since the research was written. Repeat it before further design work, and again at write-up.
 
-### Q6 — Does `s_free` fire on detailed anatomy rather than on hallucination? [**ANSWERED on a development bank — D43**; standing until a reportable bank exists; owned by T1.1/T1.4]
+### Q6 — Does `s_free` fire on detailed anatomy rather than on hallucination? [**ANSWERED YES on both stamped banks, 4 Dec 2026 — D117. This REVERSES D43's "no", which was a development-bank answer.** Closed; owned by T1.1/T1.4]
 
-**Answer: no.** On the first real-prior bank, `s_free`'s correlation with the ground truth's own null-space content is **−0.035**, and its separation *strengthens* when anatomical content is held fixed (detail-matched AUC 0.933, +0.715 over the anatomy control). The component responds to invention, not to detail. Full result and its two cautions — 3 items, in-sample, face prior — in **D43**. Re-run at the first reportable bank; the command is one line and the verdict rule is pre-registered, so the re-run cannot be steered by knowing this outcome.
+> **ANSWER, 4 Dec 2026 (D117): YES — `s_free` is anatomy-confounded.** On both stamped banks,
+> under the pre-registered rule below, unchanged: rank correlation with anatomical content
+> **+0.904** (CT/LIDC) and **+0.939** (M4Raw); partial correlation with invention, content held
+> fixed, **−0.262** and **−0.410** — the wrong sign, against a required **+0.20**.
+> `s_disagree` and the combined score are invention-driven on both. On CT the decomposition
+> also fails on efficiency: `s_disagree` alone flags **0.382** of area against **0.476**
+> combined. **Consequence, as the "Sharpened by D35" note below stated in advance: the score
+> reduces to cross-sample disagreement — a posterior-spread detector, a known baseline, not a
+> contribution of this work.** Neither bank carries detection claims, so the run prints NOT
+> REPORTABLE and nothing in §6 rested on it. In §6.4 and §7.3. The development-bank answer
+> below is retained because the contrast is the point: it is why Q6 was kept standing until a
+> reportable bank existed instead of being closed in September.
+
+**Answer on the development bank (D43, superseded): no.** On the first real-prior bank, `s_free`'s correlation with the ground truth's own null-space content is **−0.035**, and its separation *strengthens* when anatomical content is held fixed (detail-matched AUC 0.933, +0.715 over the anatomy control). The component responds to invention, not to detail. Full result and its two cautions — 3 items, in-sample, face prior — in **D43**. Re-run at the first reportable bank; the command is one line and the verdict rule is pre-registered, so the re-run cannot be steered by knowing this outcome.
 
 **Status, September 2026.** Half of Q6 turned out to be answerable from the definitions. **D38** derives the exact identity linking `s_free`, `free_content` and `err_free`, and it settles the mechanism: under the relative criterion the label is monotone in `u = s_free/free_content`, so `s_free` alone is mismatched to its own label by however much anatomical content varies between regions. The risk Q6 names is therefore real and structural, not merely possible. **D40** adds that `cos θ` — how much of the reconstruction's hidden content agrees with the truth's — is recoverable per region, which is the quantity Q6 has been circling.
 
@@ -5164,3 +5179,731 @@ main text would have surfaced it.
 | `H` vs `H̃` mis-specification | **newly distinguished** from operator shift; §7.10 |
 | Novelty claim | unchanged: the operator axis and the calibration layer |
 | New run requested | **None**, of either partner |
+
+---
+
+### D112 — CHEM read in full: it is not built on the null-space map, and the August record mistook the paper's baseline for its method (27 Nov)
+
+D30 (August) recorded CHEM as *"a conformal, distribution-free hallucination-localisation
+metric **whose null-space hallucination map decomposes the reconstruction by SVD of the forward
+operator**,"* and concluded *"independent convergence on the D21 criterion's form; cite it as
+corroboration."* D30 attached a sourcing caveat to exactly that sentence and D31 built a
+framing constraint on top of it. The caveat was the right instinct. **The sentence is wrong.**
+
+CHEM is *CHEM: Estimating and Understanding Hallucinations in Deep Learning for Image
+Processing*, by **Jianfei Li, Ines Rosellon-Inclan** (co-first), **Gitta Kutyniok** and
+**Jean-Luc Starck** (LMU Munich / MCML / Tromso / DLR, and CEA Paris-Saclay / FORTH),
+arXiv:2512.09806**v2**, 20 May 2026, 31 pages with the proofs in its own section 6. Read in
+full today.
+
+#### 1. What CHEM actually is
+
+Its mechanism is a **wavelet or shearlet transform plus conformalized quantile regression**.
+Definition 2.1 sets a hallucination metric `H(Phi; alpha) = E[dist(Y, B_alpha(Phi(X)))]`
+subject to `P(Y in B_alpha(Phi(X))) >= 1 - alpha`; Definition 2.3 instantiates it per
+transform coefficient as `H^theta(X,Y)_j = min{ (|Phi(X)^_j - Y^_j| - R(X)_j)_+ , theta }`,
+with the radius `R(X)_j = g_{lambda_j}(r(X)_j)` calibrated by the CQR quantile of Romano,
+Patterson and Candes, as extended to inverse problems by Leterme, Fadili and Starck (A&A
+694:A267, 2025). **There is no range/null decomposition anywhere in the method, and the
+forward operator never enters it.** Their theory is a detection-sensitivity theorem in the
+transform domain, a two-sided link between the metric and MSE, and an approximation-theoretic
+account of why U-shaped networks hallucinate.
+
+#### 2. Where the null-space map actually appears in CHEM, and why that is the error
+
+In **section 4.3**, as **"Null-HM," one of two baselines CHEM benchmarks itself against** (the
+other is RCPS, Angelopoulos et al., ICML 2022). The paper attributes it correctly to Bhadra et
+al. and describes it as decomposing the reconstruction *"via the singular value decomposition
+of the forward operator."* That is the sentence the August read picked up. **It is CHEM
+describing someone else's method in order to compare against it.**
+
+**The failure mode, which is new to the register:** an abstract-level read can tell that a
+mechanism is *discussed* in a paper but not whether the paper **owns it or competes with it**.
+Before attributing a method to a paper, check which section the description sits in. A
+mechanism named in a comparison section belongs to the baseline.
+
+What follows from the correction:
+
+- *"Independent convergence on the D21 criterion's form"* (D30) is **withdrawn.** CHEM did not
+  independently arrive at the criterion; it cited Bhadra et al.'s and measured against it.
+  There is no second group converging on the label. The corroboration this project claimed
+  from CHEM for three months did not exist.
+- **D31's ruling survives, on corrected grounds.** D31 barred two things: "conformal +
+  distribution-free hallucination localisation," and "null-space/range decomposition of the
+  forward operator." The first is genuinely CHEM's and still barred. The second is barred by
+  **Bhadra et al. and Wilson & Barrett** (D110, D111), not by CHEM. Both bars hold; one had
+  the wrong owner. The conclusion D31 drew from them — novelty rests on operator shift alone —
+  is unaffected.
+- **CHEM is a rival criterion, not an earlier version of ours.** Its authors decline the
+  operator-theoretic route explicitly: the null-space map *"requires either an explicit SVD of
+  the forward operator or direct access to its (pseudo)inverse. In our applications either one
+  is available, but this requirement may limit applicability to more general reconstruction
+  frameworks."* That is sFRC's objection from a second, independent direction, so **section
+  3.1's known-operator assumption is now challenged by both published alternatives** and has
+  to be argued rather than stated.
+
+#### 3. What CHEM does not do, which is what protects the contribution
+
+Verified by search over the full text: **"exchangeable" 0 hits, "distribution shift" 0,
+"covariate shift" 0, "ROC" 0, "AUC" 0.** Empirical coverage is never reported — "coverage"
+appears four times, in the method's stated condition and in the discussion of Theorem 2.8,
+never as a measured quantity. Its experiments are **astronomical
+deconvolution (CANDELS)** and **4x natural-image super-resolution (DIV2K)**, with the axes
+being dictionary (Haar/db4/db8/shearlet), loss (L1/L2), training epoch and architecture
+(U-Net, SUNet, Learnlets; DRUNet-PnP, Unfolded DRS, RAM, DPS). The degradation is fixed in
+each task — one circulant blur, one 4x `y = SBx`. Calibration and validation sets are disjoint
+patches drawn from the same distribution under the same operator. **The operator is never
+changed between calibration and deployment.** Medical imaging appears only as motivation, and
+its conclusion names it as **future work**: *"extending this analysis to domains where
+reconstruction consistency is critical, such as medical imaging, is a natural and important
+next step."* Two papers in this project's related work now name as future work the thing it
+did.
+
+Its metric also **requires the ground truth** — *"ground truth is necessary to compute the
+hallucination risks of Phi(X), in line with previous work [Bhadra et al.]"* — and is averaged
+over a test set to **rank models**, not to flag a deployed reconstruction. Like `err_free`, it
+is a label; it is not a competitor to `s_free`.
+
+#### 4. Three things the read gives the paper that it did not have
+
+1. **A measured overlap between the two criteria.** CHEM's Table 3 and Table 5 report
+   thresholded IoU between Null-HM and CHEM of **0.03 to 0.22** depending on task and
+   percentile — 0.03 to 0.08 at the 99th. The two criteria largely do not flag the same
+   pixels. Added to section 7.2: "a second alternative criterion exists, is unrun, and is not
+   interchangeable with ours" is a stronger and more honest limitation than the previous
+   silence.
+2. **Independent company for section 6.4, stated as "consistent with."** Null-HM against
+   RCPS — a hallucination map against a pixelwise uncertainty map — gives IoU **0.04 to 0.19**
+   across both tasks and three thresholds, above chance by 1.4x to 8.4x but small, and they
+   conclude that hallucination-specific detection *"can reveal structured artifacts that model
+   uncertainty alone does not spatially isolate."* Different criterion, different modalities,
+   different statistic, no detector scored: **consistent with**, not evidence for, per the TCC
+   discipline in D104. Two groups measuring unlike things both find an uncertainty map and a
+   hallucination map are not the same object; the consequence for *validation* remains ours.
+3. **Bhadra et al.'s journal metadata, independently corroborated.** CHEM's reference [9] is
+   *IEEE Transactions on Medical Imaging, 40(11):3249-3260, 2021* — matching the indexing
+   pages and filling the line the arXiv PDF omits (D111's provenance note). The **DOI is still
+   unchecked.**
+
+#### 5. The ladder, now four rungs
+
+D108: read the paper, not the rendering. D110: read the paper, not its description in another
+paper. D111: read the supplementary. **D112: read which part of the paper a claim sits in.**
+Every rung was a source closer to the original and every rung changed a recorded fact. This
+one also closes the register: **no citation in the manuscript is now unverified beyond its
+abstract.**
+
+**Where the recurrence count stands:** the trap in `caliber-statistics-traps` has now fired on
+a *citation* three times in two days, not on a statistic. The common form is the same — a
+secondary source returned the convenient reading, and the convenient reading was taken.
+
+| item | state |
+|---|---|
+| D30 "CHEM's null-space hallucination map" | **withdrawn** — Null-HM is CHEM's baseline, attributed by CHEM to Bhadra et al. |
+| D30 "independent convergence on the D21 criterion" | **withdrawn** — no second group converged on the label |
+| D31's two bars | **both hold**; the decomposition bar is owned by Bhadra / Wilson & Barrett, not CHEM |
+| D31's conclusion (novelty = operator shift alone) | **unchanged** |
+| CHEM's standing | closest prior work on conformal + hallucination localisation, by a different mechanism, in different domains, operator fixed |
+| Section 3.1's known-operator assumption | **now challenged by both** published alternatives; argue it, do not state it |
+| Section 7.2 | CHEM added as a second unrun alternative criterion, with the measured non-overlap |
+| Section 6.4 | CHEM's RCPS-vs-Null-HM overlap added as "consistent with" |
+| D30's sourcing caveat | **closed** |
+| Novelty claim | unchanged: the operator axis and the calibration layer |
+| New run requested | **None**, of either partner |
+
+---
+
+### D113 — Writing the bibliography surfaced three uncited works, one of them the project's own stated top competitive risk (29 Nov)
+
+The Before-submission list carried *"formatted entries and keys are not written"* as a routine
+writing task. Enumerating what the paper actually cites turned it into a substantive one.
+**Three works named in the manuscript's prose had no bibliographic record, and one of them was
+not cited at all.** The bibliography now exists as `Documentation/references.bib`.
+
+#### 1. The matched-operator baseline was uncited (the serious one)
+
+**Giannakopoulos, Muthukumar, Lui and Lattanzi, "Pixelwise Uncertainty Quantification of
+Accelerated MRI Reconstruction," arXiv:2601.13236v3, 25 Jun 2026** (NYU; the first two authors
+contributed equally; NIH K99 EB035163 / R01 EB024536). Read in full today.
+
+T1.6 found this paper in **August** and recorded it as *"the highest-priority competitive risk
+in the project,"* the thing that *"makes D11's preprint urgent rather than aspirational."* It
+was then **never cited.** §2 said *"These calibrate at one operator"* and left it at that.
+
+What it actually does: conformalized quantile regression on **fastMRI brain and knee**, a
+**separate E2E VarNet and a separate uncertainty module trained at each of accelerations 2, 4,
+6, 8, 10** under fixed undersampling masks, calibrated per acceleration by Hoeffding to
+`min{lambda : R+(lambda) <= alpha}`. The calibrated constants on the brain are
+**lambda = 1.31, 1.54, 1.59, 1.74, 1.87** for 2x through 10x.
+
+**The gap claim survives, and is now evidenced instead of asserted.** Verified by full-text
+search: **`exchangeab` 0 hits, `shift` 0, `transfer` 0, `generaliz` 0.** Their limitations name
+three things — finite calibration-set size, dependence on the reconstruction network, and the
+absence of an acceleration-selection rule — and operator transfer is not among them. Their one
+robustness study varies the **calibration-set size** (lambda moved under 3% on reduced sets),
+not the operator.
+
+**What this hands §2, which is better than any sentence the project had:** their own per-
+operator calibration constants differ by **43%** across the acceleration range. Interval width
+is linear in `lambda` by their Eq. 4, so the same network deploying at 10x with the 2x constant
+would carry intervals at **70% of the width its own calibration demands**. **Stated in §2 as an
+inference and explicitly not converted into a coverage number** — `lambda` alone does not
+determine one, and converting it would be this log's recurring trap in a new costume.
+
+#### 2. The same paper is the live instance §6.4 needed
+
+Its validation protocol is **Pearson correlation of the uncertainty map against the true
+reconstruction error**, with a **residual-magnitude baseline (ResM)**: above **0.90** at 4x and
+higher, against **0.69** for ResM on the brain and **under 0.25** on the knee. That is the form
+§6.4 analyses, in current use, by a named group.
+
+Two facts added to §6.4, both from their own text:
+
+- Both maps are **Gaussian-blurred at `sigma = 2`** before correlating. They report that
+  **unblurred, the global Pearson falls to 0.39** (region-Pearson 0.84). A swing from one
+  analysis choice larger than the margin over the baseline being compared against.
+- **Their result does not reproduce §6.4's reversal, and our own identity says it should not.**
+  Theirs is a matched anatomy with the uncertainty module trained at the operator it is tested
+  at — the regime where `cos theta` is large and the posterior-informed map should win. It
+  wins. **That is the framework discriminating rather than merely objecting**, and §6.4 now
+  says so. The caution is not that uncertainty maps fail; it is that the protocol reports a
+  number near 1 in both regimes and cannot separate them.
+
+This is the first time an external result has landed **in the direction T1-E predicted, in the
+benign cell**, without being recruited as support for the claim. Worth more than a confirmation
+would have been.
+
+#### 3. Mondrian was uncited, in the section carrying the one positive result
+
+`Mondrian` appeared **four times** — in the abstract, in §4.4 as a method, and in §6.2 — with
+**no citation anywhere**. §6.2 is the project's single stamped positive result, and
+`caliber-track1-state` has recorded since October that *"the contribution there is the
+demonstration and the measurement, not the estimator."* The manuscript said the first half of
+that and not the second.
+
+**This is D31 again, on a different object.** D31's instruction was *"cite at the point it is
+introduced rather than after a reviewer finds it"*; D110 found that unexecuted for the
+decomposition; it was also unexecuted for the estimator, and nobody had looked because D31's
+text named the decomposition. §4.4 now credits **Vovk, Gammerman and Shafer** and states that
+what is new is the **partition** — the acquisition operator, known at both calibration and
+deployment and not a property of the imaged object — **not the estimator**.
+
+#### 4. Two works are cited in prose with no record anywhere in the repository
+
+- **FlowDPS.** Named in §2 and made the **primary** solver family by D7. No author, venue or
+  arXiv id is recorded in any document, the `.bib`, `NOTICE` or `ACKNOWLEDGEMENTS`.
+- **BraTS.** Named as the training corpus of the brain-MRI score model, with no citation.
+
+Marked `NO ENTRY YET` in the `.bib`. **These are holes in the paper, not in the file.**
+
+#### 5. The bibliography, and the rule it is written under
+
+21 entries. Every one carries a `% src:` line naming its provenance, ranked `pdf` >
+`refs:<key>` (another work's reference list, read as a PDF) > `publisher` > `repo`. **Fields
+that could not be sourced are omitted and listed on a `% VERIFY:` line rather than guessed** —
+there are **15** of them, mostly dataset author lists and DOIs. The file says in its header
+that a VERIFY line must not be filled from memory, because that is precisely what D108, D110,
+D111 and D112 record.
+
+**Bhadra et al.'s DOI is closed: `10.1109/TMI.2021.3077857`**, from PMC8673588, with
+40(11):3249-3260 now corroborated three independent ways (indexing pages, CHEM's reference
+list, PMC). D111's provenance note is discharged.
+
+**One genuine conflict, left open deliberately:** *Foundations of Image Science* is **2004** in
+this repository's record and **2013** in CHEM's reference list. Plausibly original edition
+versus a later printing. Resolve it from the book; do not choose on taste.
+
+#### 6. The lesson
+
+D108-D112 were each about reading a source more closely. **D113 is about a different motion:
+enumerating what the paper cites, as a list, found three attribution failures that no amount of
+careful reading would have surfaced**, because the failure was an absence. The citation audit
+and the citation read are different checks and the project had only ever done the second.
+
+**Do this as a gate, not as a favour:** before submission, list every proper noun in the prose
+and require a bibliography key for each. Mondrian survived four mentions in a public repository
+without one.
+
+| item | state |
+|---|---|
+| Giannakopoulos et al. | **now cited** in §2 and §6.4; read in full; the August competitive risk, uncited for three months |
+| The gap claim | **unaffected and now evidenced** — 0 hits for exchangeability, shift, transfer, generalisation |
+| §2's "calibrate at one operator" | asserted -> **cited, with their own per-acceleration constants** |
+| §6.4 | gains a live named instance, its 0.39-vs-0.90 blur sensitivity, and a benign-regime confirmation |
+| Mondrian | **now credited** to Vovk et al. in §4.4; contribution restated as the partition |
+| `Documentation/references.bib` | **new**, 21 entries, 15 `% VERIFY:` lines, 2 `NO ENTRY YET` |
+| Bhadra DOI | **closed**, `10.1109/TMI.2021.3077857` |
+| Barrett & Myers year | **conflict left open** — 2004 vs 2013 |
+| FlowDPS, BraTS | **no record anywhere**; source before submission |
+| Novelty claim | unchanged: the operator axis and the calibration layer |
+| New run requested | **None**, of either partner |
+
+---
+
+### D114 — The bibliography, sourced: 15 VERIFY lines down to 10, no `others` left, and the matched-operator baseline turns out to be peer-reviewed (2 Dec)
+
+D113 wrote `Documentation/references.bib` with 21 entries, **15 `% VERIFY:` lines** and two
+works marked `NO ENTRY YET`. Today every one of those was worked rather than left. The file now
+has **25 entries, zero `and others`, and no missing entries.** PubMed supplied the journal
+metadata; publisher and proceedings pages supplied the rest.
+
+#### 1. The finding that changes a claim: the baseline is published, and not where D113 thought
+
+**Giannakopoulos, Gautham Muthukumar, Lui and Lattanzi is in *Magnetic Resonance in Medicine*
+96(6):2937-2949, Dec 2026, DOI 10.1002/mrm.70526**, e-published 26 Jul 2026 (PubMed PMID
+42503300). D113 read the arXiv v3, saw IEEE two-column formatting and no journal line, and
+flagged it as "check whether it has appeared in an IEEE journal." **It is neither unpublished
+nor IEEE.** It is peer-reviewed in the flagship journal of MR methodology.
+
+**This strengthens §2 materially.** The assumption this paper exists to test -- that a
+calibration holds across a change of acquisition -- is not merely asserted in a preprint. It
+**survived peer review at MRM** while the per-acceleration calibration constants that make the
+hazard visible sat in the paper's own results. §2 and the Before-submission entry now cite the
+journal.
+
+Two corrections fall out of the same record:
+- **The second author's family name is "Gautham Muthukumar", not "Muthukumar."** D113's entry
+  and §2's checklist line both had it wrong. PubMed's structured record is unambiguous.
+- The preprint title is *"Pixelwise ..."*; the journal title is *"Pixel-Wise ..."*. Cite the
+  journal form.
+
+#### 2. The two missing works, now sourced -- and one of them was misdescribed for months
+
+- **FlowDPS** is *Kim, Kim and Ye, "FlowDPS: Flow-Driven Posterior Sampling for Inverse
+  Problems," ICCV 2025* (arXiv:2503.08136), from KAIST. **D7 makes this the project's PRIMARY
+  solver family and the repository recorded no author, venue or identifier for it.**
+  `ACKNOWLEDGEMENTS.md` also described it as *"flow-matching posterior sampling"* -- the title
+  is **Flow-DRIVEN** Posterior Sampling. Both fixed.
+- **BraTS** is *Menze et al., IEEE TMI 34(10):1993-2024, 2015*, DOI 10.1109/TMI.2014.2377694,
+  68 authors (PMID 25494501). Named as the brain-MRI score model's training corpus with no
+  citation anywhere. **Which BraTS release the score model used is not recorded by its own
+  authors**, so this is the benchmark citation and the file says so.
+
+#### 3. The Barrett & Myers "conflict" was not one
+
+D113 flagged 2004 (our record) against 2013 (CHEM's) and said *"resolve, do not choose."*
+Resolved: **three manifestations of one book.** Wiley's product page gives October/November
+2003 (release), library catalogues give 2004, and **2013 is the Wiley electronic reissue**,
+which is what CHEM cited. ISBN 978-0-471-15300-9, Wiley Series in Pure and Applied Optics.
+Keeping 2004. A reviewer who sees any of the three is not seeing an error.
+
+#### 4. Two entries removed or weakened on purpose
+
+- **The speculative `vovk2003mondrian` techreport entry is DELETED.** No source could pin the
+  "Mondrian Confidence Machine" report to a number or host series. Mondrian is now cited to
+  `vovk2022alrw` alone, **with no section number**, because the section number could not be
+  confirmed either. Deleting beats a dangling VERIFY.
+- **Wilson & Barrett's DOI is recorded with a weak-source warning.** `10.1364/OE.2.000254` came
+  from a third-party aggregator, not from Optica. The form matches Optica's convention, which
+  is suggestive and is not a source. Flagged to confirm or drop.
+
+#### 5. Where this file now departs from its sources, which is five places and all of them labelled
+
+PubMed's records for the two largest author lists contain what look like data-entry artifacts.
+They are written in conventional form and **each one is flagged individually in the file**:
+
+| PubMed string | written as | entry |
+|---|---|---|
+| `Drozdzalv, Michal` | Drozdzal, Michal | knoll2020fastmri |
+| `Van Beeke, Edwin J R` | van Beek, Edwin J. R. | armato2011lidc |
+| `Batrah, Poonam` | Batra, Poonam | armato2011lidc |
+| `Casteele, Alessi Vande` | Vande Casteele, Alessi | armato2011lidc |
+| `Sallamm, Maha` | Sallam, Maha | armato2011lidc |
+
+**This is the only class of judgement call in the file, and it is the one to re-check.** The
+rule everywhere else is that an unsourced field is omitted. Here a field was *altered* on the
+grounds that the source looks corrupted, which is a weaker footing than omission. Confirm all
+five against the journal PDFs before submission and revert any that the article supports.
+
+#### 6. What is left: 10 VERIFY lines, all minor
+
+TCC's PMLR 306 page range; Wilson & Barrett's DOI; Barrett & Myers 2003-vs-2004; sFRC's exact
+title string; `song2022inverse`'s arXiv id; FlowDPS's ICCV page range; the LIDC **TCIA data
+DOI and its short-form author list**; the equal-contribution note on the MRM version; and
+version rechecks on the preprints. **CHEM is still a preprint** (the authors' own MCML listing
+says so, checked today) and **sFRC is not indexed in PubMed**, so both VERIFY lines that asked
+"has it been published" are now answered.
+
+| item | state |
+|---|---|
+| Entries | 21 -> **25** |
+| `and others` | 5 -> **0** |
+| `% VERIFY:` | 15 -> **10**, all minor |
+| `NO ENTRY YET` | 2 -> **0** |
+| Giannakopoulos et al. | **published**: Magn Reson Med 96(6):2937-2949, DOI 10.1002/mrm.70526 |
+| Second author's surname | **corrected** to Gautham Muthukumar |
+| FlowDPS | **sourced** (ICCV 2025) and its description corrected |
+| BraTS | **sourced** (Menze et al., TMI 2015) |
+| Barrett & Myers year | **resolved** -- 2003 release / 2004 catalogue / 2013 ebook |
+| Mondrian techreport | **deleted**; cite the book alone, no section number |
+| Departures from source | **5**, all surname artifacts, all flagged, all to re-check |
+| New run requested | **None** |
+
+---
+
+### D115 — Q5's Phase 4 sweep: the gap is still open, the non-conformal arm earned its place immediately, and one hit exposes a limitation in our own evaluation (2 Dec)
+
+Q5's next instance, run early because the manuscript is at cut. Two arms added since the last
+instance: a **non-conformal** query (D110, because three sweeps missed Bhadra et al. for having
+"conformal" in every query) and the **owns-vs-benchmarks** check (D112).
+
+**The targeted gap is still open.** Nothing calibrates at one acquisition operator and deploys
+at another.
+
+**The non-conformal arm justified itself on the first query.** Both significant hits were found
+by a query containing no form of the word "conformal", and neither would have surfaced
+otherwise: `zhao2026whenuncertaintyfails` contains **zero** occurrences of "conformal", and
+`deng2026acus` contains **two** -- against **114** occurrences of "coverage". A sweep keyed on
+"conformal" would have missed a paper that measures coverage of a nominal 90% interval in both
+of our CT geometries. **Keep this arm permanently.**
+
+#### 1. ACUS -- the closest published work to our headline, and not prior art
+
+*Deng, Xu, Huang, Liu, Gong, Huang, Niu and Yu, "ACUS: An Angular Calibrated Uncertainty Score
+for Incomplete-View CT," arXiv:2611.23752v1, 18 Nov 2026* (HKU, Sydney, Chongqing, USTC,
+Shenzhen Bay Lab). Read today.
+
+It scores a **nominal 90% predictive interval** on held-out projections in **sparse-view and
+limited-arc CT -- both our CT families** -- binned by **angular distance** from the acquired
+views, and reports that only **0.07 to 0.15** of query-angle forward projections land inside
+the interval. Nominal-90% undercoverage, measured, indexed by a distance, in our modality. On
+the face of it that is this project's headline.
+
+**It is not, and their own methods section is what settles it:** *"All orbits are simulated
+cone-beam renderings on one 50-view, 180 degree geometry, so a transfer experiment changes the
+object and the specialist, not the angular grid."* One geometry throughout. Their 12 uses of
+"transfer" are **cross-anatomy** (dental to chest, which they label a negative control, not a
+transfer success) and cross-model. `exchangeable`: **0 occurrences**. Their gap is the spacing
+between a held-out view and the nearest acquired one **inside one acquisition**, in the
+**projection** domain; ours is an image-domain threshold carried **between two acquisitions**,
+which is what breaks exchangeability between calibration and deployment sets.
+
+**Where it bites is §6.3, not §2.** Their angular gap **does** order interval scale, which is
+the shape of result §6.3 reports failing. The two distances are different objects -- sampling
+density within a scan versus a relationship between two operators -- but they look alike at a
+glance, and a reader who does not notice will read §6.3 as this project failing to find what
+Deng et al. found. §6.3 now makes the distinction explicitly and keeps our numbers beside it
+(arc ratio +0.8524 against the signed distance's -0.5046 cross-family). Added to §2 as well.
+
+#### 2. Zhao et al. -- independent convergence on §6.4, which is the one standalone contribution
+
+*Zhao, Xu, Yang and Liu, "When Uncertainty Fails to Localize Error: Voxel-Wise Reliability for
+Sparse-View CT Reconstruction," arXiv:2607.13682v6, 30 Nov 2026* (first two authors equal). A
+title that states §6.4's thesis, in §6.4's modality, **revised two days before this reading.**
+
+Their result: restricting the evaluation region from the whole volume to the object foreground
+takes the Spearman correlation between predictive dispersion and reconstruction error from
+**0.809 to 0.146** -- reconstruction and score map held fixed, consistent across 15 scenes and
+all three uncertainty constructions, and still **0.197** more than five voxels inside the
+foreground boundary.
+
+**It is convergence, not a scoop, and the distinction is mechanical.** Verified by full-text
+search: **no conformal prediction (0), no coverage (0), no ROC or AUROC (0), and no
+measurement/null decomposition (0).** They run no posterior-free null detector, derive no
+identity, and give no account of the *regime* in which the protocol is or is not safe. Applying
+D112's check: their own contribution is a **learned error predictor** from geometry and
+projection-residual features, and the dispersion finding is a property of the **baselines it
+improves on** -- so the dispersion result is theirs to claim but it is not their method.
+
+**§6.4 is therefore narrowed and strengthened at once.** Three groups now have three handles on
+the same object: their evaluation region, Giannakopoulos et al.'s smoothing choice (D113), and
+our null baseline plus the exact identity. What stays ours is the posterior-free detector that
+*outscores* the protocol, the identity that explains it, and the `cos theta` regime account
+that predicted the sign before the numbers. §6.4 now says this, and says it before claiming
+anything.
+
+#### 3. The part that costs us: a limitation in our own evaluation, found in their paper
+
+**§3.1's regions are a fixed grid partition, not anatomy masks**, so every AUROC in §6.4 is
+computed over all regions including non-anatomical area -- exactly the whole-volume condition
+Zhao et al. show can inflate the statistic by a factor of five.
+
+Two things bound it, and neither disposes of it:
+- The claim is a **margin between two detectors on identical regions**, not an absolute level.
+  A shared inflation does not by itself reverse an ordering.
+- The **brightness control is below chance** (0.427 and 0.371), which is hard to reconcile with
+  a result driven by an intensity or background artifact.
+
+But **the anatomy-restricted recomputation has not been run**, and it cannot be run here: it
+needs a bank pass, not a reanalysis. Recorded in §6.4 and as **§7 item 4** (the limitations list
+was renumbered to 13), described there as *the largest open methodological risk to the paper's
+one standalone contribution*.
+
+**This is the first new partner request in some time, and it is a good one.** The stamped banks
+carry anatomical overlays already (TotalSegmentator masks on CT, fastMRI+ boxes on MRI), so the
+restriction is available without new reconstructions: recompute §6.4's four-bank table over
+anatomy-only regions and report both. Cheap, and it protects the one positive result. **To be
+sent after 3 Dec**, with Q6's re-run and the §6.4 per-operator table.
+
+#### 4. The lesson
+
+D113's was that enumerating citations finds absences that reading cannot. **D115's is that a
+sweep's query terms encode an assumption about who else is working on your problem, and the
+assumption was wrong twice: "conformal" missed Bhadra et al. in three sweeps and would have
+missed both of today's hits.** The people measuring coverage of predictive intervals in CT are
+not calling it conformal prediction. Search the **quantity**, not the **framework**.
+
+| item | state |
+|---|---|
+| Targeted gap | **still open** -- nothing calibrates at one operator and deploys at another |
+| Non-conformal arm | **vindicated on the first query**; keep permanently |
+| ACUS | **cited** in §2 and §6.3; closest to the headline, not prior art (one geometry, by their own statement) |
+| Zhao et al. | **cited** in §6.4; independent convergence, different mechanism, no conformal/coverage/ROC/null-space |
+| §6.4's standing | **narrowed and strengthened** -- the caution is shared, the identity and regime are ours |
+| New limitation | **§7 item 4** -- grid-partition regions include background; recomputation unrun |
+| Limitations list | renumbered **1-13** |
+| Bibliography | 25 entries (2 added today) |
+| New run requested | **YES, one** -- anatomy-restricted recomputation of §6.4's table, after 3 Dec |
+
+---
+
+### D116 — The bibliography's judgement calls, settled from the registries: four confirmed, one reverted against me, one missing author found; and a planned deliverable has no owning task (3 Dec)
+
+D114 left 10 `% VERIFY:` lines and, more importantly, **five places where a field had been
+altered rather than omitted** — the file's only departures from source, each flagged as the
+thing to re-check. They are now checked against **Crossref** (the publisher's own deposited
+metadata) and **DataCite** (the DOI registry). The result splits three ways.
+
+#### 1. Four corrections confirmed
+
+Crossref's deposit for `10.1118/1.3528204` gives **van Beek**, **Batra**, **Vande Casteele**
+and **Sallam** — exactly as D114 wrote them against PubMed's `Van Beeke`, `Batrah`,
+`Casteele, Alessi Vande` and `Sallamm`. Those four judgement calls were right, and they are now
+publisher-sourced rather than inferred.
+
+#### 2. One reverted, against me
+
+D114 wrote **`Drozdzal`**, reasoning that the trailing *v* in PubMed's `Drozdzalv` was a
+data-entry artifact. **Crossref gives `Drozdzalv` too.** Two independent sources — one of them
+the journal of record's own deposit — agree against the correction, so it is **reverted**.
+
+**This is the entry to learn from.** The reasoning was plausible, the pattern-match was
+suggestive, and it was still an unsourced edit to someone's name. If the article carries a typo
+then the typo is the journal's, and a bibliography's job is to say what the article of record
+says. **No field in `references.bib` now departs from its source.**
+
+#### 3. One error the check found that nobody was looking for
+
+**PubMed's record for the LIDC paper omits an author.** Crossref lists **56**, PubMed **55**;
+the missing one is **Laurence P. Clarke**, now added. D114's entry cited a 56-author paper with
+55 authors — not a formatting slip but a dropped contributor, and it would have shipped.
+
+The check was aimed at four surnames and caught a missing person instead. **Verifying the thing
+you doubted is how you find the thing you did not.**
+
+#### 4. Three more VERIFY lines closed from primary registries
+
+- **The TCIA data DOI is `10.7937/K9/TCIA.2015.LO9QL9SX`**, confirmed from the DataCite record
+  itself: title *Data From LIDC-IDRI*, publisher The Cancer Imaging Archive, 2015. It carries
+  **56 creators**, so D114's 7-name "short form" — which was a guess, and labelled as one — is
+  replaced by the registry's list. Note TCIA renders two names differently from Crossref's
+  deposit for the companion paper (`Van Beek, Edwin J.R.`, `Casteele, Alessi Vande`); **each
+  entry follows its own source** and the difference is the registries', not ours.
+- **Wilson & Barrett's DOI is confirmed by Crossref** — this exact title, Optics Express 2(6),
+  page 254, issued 1998-03-16, authors Wilson and Barrett. It was an aggregator-only value in
+  D114 and is now publisher-sourced.
+- **`song2022inverse`'s arXiv id is 2111.08005**, from an arXiv API query on the exact title.
+
+**Still open, and all genuinely minor:** TCC's PMLR 306 page range and FlowDPS's ICCV 2025 page
+range (**DBLP serves an anti-bot interstitial to automated requests, so neither was sourced;
+both venues are conventionally cited without pages**), Barrett & Myers 2003-vs-2004 from the
+copyright page, sFRC's exact title string, the equal-contribution note on the MRM version, and
+version rechecks at submission.
+
+#### 5. A5 filed: the anatomy-restricted recomputation
+
+D115's new request is now `T1.5_cross_track_integration.md` ask **A5**, specified as a CPU
+re-analysis on existing banks: restrict to regions intersecting the anatomical overlay each bank
+already carries and re-run §6.4's five columns, reporting both versions. **No new
+reconstructions, no new bank columns, one command per bank.** Queued to send with A2a and A2b,
+which are also CPU-only and also still open.
+
+#### 6. The thing that is not a bibliography problem: a planned paper with no owning task
+
+§0 of the manuscript says the coverage-gap bound is out of this cut **"only because §23 gives
+it its own paper, and D104 leaves that plan intact."** The content is done — T3.7 is marked
+`Status: Written`, with Theorem 1, Proposition 2, Theorem 3, Corollary 4 and Proposition 5
+stated and proved, the matched form two-sided, the coupled W1 bound in, and the LIDC numbers
+landed (Theorem 1 at **72 of 72** ordered pairs, Corollary 4 loose by a **median factor of
+87**, and the required sentence that within a family the distance does not order the score-law
+shift).
+
+**But T3.7's deliverable is "the analytical section of the paper, in the order the paper uses
+it" — a section, not a standalone manuscript.** There is no analytical equivalent of
+`T1.7_preprint_draft.md`: no abstract, no introduction, no related work, no limitations section
+of its own. **All 21 tasks across the three tracks are delivered, and the second paper of the
+coordinated pair is not among them.**
+
+That is a gap in the plan rather than in anyone's work, and it is **not Track 1's to close
+unilaterally** — T3.7 is Track 3's authoring task and the pairing is a §23 decision. Raise it
+as the first item after 3 Dec, with two options to choose between: Track 3 assembles the
+standalone paper from T3.7, or §23's pairing is formally collapsed to one paper and the bound
+goes in as an appendix. **Either is defensible; leaving it unassigned is not.**
+
+| item | state |
+|---|---|
+| Surname departures from source | **5 → 0.** Four confirmed by Crossref, one (`Drozdzalv`) reverted against me |
+| LIDC paper author count | **55 → 56** — PubMed had dropped Laurence P. Clarke |
+| TCIA data DOI | **closed** — `10.7937/K9/TCIA.2015.LO9QL9SX`, 56 creators, from DataCite |
+| Wilson & Barrett DOI | **closed** — confirmed by Crossref, no longer aggregator-only |
+| `song2022inverse` arXiv id | **closed** — 2111.08005 |
+| `% VERIFY:` lines | 10 → **7**, all minor; two blocked by DBLP's bot check |
+| A5 (anatomy restriction) | **filed** in T1.5, CPU-only, to send with A2a/A2b |
+| Companion analytical paper | **content done, assembly unowned** — decision needed, not Track 1's alone |
+| Novelty claim | unchanged: the operator axis and the calibration layer |
+
+---
+
+### D117 — Track 2's 4 December delivery, adjudicated: Q6 reverses D43 and the score reduces to a known baseline; sFRC was run and disagrees; the per-operator table confirms §6.4; and the CT bank does not regenerate in the tail
+
+Track 2 delivered three asks and one unrequested finding. Record:
+`Documentation/T2.12_protocol_table_q6_and_sfrc.md`, branch `T2.12` (**not in this working
+tree**, so everything below is adjudicated from Track 2's written relay and from internal
+consistency against what this repository already holds).
+
+**First, the consistency check, because it is the cheap one and it passes.** The per-operator
+median for the LIDC row is **−0.119**. §6.4's table independently records spread **0.920**
+against null **0.801** for that bank, a difference of exactly **0.119**, computed in a different
+place at a different time. The nine values also median to −0.119 arithmetically. Two of the
+three deliverables are therefore anchored to a number already in the manuscript.
+
+#### 1. The per-operator table — §6.4's fourth row is now measured, and it confirms
+
+Nine operators, 51 LIDC test subjects. Spread ahead of the null at **9 of 9**, every interval
+clear of zero. Null − spread: sv180 **−0.068** [−0.129, −0.002], sv120 −0.124, sv90 −0.132,
+sv60 −0.135, sv45 −0.119, sv30 −0.117, la150 −0.119, la120 −0.113, la90 **−0.160**; median
+−0.119. In the table, and the Before-submission item is closed.
+
+**The one number to keep an eye on is sv180's**, whose interval reaches −0.002. It is the
+mildest operator — fewest missing views, least null space — so the smallest gap is where the
+mechanism predicts it, which is reassuring rather than otherwise. But "every interval clear of
+zero" rests on 0.002 at that operator and the sentence should not be hardened beyond that.
+
+#### 2. Q6 — answered YES, reversing D43, and this is the consequential one
+
+`s_free` is **anatomy-confounded on both stamped banks** under the rule **pre-registered before
+any reportable bank existed** and run unchanged: ρ with anatomical content **+0.904** (CT/LIDC)
+and **+0.939** (M4Raw); partial ρ with invention, content held fixed, **−0.262** and **−0.410**
+against a required **+0.20** — not short of the bar but the wrong side of zero. `s_disagree` and
+the combined score are invention-driven on both.
+
+**The project wrote down what this would mean before it could know.** Q6's own entry carries,
+from September: *"with `s_residual` structurally dead for data-consistent solvers, the score is
+effectively `s_free` + `s_disagree`. If `s_free` also turns out to track anatomy rather than
+invention, the whole thing reduces to cross-sample disagreement — a posterior-spread detector,
+which is a known baseline, not this project's contribution."* **That is now the reading.** It
+is in §7.3 as a settled limitation rather than an open question, and D43's development-bank
+"no" is marked superseded with its text retained, because the contrast is why Q6 was kept
+standing instead of closed in September.
+
+**On CT the decomposition fails on efficiency too**, which is the D2 line Track 2 flagged:
+`s_disagree` alone flags **0.382** of region area against **0.476** for the combined score. Adding
+`s_free` costs area and buys no validity.
+
+**Why this does not move §6, and where it makes §6.4 stronger.** Neither stamped bank carries
+detection claims — the script prints NOT REPORTABLE on both — and no result in §6 rested on the
+score being good; §2 has said since D31 that the score is machinery for the operator axis. What
+changes is that §6.4's caution gets sharper: the quantity that outscores posterior dispersion at
+9 of 9 operators on both mismatched-prior banks is now *measured*, where it has been checked, to
+**anti-correlate with invention once anatomy is held fixed.** A protocol that cannot separate
+those two cases is not weak; it is not measuring what it reports.
+
+**The limit of that, stated in §6.4 and not transported.** The confound is measured on the two
+**stamped medical-prior** banks, which are the banks where `s_free` **loses**. The 9-of-9 result
+is on the two **face-prior** banks and ρ(s_free, anatomy) is **unmeasured there**. §4.2's
+identity makes the transport plausible — at `cos θ ≈ 0`, `err_free² ≈ s_free² + free_content²`,
+so a `s_free` that tracks anatomy would give detector and label a shared driver, which would be
+the mechanism of the entire 2 × 2 — but that is a prediction and §6.4 says so. **Filed as ask
+A6**: two numbers per bank, same script, CPU. It is the cheapest outstanding request and the
+highest-leverage, because it would convert §6.4 from a measured regularity into a mechanism.
+
+**Methodological note accepted.** Track 2's script stops at its identity check on LIDC (P-45)
+and they ran it through a wrapper leaving our file untouched; both routes agree to within
+**0.006**. That is smaller than every effect reported from it, and the wrapper not touching the
+pre-registered module is the right call.
+
+#### 3. sFRC — run, and it does not confirm us
+
+20 test subjects, 180 regenerated pairs, the authors' own CT settings, **no threshold tuned on
+our data** (which is the condition §6.4's circularity argument requires, and it was met).
+
+Agreement would appear as a **negative** correlation between sFRC's cutoff and `err_free`. It is
+**positive at 7 of 9** operators, median **+0.376**, la90 the only negative (−0.248). sFRC's
+AUROC for our label is **0.379** at the median — below chance. **Six sensitivity runs agree.**
+
+§7.2's limitation has now changed shape three times and this is the honest form: *no matching
+alternative existed* → *one exists and has not been run* → **an independent published criterion
+was run and did not confirm ours.** Rewritten accordingly.
+
+**Two secondary findings, both reported, one of them explicitly exploratory.** At the
+**operator** level the two agree completely: sFRC's marked rate and our label's positive rate
+**rank identically** across the nine operators, so the disagreement is within-image and not
+about which acquisitions invent more. And — formed after seeing the disagreement, so labelled
+exploratory, as Track 2 labelled it — the two appear sensitive to different quantities: sFRC's
+cutoff follows patch contrast (**+0.651**), `err_free` follows hidden content (**+0.843**), and
+against the **relative** label `err_free / free_content` sFRC takes the expected sign at **9 of
+9**, median **−0.320**.
+
+#### 4. The relative label — decided, and deliberately not promoted
+
+Track 2 left this to Track 1. **Decision: report the relative label beside the absolute one in
+§4.3; the absolute label stays primary and keeps the claims.**
+
+Three independent lines now favour the relative form: §4.2's identity makes it the quantity the
+score is monotone in (D38); Q6's confound is that mismatch measured; and the external criterion
+sides with it at 9 of 9 where it contradicts the absolute label at 7 of 9. That is enough to
+**report** it and not enough to **promote** it. The absolute label is what was pre-registered,
+and two of its three challengers arrived after the fact — one of them from a check that did not
+exist in this project when the label was fixed. **Swapping the primary label on the strength of
+a result seen afterwards is the steering this log has refused when the result was unfavourable,
+and it does not become acceptable because this one is interesting.** §4.3 states the reasoning
+so a reader can disagree with the choice rather than guess at it.
+
+#### 5. P-46 — the finding nobody asked for, and the one with the widest blast radius
+
+Re-running the solver from the stored seeds reproduces **72 of 180** CT pairs under Track 2's
+reproduction rule, and **none at la120 or la90**. The median region is within 1% in **168 of
+180** pairs; **the 99th percentile is off by up to 43%.** Cause read from the code
+(non-deterministic `grid_sample` backward plus the best-iterate CG) and **not traced.**
+
+**Stored numbers are unaffected and every reported result stands** — the banks are internally
+consistent and are what the paper quotes. What fails is a claim this repository was making:
+`reproducing.md` §6 said to expect agreement "to the tolerance `dispersion_baseline.py` checks
+(1×10⁻² relative on `s_disagree`), not equality." **That tolerance is the wrong shape, not the
+wrong size.** It describes the middle of the distribution — 168 of 180 medians inside 1% — and
+says nothing about a tail that moves by 43%.
+
+**Why the tail is the part that matters here, which is worth spelling out: a conformal threshold
+at nominal 0.90 coverage *is* an upper quantile.** A threshold recomputed from a regenerated CT
+bank need not match the stored one even where every median agrees. Nothing reported changes,
+because nothing reported was regenerated — but "run the config and you get the bank" is not
+available, and a replicator should expect tail-derived quantities to differ first. In
+`reproducing.md` §6 and as §7 item 13 (list renumbered to 14).
+
+**One pattern noted and not concluded from:** la90 and la120 are where reproduction fails
+entirely, la90 carries the largest null−spread gap (−0.160), and la90 is the only operator where
+sFRC's correlation takes the expected sign. Three unrelated measurements single out the most
+ill-posed operators. That may be one cause or three coincidences; **it is not traced and is not
+claimed.**
+
+#### 6. Defaults accepted
+
+P-46 not fixed before T1-F: **accepted** — it changes no stored number and the limitation is
+now written where a replicator will meet it. **w13 stays unbuilt**: accepted, ruled out in
+October on cost (+0.950 to +0.952 for ~25 GPU hours). The sFRC manuscript wording and the
+relative-label decision were Track 1's and are taken above.
+
+| item | state |
+|---|---|
+| §6.4 per-operator row | **delivered and in the table**; median −0.119 matches 0.920 − 0.801 exactly |
+| sv180's interval | **[−0.129, −0.002]** — "clear of zero" rests on 0.002 there; do not harden |
+| Q6 | **ANSWERED YES, reversing D43.** Pre-registered rule, run unchanged, wrong side of zero on both banks |
+| The score | **reduces to posterior spread**, a known baseline — exactly as the D35 note predicted in advance. §7.3 |
+| D2 / the decomposition | **does not earn its place on CT** either: 0.382 vs 0.476 flagged area |
+| §6.4's standing | **strengthened** — the detector that beats the protocol anti-correlates with invention |
+| Transport to face-prior banks | **not claimed.** Filed as **A6**, two numbers per bank, CPU, highest leverage outstanding |
+| sFRC | **run, disagrees** patch-wise (AUROC 0.379); agrees on operator ordering and on the relative label 9 of 9 |
+| Relative label | **reported in §4.3, not promoted.** Absolute stays primary — pre-registration over a post-hoc preference |
+| P-46 | `reproducing.md` §6 corrected; **§7 item 13**; stored numbers unaffected |
+| Limitations list | renumbered **1–14** |
+| New run requested | **A6** (and A5 remains open) |
