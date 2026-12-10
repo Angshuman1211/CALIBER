@@ -156,8 +156,21 @@ buried.
   every quantity where both have a value, including the direction of the gap-distance
   relationship. Every number in this repository is attached to a named bank, and a bank's
   manifest records which claims it carries.
-- **No external validation of the hallucination criterion.** An independently published
-  patch-wise measure covers the same modalities and regimes and has not been run against ours.
+- **The external criterion was run and did not confirm ours.** An independently published
+  patch-wise measure (sFRC, by authors at the U.S. FDA) covers the same modalities and regimes.
+  Run against our label on CT at its authors' own settings, with nothing tuned on our data, it
+  **disagrees patch by patch** — AUROC 0.379 for our label, below chance, with six sensitivity
+  runs agreeing. The two criteria do agree on which *acquisitions* invent more, ranking the
+  nine operators identically, and the disagreement appears to be about what each is sensitive
+  to rather than noise. Reported in full rather than held back — **and one check on it is still
+  open**: the run used regenerated reconstructions, and this repository has a separate finding
+  that regeneration does not reproduce the stored bank in the tail, so whether the patch-level
+  comparison is clean depends on which reconstruction the label was taken from. The
+  operator-level agreement is unaffected either way.
+- **The non-conformity score is a posterior-spread detector**, which is a known baseline and
+  not a contribution of this work. Its null-space component is measurably anatomy-confounded
+  on both stamped banks, on a rule registered before the banks existed. No result here rests on
+  the score being good — but nobody should read it as the novelty.
 - **One solver family carries the results**, one operator grid, single-coil MRI, and the CT
   forward operator is ours rather than a scanner's.
 

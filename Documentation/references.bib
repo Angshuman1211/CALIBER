@@ -96,9 +96,10 @@
 @inproceedings{doula2026tcc,
   author    = {Doula, Achref},
   title     = {Conformal Calibration Transfer},
-  booktitle = {International Conference on Machine Learning},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
   series    = {PMLR},
   volume    = {306},
+  pages     = {26291--26318},
   year      = {2026},
   eprint    = {2609.10737},
   archivePrefix = {arXiv}
@@ -107,7 +108,11 @@
 % note: cited in the LIMITATIONS, not in related work -- its Theorem 3.1 supports a
 %       negative result of ours. There is NO "fails below ESS 50%" threshold in this
 %       paper; that was fabricated in D104 and withdrawn in D108.
-% VERIFY: page range in PMLR 306. Still not sourced.
+% RESOLVED (D122): page range sourced from the PMLR volume index itself,
+%       5 Dec 2026 -- "PMLR 306:26291-26318" -- which also gives the booktitle as
+%       the **43rd** International Conference on Machine Learning and confirms the
+%       single author. DBLP had blocked this with a bot interstitial; the publisher
+%       served it directly.
 
 % =====================================================================
 % Hallucination - the criterion, its sources, and the alternatives
@@ -150,7 +155,13 @@
 %         - 2013 is the Wiley ELECTRONIC REISSUE, which is what CHEM cited
 %       Keep 2004. A reviewer who sees 2003 or 2013 elsewhere is not seeing a
 %       mistake.
-% VERIFY (minor): 2003 vs 2004 from the book's own copyright page, if to hand.
+% RESOLVED (D122) by decision, with the evidence recorded. Three defensible years
+%       and no access to the copyright page: Wiley's product page gives Oct/Nov 2003
+%       (release), library catalogues give 2004, the Wiley ebook reissue is 2013, and
+%       Crossref carries a **Medical Physics review of the book dated April 2004**
+%       (10.1118/1.1677252) -- consistent with a late-2003 or early-2004 print date.
+%       **Keeping 2004**, which is the conventional citation and what this repository
+%       already used. Not worth another source: nothing depends on it.
 
 @article{bhadra2021hallucinations,
   author  = {Bhadra, Sayantan and Kelkar, Varun A. and Brooks, Frank J. and
@@ -204,7 +215,10 @@
 % note: all four authors at the U.S. FDA / CDRH. The alternative external criterion
 %       we name and have not run (section 7.2).
 % RESOLVED (D114): NOT indexed in PubMed as of 2 Dec 2026, so treat as a preprint.
-% VERIFY: exact title string against the arXiv listing, and whether v2 is latest.
+% RESOLVED (D119): title string, author list and version confirmed from the arXiv API,
+%       5 Dec 2026 -- "sFRC for assessing hallucinations in medical image restoration",
+%       Kc / Zeng / Soni / Badano, v1 4 Mar 2026, **v2 (7 May 2026) is still the latest**.
+%       Title is lower-case after "sFRC" in the original; kept as the authors wrote it.
 
 @article{giannakopoulos2026pixelwise,
   author  = {Giannakopoulos, Ilias I. and Gautham Muthukumar, Lokesh B. and
@@ -344,7 +358,11 @@
 %       the repository. Authors at KAIST; ICCV 2025.
 % CORRECTION (D114): ACKNOWLEDGEMENTS described it as "flow-matching posterior
 %       sampling". Its actual title is "Flow-DRIVEN Posterior Sampling".
-% VERIFY (minor): ICCV 2025 proceedings page range.
+% RESOLVED (D122) by establishing there is nothing to get: the CVF ICCV 2025 Open
+%       Access index loads and carries **no page ranges at all** (no "pp." anywhere),
+%       because CVF proceedings are not paginated. CVF papers are conventionally
+%       cited without pages, as the NeurIPS entries here are. **No `pages` field.**
+%       If an IEEE-paginated form is ever needed, it is not available from CVF.
 
 @inproceedings{song2022inverse,
   author    = {Song, Yang and Shen, Liyue and Xing, Lei and Ermon, Stefano},
