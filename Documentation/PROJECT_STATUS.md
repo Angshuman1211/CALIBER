@@ -54,6 +54,8 @@ file and the decision log disagree, the log is right.
 |---|---|
 | **The score does not beat a dispersion baseline** | Settled negative on both routes that were built to test it (D68 direction label 0 of 3; D73 12 cells to 1 of 32) |
 | **Detection is not reportable** | Even on the medical prior the score beats the anatomy control at 1 of 8 operators, and `s_disagree` alone out-ranks the combined score |
+| **The score is a posterior-spread detector** — **settled component-wise, D117** | Q6, on the pre-registered rule: `s_free` is **anatomy-confounded** on both stamped banks (ρ with anatomy +0.904 / +0.939; partial ρ with invention **−0.262 / −0.410**, the wrong sign). `s_disagree` and the combined score are invention-driven; `s_free` is not. With `s_residual` structurally dead, what remains is cross-sample disagreement — **a known baseline**. Reverses D43 |
+| **The external criterion does not confirm the label** — **D117** | sFRC run on CT at its authors' settings, nothing tuned on our data: AUROC **0.379**, correlation positive at 7 of 9 where agreement would be negative. Operator ordering agrees; patches do not |
 | **The strong cross-domain claim fails** | The two modalities' coverage curves do not collapse onto one; the MRI distance barely orders its gaps |
 | **The curve-collapse test is uninformative here** | It "collapses" in all three readings — and so does the `group_conditional` control, which should show no trend at all. A pass that the control also passes is a lack of power, not a demonstration |
 
@@ -67,8 +69,17 @@ file and the decision log disagree, the log is right.
   (tightness median 0.72). What does not exist is now only the *positive* form of T3.6's
   row 5: within family the operator distance does not order the score-law shift (ρ −0.16
   to +0.18 on 66 of 72 pairs), which is the same verdict D102 reached from the other side.
-- **Nothing else.** All twenty-one tasks have a document; what is missing is claims, not
-  deliverables.
+- **One planned deliverable has no owning task** (D116, 2 Dec). §0 of the preprint keeps the
+  coverage-gap bound out of this cut *"only because §23 gives it its own paper."* That paper's
+  content is done — T3.7 is `Status: Written`, Theorem 1 holding at **72 of 72** ordered pairs,
+  Corollary 4 loose by a median factor of **87** — but T3.7's deliverable is *"the analytical
+  section of the paper"*, a section rather than a standalone manuscript, and there is no
+  analytical equivalent of `T1.7_preprint_draft.md`. **All twenty-one tasks are delivered and
+  the second paper of the coordinated pair is not among them.** Decide: Track 3 assembles it
+  from T3.7, or §23's pairing is collapsed and the bound goes in as an appendix. Either works;
+  leaving it unassigned does not.
+- **Nothing else.** Every one of the twenty-one tasks has a document; what is otherwise missing
+  is claims, not deliverables.
 - ~~**A single reportable number.** Every bank fails a gate (§5).~~ **OBSOLETE, D82 and D-072.** The LIDC CT bank carries **coverage** claims. What is true instead, per D101: the core demonstration and the group-conditional fix are supported on that bank at 9 of 9 operators, and **0 of 4** operator-aware refinements are.
 
 ---
@@ -267,11 +278,20 @@ field evaluates hallucination detectors, with the identity that predicts when it
 
 ## 4. Results that have NOT landed
 
-### 4a. The score does not beat a simpler baseline — settled
+### 4a. The score does not beat a simpler baseline — settled, and now settled component-wise too
 
 Posterior dispersion ranks hallucinations within **0.001–0.012 AUROC** of `s_disagree` at
 every operator. Two routes were built to test whether the decomposition contributes; both are
-now answered.
+now answered — and a third, component-level answer arrived on 4 Dec.
+
+**Route 3 — Q6, on the stamped banks (D117).** Under the rule pre-registered before any
+reportable bank existed, **`s_free` is anatomy-confounded on both**: ρ with anatomical content
++0.904 (CT/LIDC) and +0.939 (M4Raw), partial ρ with invention −**0.262** and −**0.410** against
+a required +0.20. `s_disagree` and the combined score are invention-driven; `s_free` is not.
+On CT the decomposition also loses on efficiency — `s_disagree` alone flags 0.382 of area
+against 0.476 combined. **With `s_residual` structurally dead, what remains is cross-sample
+disagreement: a posterior-spread detector, a known baseline.** This reverses D43's
+development-bank "no", and Q6's own September note had written the consequence down in advance.
 
 **Route 1 — the solver ablation (D68).** DDNM replaces the range component structurally, so
 the posterior spread is already confined to the null space. DPS leaves more room. Premise
@@ -557,8 +577,21 @@ catch them:
 - Operator shift changes the measurement **process**, so it is **not covariate shift** and the
   textbook weighted-CP correction does not transfer.
 - **Solver held fixed** within any one coverage curve.
-- **No external validation of the label.** The one published alternative (Tivnan 2024)
-  disagrees at κ ≈ 0 and mostly flags background.
+- **The external validation was run and did not confirm the label (D117, 4 Dec).** sFRC
+  (FDA/CDRH), on CT at its authors' settings with nothing tuned on our data: AUROC **0.379**
+  for our absolute label, correlation positive at 7 of 9 operators where agreement would be
+  negative, six sensitivity runs agreeing. Operator-level ordering agrees; the patch-level
+  disagreement does not. **One check open (D119):** the run used 180 regenerated pairs and
+  P-46 found 108 of 180 regenerated CT pairs do not reproduce the bank, all of la120/la90
+  among them — so the patch-level number is provisional until it is known whether `err_free`
+  came from the regenerated reconstruction or the stored bank. The earlier published
+  alternative (Tivnan 2024) also disagrees at κ ≈ 0 and mostly flags background.
+- **`s_free` is anatomy-confounded** on both stamped banks (Q6/D117, pre-registered rule):
+  ρ with anatomy +0.904 / +0.939, partial ρ with invention −0.262 / −0.410. The score is
+  therefore a **posterior-spread detector** — a known baseline.
+- **The CT bank does not regenerate from its own seeds in the tail** (P-46): 72 of 180 pairs,
+  none at la120 or la90; medians within 1% in 168 of 180 but the 99th percentile off by up to
+  43%. Stored numbers are unaffected; "run the config and get the bank" is not available.
 - **Volume, not patient, is the clustering unit on MRI**, so MRI intervals are optimistic by
   roughly the volumes-per-patient factor.
 - **The CT forward operator is ours**, not a scanner's, and its pseudo-inverse is approximate.
@@ -676,7 +709,7 @@ The second (analytical) paper now has T3.6 and T3.7 to build on.
 
 | Document | Holds |
 |---|---|
-| `problems_and_decisions.md` | Track 1's log, **D1–D117**, open questions, cross-track contracts |
+| `problems_and_decisions.md` | Track 1's log, **D1–D122**, open questions, cross-track contracts |
 | `decision_log.md` | Cross-track decisions, **D-001–D-072** |
 | `T2_problems_and_decisions.md` | Track 2's problem log, **P-01–P-45**, plus the index of every cross-track decision |
 | `T1.1`–`T1.7` | Track 1's per-task records; `T1.7_preprint_draft.md` is the narrowed paper |

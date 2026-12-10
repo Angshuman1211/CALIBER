@@ -2299,7 +2299,19 @@ The T1.1 projector utilities (WI-2) are the substrate for the subspace-distance 
 ### Q2 — Region definition for the flags — **RESOLVED by D20** (retained for the reasoning)
 "Per-region" is used throughout the blueprint without fixing what a region is — pixel, patch, superpixel, or annotated anatomical/pathological structure. It determines the multiplicity correction, the flag-area metric, and how fastMRI+ annotations are matched to flags. Note the tension: fastMRI+ labels are lesion-level bounding boxes, so evaluation naturally lives at that scale even if calibration runs on patches.
 
-### Q3 — How many solver draws per reconstruction — **statistical half RESOLVED (8 draws); cost half still open**
+### Q3 — How many solver draws per reconstruction — **cost half ANSWERED 5 Dec (D121): 21.0 s/draw at 320², 21 h GPU for the bank of record. And the 8-draw ruling was NEVER APPLIED — every reportable bank ran 4.**
+
+> **D121, 5 Dec 2026.** The cost half is answered from Track 2's own records, with no new run:
+> **84 s per (subject, operator) pair** at 320² with `n_posterior: 4` and `n_steps: 24`
+> (T2.11 §1d) → **21.0 s per draw**, **0.875 s per UNet forward**, **21.0 h GPU** for the
+> 900-pair bank (25 h wall clock with the 80 °C thermostat and three checkpoint stops).
+> **But the ruling below is 8 draws and every reportable bank ran 4** — `w12_ct_lidc_gpu.yaml`
+> and `w11_m4raw_brats_gpu.yaml` both carry `n_posterior: 4`. At 4 draws the table below gives
+> a **worst trial of 0.934**, under the 0.95 bar the ruling was built on. **No decision records
+> the change**, and caveat (a)'s "re-measure once T2.2 lands" was never executed either. See
+> D121; the ruling text is kept intact below.
+
+**Original ruling, retained — statistical half RESOLVED (8 draws); cost half was open**
 The score combines null-space structure with cross-sample disagreement, so it needs several solver draws per measurement set. Draws x calibration-set size x number of operator regimes is the dominant compute cost of the whole project. Following D18 the question splits: the *statistical* half is measurable now on a mock sampler; the *cost* half (seconds per draw) waits on T2.2. Multiply at integration.
 
 **Statistical half, measured** (`scripts/draw_budget.py`, 128^2, R=4, injected hallucination, 5 trials, reference 256 draws). The metric is **rank** correlation against the reference, not RMS error: conformal calibration thresholds the score, so a uniformly mis-scaled score that orders regions identically produces identical flags. A reordering is what costs.
@@ -5907,3 +5919,415 @@ relative-label decision were Track 1's and are taken above.
 | P-46 | `reproducing.md` §6 corrected; **§7 item 13**; stored numbers unaffected |
 | Limitations list | renumbered **1–14** |
 | New run requested | **A6** (and A5 remains open) |
+
+---
+
+### D118 — The D117 sweep: four live documents, the public README among them, were still saying the external criterion had not been run (4 Dec)
+
+D117 adjudicated Track 2's delivery into the preprint. **It did not, by itself, make the rest of
+the repository true.** Applying T1-F's rule — *a withdrawal is done when every document that
+repeats the claim has been grepped, not when the log records it* — found the claim alive in four
+live documents and one standing instruction.
+
+Grepped for `not been run | have not run | not yet run | unrun`, then for the score's
+component claims. What came back:
+
+| document | said | status |
+|---|---|---|
+| **`README.md`** (PUBLIC) | *"An independently published patch-wise measure covers the same modalities and regimes and **has not been run against ours**"* | **false since 4 Dec** |
+| **`ACKNOWLEDGEMENTS.md`** (PUBLIC) | sFRC is *"the external criterion we name as available and **have not yet run**"* | **false since 4 Dec** |
+| **`T1.7_preprint_draft.md` §2** | sFRC *"**unrun against our labels**, which §7 states as a limitation"* | **false**, and §7.2 three sections later said the opposite |
+| **`T1.7_preprint_draft.md`, Before submission** | *"(ii) sFRC, the alternative criterion **we have not run**"* | **false** |
+| **`T1.7_manuscript_method_and_analysis.md`** (the long-form primary, still live) | *"the honest threat is 'a matching alternative exists and **has not been run**'"* | **false** |
+| **`T1.6` items 2 and 3** | **instructions** to write exactly that wording | **a live instruction to reintroduce the error** |
+
+All corrected. The T1.6 items are marked superseded rather than rewritten, per the
+keep-the-original convention, with the reason and the current wording given inline.
+
+#### The one that matters most
+
+**The preprint contradicted itself across three sections.** §2 said sFRC was unrun; §7.2, added
+the same day, said it had been run and disagreed. A reader reaching §7.2 would have found the
+paper's own related-work section asserting the opposite. That is worse than either statement
+alone, and it is the specific hazard of adjudicating a delivery section by section.
+
+**And the README is public.** It is the second time in ten days that the public face of the
+repository has been found carrying a claim the log had already overturned — the first was T1-F's
+ρ = +0.976 in the abstract. The failure mode is not that the log is wrong; it is that **writing
+the log entry feels like finishing the job.**
+
+#### What the public documents now say
+
+The README gains two lines rather than losing one, because both of D117's negatives belong where
+a reader meets the project first: that the external criterion **was run and disagrees** (AUROC
+0.379, with the operator-level agreement and the six sensitivity runs stated), and that **the
+non-conformity score is a posterior-spread detector**, a known baseline, with its null-space
+component measurably anatomy-confounded. `ACKNOWLEDGEMENTS.md` now records that sFRC did not
+confirm the label *"with the same prominence it would have been given had it agreed"*, which is
+the test any acknowledgement of an external check should pass.
+
+#### Two further things the sweep found, unrelated to sFRC
+
+- **`PROJECT_STATUS.md` §7b's scope limits** had no entry for the anatomy confound or for P-46,
+  and its external-validation bullet still cited only Tivnan 2024. All three added. §4a gains
+  Q6 as **Route 3** beside the two routes already there, and §1's verdict table gains two rows.
+- **§1's "What does not exist" claimed `"Nothing else. All twenty-one tasks have a document;
+  what is missing is claims, not deliverables."`** D116 had already found that false: the
+  companion analytical paper is a planned deliverable with **no owning task**. The section now
+  says so, with the two options and the note that leaving it unassigned is the only bad choice.
+  **A status document that says nothing is missing is the one place a missing thing hides.**
+
+#### The lesson, which is a sharpening of T1-F's
+
+T1-F: grep for the claim's *number*, not its name. **D118: grep for the claim's *negation*
+too, and grep the instructions, not only the prose.** The stale text here contained no number
+to grep — it was the phrase "has not been run", which is what a correct document said yesterday.
+And two of the six hits were *instructions to write it*, which prose-only greps do not reach.
+
+**Adopt as a gate:** when a delivery flips a claim, the same session greps for the claim's old
+wording across every live document **and** every task document's action items, before the log
+entry is called done.
+
+| item | state |
+|---|---|
+| Stale sFRC claims found in live docs | **6** (2 public, 2 in the preprint, 1 in the long-form manuscript, 1 a standing instruction) |
+| Preprint self-contradiction | §2 against §7.2 — **resolved** |
+| `README.md` | **corrected**, and gains the score's standing as well |
+| `ACKNOWLEDGEMENTS.md` | **corrected** |
+| `T1.7_manuscript_method_and_analysis.md` | **corrected** with the full numbers |
+| `T1.6` items 2 and 3 | **marked superseded**, original retained |
+| `PROJECT_STATUS.md` | §1 verdict +2 rows, §4a +Route 3, §7b +3 limits, "what does not exist" corrected |
+| New run requested | **None.** A5 and A6 remain open from D116/D117 |
+
+---
+
+### D119 — The sFRC negative may be confounded by P-46, and the two numbers that say so were in the same delivery (5 Dec)
+
+D117 adjudicated Track 2's four items separately and noted, as a coincidence not concluded
+from, that *"la90 and la120 are where reproduction fails entirely… and la90 is the only
+operator where sFRC's correlation takes the expected sign."* Re-reading the entry: it is
+probably not a coincidence, and the reason was in the delivery all along.
+
+**The counts match exactly.** The sFRC run was computed on **180 regenerated pairs** (item 3).
+P-46's reproduction check was computed on **180 CT pairs** and found **72 of 180** reproducing,
+**none at la120 or la90**, with the 99th percentile moving by up to **43%** (item 4). Two
+numbers from the same delivery, almost certainly the same regenerated set.
+
+**The question that decides whether the sFRC result means anything:** was `err_free` recomputed
+from the same regenerated reconstruction sFRC was handed, or read from the stored bank?
+
+- **Same reconstruction** → the pairing is internally consistent. The correlation is valid for
+  those reconstructions, and only its comparability to the bank's other rows is affected.
+- **Stored bank** → sFRC's map was scored against a label derived from a **different**
+  reconstruction, at 108 of 180 pairs including every pair at la120 and la90. **That is a
+  confound capable of producing a below-chance AUROC on its own**, and 0.379 is what was
+  reported.
+
+**The suggestive detail cuts both ways and that is the point.** la90 is the only operator where
+sFRC takes the expected sign, and la90/la120 are where reproduction fails completely. Either
+la90 genuinely differs because it is the most ill-posed operator, or its number is the most
+disturbed of the nine. **From Track 1 those are indistinguishable**, and no amount of re-reading
+the relay separates them.
+
+#### Why this is logged rather than noted
+
+**The negative is already published.** By D118 it was in §7.2 of the manuscript, in `README.md`
+as one of two headline caveats, in `ACKNOWLEDGEMENTS.md` as a credit to the authors of a check
+that did not confirm us, and in `PROJECT_STATUS.md` §7b as a standing scope limit. That was the
+right thing to do with a negative result — and it means a confound in it is now a published
+error rather than an internal one.
+
+All four now carry the open check. §7.2 says to read the patch-level disagreement as **reported
+and not yet established**; `README.md` and `PROJECT_STATUS.md` say the same in one sentence
+each. **The operator-level agreement is left unqualified** — ranking nine marked rates is
+coarse relative to a per-patch correlation, so it is the part least exposed to a per-pair
+reconstruction mismatch.
+
+Filed as ask **A7**, ahead of A6 and A5: it is one line to answer if the detail was recorded,
+and it gates a result already in a public document.
+
+#### The lesson, which is about how a multi-item delivery gets read
+
+D117 adjudicated four items in order and checked each against the repository. **It did not check
+them against each other.** The confound is not visible in item 3 or item 4 alone; it is visible
+only in the fact that both say 180. Two of the four items shared a number and nothing in the
+adjudication was looking for that.
+
+**Gate: when a delivery contains several results, list the sample counts side by side before
+adjudicating any of them.** Shared denominators mean shared inputs, and shared inputs mean one
+item can be the explanation of another.
+
+| item | state |
+|---|---|
+| sFRC patch-level disagreement (AUROC 0.379) | **provisional** pending A7 — may be confounded by P-46 |
+| sFRC operator-level agreement (ranks identical) | **unaffected**, left unqualified |
+| §7.2, `README.md`, `PROJECT_STATUS.md` | all three now carry the open check |
+| `ACKNOWLEDGEMENTS.md` | left as is — it credits the authors and makes no numerical claim |
+| A7 | **filed, ahead of A6 and A5**; one line to answer |
+| Bibliography | sFRC title, authors and version confirmed from the arXiv API; **v2 is latest**. 6 `% VERIFY:` lines left |
+| New run requested | **A7** (conditional re-run only if the answer is "stored bank") |
+
+---
+
+### D120 — P-46 traced: the source is the autograd adjoint, the amplifier is the CG recurrence (1e-7 → 52% in seven iterations), the best-iterate argmin is only the reporter, and two of my own hypotheses are refuted (5 Dec)
+
+Track 2 read P-46's cause off the code — *"non-deterministic `grid_sample` backward plus the
+best-iterate CG"* — and did not trace it. Traced here, on CPU, at 64² with the real operator.
+
+#### 1. The source, confirmed from PyTorch's own documentation
+
+`CTProjectionOperator.adjoint()` computes `A^H y` as the **autograd VJP of `forward()`**
+(`ct.py:108-120`), and `forward()` calls `F.grid_sample`. PyTorch 2.11's own
+`use_deterministic_algorithms` docstring lists, verbatim:
+
+> *"`torch.nn.functional.grid_sample` when attempting to differentiate a CUDA tensor"*
+
+That is precisely this operation. And `_AtA(x) = adjoint(forward(x))` (`ct.py:142-144`), so
+**the non-determinism enters at every CG iteration, not once.** Verified locally that the CPU
+backward *is* deterministic — so this is a GPU-only defect, which is also a free workaround.
+
+#### 2. The amplifier, measured — and it is not what Track 2 or I named
+
+Perturbing every adjoint by **1e-7 relative** (float32 rounding scale) on sv180, and tracking
+the residual against an unperturbed run:
+
+| iteration | 1 | 2 | 4 | 5 | 6 | **7** | 8 | 20 |
+|---|---|---|---|---|---|---|---|---|
+| relative divergence | 7.8e-8 | 1.9e-7 | 9.0e-7 | 7.8e-5 | 2.2e-3 | **5.2e-1** | 5.6e-1 | 9.0e-2 |
+
+**Rounding-scale input becomes a 52% relative difference in the residual by iteration seven** —
+about seven orders of magnitude of amplification in seven steps. The CG recurrence
+`p = r + (rs_new/rs_old) * p` on a **rank-deficient** `A^T A` is the amplifier. The docstring
+already says *"pushing iterations past that point amplifies accumulated rounding error in
+near-null directions"*; what is new is the rate, and that it is reached well inside the default
+20-iteration budget rather than past it.
+
+#### 3. Where the error lands, which matches P-46's signature
+
+Returned-image deviation under the same 1e-7 perturbation, five trials, relative to peak:
+
+| operator | `k_best` across 6 runs | median \|d\| | p99 \|d\| | max \|d\| |
+|---|---|---|---|---|
+| sv180 | 19, **14**, 19, 19, **14**, **14** | 0.47% | 2.43% | 2.90% |
+| sv30 | 20, **14**, 20, 20, **13**, 20 | 0.37% | 4.27% | 4.71% |
+| la150 | 19, 19, 19, 19, **20**, 19 | 0.30% | 1.12% | 1.93% |
+| la120 | 20, 20, 20, **16**, **16**, **16** | 0.68% | 3.63% | 6.06% |
+| la90 | 20, 20, 20, 20, 20, 20 | 0.06% | 0.26% | 0.46% |
+
+**Median inside 1% on every operator, tail four to ten times worse.** That is P-46's reported
+shape exactly — *"the median region is within 1% in 168 of 180 pairs; the 99th percentile is off
+by up to 43%."* The magnitudes here are smaller (6% against 43%), as expected at 64² with a
+synthetic phantom, 20 iterations and a stand-in perturbation rather than real GPU reordering at
+320². **The mechanism is demonstrated; the magnitudes are not the bank's.**
+
+#### 4. Two hypotheses refuted, one of them the fix I proposed
+
+**(a) "The best-iterate argmin is the amplifier, so a relative improvement margin will fix
+it."** Measured: replacing `if rs_new < best_rs` with `if rs_new < best_rs * (1 - 1e-4)` gives
+**byte-identical results on all four operators** — same `k_best` sequences, same deviations. It
+does nothing, because this is **not a near-tie problem.** The perturbation changes the whole
+trajectory, so by iteration 14 and iteration 19 the residuals differ by far more than any
+margin. **The argmin is the reporter, not the amplifier**; it faithfully reports which bounce of
+an already-diverged sequence was lowest. Do not spend a change on it.
+
+**(b) "The most ill-posed operators will be the least reproducible."** I argued in D117 and D119
+that la120/la90 failing completely was explained by their rank deficiency. **Measured: la90 is
+the MOST stable operator of the five** — `k_best` never moves, deviations ten times smaller than
+sv180's. The operators that converge *furthest* have the flattest, most rounding-dominated tails
+and the least stable argmin. **So P-46's "none pass at la120 or la90" is not explained by this
+mechanism and needs a second one that this trace does not reach.** Candidates not tested:
+320² against 64², the per-operator iteration budget, an absolute reproduction threshold
+interacting with operators that have larger error overall, or a GPU adjoint error that scales
+with view count. **This is the part of P-46 that remains untraced, and D119's suggestive reading
+of la90 loses its proposed mechanism.**
+
+#### 5. What this means beyond replication
+
+`decomposition_pinv` returns `pinv_cg` (`ct.py:232-234`) — **the `P_N` projector behind
+`s_free` is built from this solve.** So `s_free`'s tail inherits an input-to-output
+amplification of roughly seven orders of magnitude, concentrated exactly where a conformal
+threshold at nominal 0.90 sits. On one machine with a deterministic CPU adjoint this is
+invisible; it becomes visible across GPUs, PyTorch versions, or cuDNN algorithm choices. **The
+honest statement is that `s_free`'s upper tail is ill-conditioned with respect to rounding, not
+merely that the bank does not regenerate.**
+
+#### 6. Fixes, in order of soundness — none applied
+
+**Nothing has been changed.** `pinv_cg` is load-bearing for every stored bank; altering it
+invalidates all of them, which is a cross-track decision and not Track 1's alone.
+
+1. **Replace the autograd-VJP adjoint with an analytic one.** The forward is rotate-then-sum;
+   the adjoint is broadcast-then-rotate-back, expressible with `grid_sample` **forward** only,
+   which is deterministic. This removes the source, and removes the `enable_grad` workaround
+   `adjoint()`'s own docstring apologises for. **This is the real fix.**
+2. **Run the adjoint on CPU.** Deterministic today, at a speed cost.
+3. **Damp the normal equations** (`A^T A + λI`). Reduces the amplification rather than the
+   noise, and would also address the divergence the docstring describes.
+4. ~~A margin on the best-iterate test.~~ **Measured ineffective (§4a above).**
+
+Any of 1-3 changes the pseudo-inverse and therefore every bank. **Recommendation: do not touch
+it before submission.** The limitation is stated in §7.13 and `reproducing.md` §6; option 1 is
+the right post-submission change and should be made with a bank regeneration, not retrofitted.
+
+| item | state |
+|---|---|
+| Source | **confirmed** — autograd VJP through `grid_sample`, CUDA backward non-deterministic per PyTorch's own docstring; in **every** CG iteration via `_AtA` |
+| CPU path | **deterministic** — GPU-only defect, and a workaround |
+| Amplifier | **the CG recurrence**, measured at **1e-7 → 52% in 7 iterations** |
+| Best-iterate argmin | **the reporter, not the amplifier** |
+| Margin fix | **refuted** — byte-identical results |
+| "Most ill-posed is least reproducible" | **refuted** — la90 is the most stable; D119's reading loses its mechanism |
+| Tail-vs-median shape | **reproduced** — median <1%, p99 4-10× worse |
+| `s_free`'s upper tail | **ill-conditioned to rounding**, which is where the 0.90 threshold sits |
+| Code changed | **None.** Option 1 is the post-submission fix, with a bank regeneration |
+| Still untraced | why la120/la90 fail **completely** |
+
+---
+
+### D121 — Q3's cost half, answered from existing records; and its ruling was never applied: every reportable bank ran half the draws Q3 required (5 Dec)
+
+Q3 was asked for. It splits, and both halves landed today — one as an answer, one as a defect.
+
+#### 1. The cost half, answered with no new run
+
+Track 2's T2.11 §1d already holds everything needed. The bank of record is **900 pairs**
+(100 TotalSegmentator subjects × 9 operators) at **84 s/pair** unthrottled, 320², with
+`n_posterior: 4` and `n_steps: 24`:
+
+| quantity | value |
+|---|---|
+| **seconds per draw** | **21.0 s** at 320² |
+| seconds per UNet forward | 0.875 s |
+| total GPU compute, bank of record | **21.0 h** (25 h wall clock: 80 °C thermostat, 82% duty, three checkpoint stops) |
+| GPU memory | 1.2 GB of 6 GB |
+
+Q3's instruction was *"Multiply at integration."* Multiplied: **draws × calibration-set size ×
+operator regimes = 4 × 100 × 9 = 3,600 draws = 21 h** on one laptop GPU. The cost half is
+closed and the answer needed no partner.
+
+#### 2. The defect the arithmetic exposed
+
+**Q3's ruling is 8 draws.** Its stated criterion: *"the smallest budget whose worst trial clears
+0.95… worst-trial rather than mean, because the budget has to hold for every item in the
+bank."*
+
+**Every reportable bank ran 4.** Checked across all 21 experiment configs:
+
+| config | `n_posterior` | carries claims? |
+|---|---|---|
+| `w12_ct_lidc_gpu.yaml` — **the stamped CT bank** | **4** | **yes, coverage** |
+| `w11_m4raw_brats_gpu.yaml` — **the stamped MRI bank** | **4** | **yes, coverage** |
+| `w07_ct_onboarding.yaml`, `w05_mri_full_val_gpu.yaml`, `w10_mri_dps_gpu.yaml`, and 11 others | 4 | no |
+| `demo_coverage_failure.yaml`, `w01_smoke_phantom.yaml` | **8** | **no** |
+
+**The ruled budget survives only in the demo and the smoke phantom — the two configs that carry
+nothing.** At 4 draws Q3's own table gives mean rank correlation 0.949 and **worst trial
+0.934**, under the 0.95 bar. **No decision anywhere records the reduction.** Both logs were
+grepped for `n_posterior`, `4 draws` and `draw budget`: every hit is a memory or cost
+observation about a specific config (D-044: 4 draws at 256° needs ~18 GB and segfaults), never
+a ruling. The nearest thing to a rationale is a *comment* in `w04_mri_operator_grid.yaml`
+weighing `n_posterior: 8` against CPU cost.
+
+#### 3. Why it happened, which is a defensible trade recorded nowhere
+
+The cost arithmetic explains the choice: **8 draws doubles the stamped bank from 21 h to 42 h
+GPU**, about 50 h wall clock on a laptop GPU already thermostatted at 80 °C and running at 82%
+duty. That is a real constraint and a reasonable trade. **It is not the problem.** The problem
+is that a pre-registered budget was halved for cost and the deviation was never written down,
+so the paper would have reported a score built on half the draws its own registered analysis
+required, with nothing saying so.
+
+#### 4. What it costs, honestly
+
+**The headline is unaffected.** Coverage loss under operator transfer and its restoration by
+group-conditional calibration are properties of the *calibration procedure* given whatever score
+it is handed. A noisier `s_disagree` does not manufacture or remove a transfer failure.
+
+**Where it bites is the fine margins**, because `s_disagree` is a cross-sample dispersion
+estimate and 4 samples estimate it worse than 8. The exposed numbers are §6.4's per-operator
+differences — and above all **sv180's interval, [−0.129, −0.002]**. D117 already flagged that
+"every interval clear of zero" rests on 0.002 at that one operator. It now rests on 0.002 **and**
+on a dispersion component estimated at half the registered budget. **Two independent reasons not
+to harden that sentence, pointing the same way.** §7's per-draw-spread limitation (item 7) and
+the LIDC per-draw spread (0.051 against 0.034) partly absorb this, since they are about draw
+variability — but they were never framed as a budget deviation.
+
+#### 5. What has been done, and what has not
+
+Recorded as **§7 item 7a** and at the head of Q3, with the ruling text kept intact. **No config
+changed** — altering `n_posterior` invalidates every stored bank, which is a cross-track
+decision and not Track 1's.
+
+**Caveat (a) is still unexecuted.** Q3 said *"this is measured against a mock with a known 10×
+spread contrast… re-measure once T2.2 lands."* T2.2 landed in September. The re-measurement was
+never run, so there is no real-prior draw-budget curve at all — meaning **nobody knows whether
+4 draws is adequate on a real prior, or whether 8 would have been either.** That is the actual
+open question, and it is cheap: Q3's own script on a stamped bank's draws.
+
+#### 6. The lesson, which is now the third instance of one pattern
+
+D110: a ruling filed in August and never written into the paper. D118: a claim overturned in the
+log and left standing in six documents. **D121: a budget ruled in a decision entry and never
+written into a config.** The log, the prose and the code each drifted from a decision in turn.
+
+**The common form: a decision entry is a record of intent, and nothing checks that intent
+against the artefact it governs.** The paper has a grep gate now (D118). Configs have none.
+**Add one: for every pre-registered numeric budget, name the file it has to appear in, and grep
+that file in the same entry that sets the budget.**
+
+| item | state |
+|---|---|
+| Q3 cost half | **ANSWERED** — 21.0 s/draw, 0.875 s/forward, 21.0 h GPU for 900 pairs. No partner needed |
+| Q3's 8-draw ruling | **never applied.** Both stamped banks ran `n_posterior: 4`; worst trial at 4 is 0.934 against a 0.95 bar |
+| Decision recording the change | **none exists**, in either log |
+| Cost of compliance | 42 h GPU against 21 h — a defensible trade, recorded nowhere |
+| Headline claims | **unaffected** — transfer failure and its fix do not depend on draw precision |
+| sv180's interval | **second independent reason not to harden it** |
+| Q3 caveat (a) | **still unexecuted** since September; no real-prior draw curve exists |
+| Configs changed | **None** — would invalidate every bank |
+| New run requested | Q3's script on a stamped bank's draws (cheap); folded into the A-list as **A8** |
+
+---
+
+### D122 — The bibliography's last substantive gaps, closed from publishers: two remain and both are standing rather than unchecked (5 Dec)
+
+Five `% VERIFY:` lines survived D116, two of them blocked by DBLP's anti-bot interstitial. Going
+to the publishers directly closed three.
+
+- **TCC's page range: `PMLR 306:26291-26318`.** The PMLR volume index served it directly where
+  DBLP would not, and it corrected the booktitle as well — the **43rd** International Conference
+  on Machine Learning. Single author confirmed.
+- **FlowDPS's ICCV page range: there is none to get.** The CVF ICCV 2025 Open Access index
+  loads and contains **no page ranges anywhere** — CVF proceedings are not paginated. This is
+  closed by establishing the absence rather than by finding the value; the entry carries no
+  `pages` field, like the NeurIPS entries beside it. Had this stayed a `VERIFY` it would have
+  read as an unchecked field forever.
+- **Barrett & Myers, 2003 against 2004: closed by decision, with the evidence.** Wiley's product
+  page gives Oct/Nov 2003 (a release date), library catalogues give 2004, the ebook reissue is
+  2013, and Crossref carries a **Medical Physics review of the book dated April 2004**
+  (10.1118/1.1677252) — consistent with a late-2003 or early-2004 print run. **Keeping 2004**,
+  the conventional citation and what the repository already used. Nothing depends on it.
+
+**Two remain, and neither is an unchecked field:** whether the MRM version of Giannakopoulos et
+al. keeps the preprint's equal-contribution note (not inferable from PubMed, which does not
+carry contribution statements), and a version recheck on Zhao et al. at submission — which is a
+**standing instruction**, since that preprint has been revised six times and was last revised
+five days before it was read.
+
+**A note on method, since this is the fourth entry in a row about sourcing.** Of the ten
+`VERIFY` lines D116 left, **eight closed from a publisher or registry** — PMLR, CVF, Crossref,
+DataCite, PubMed, arXiv's API — and **two closed by deciding and recording why.** None closed
+from memory. The one that was filled from inference rather than a source (`Drozdzal`) was the
+one that had to be reverted (D116). **The pattern holds: a field is either sourced, or
+explicitly decided with its reasoning attached, or absent. There is no fourth category, and
+"obviously it must be X" is the third category wearing the first one's clothes.**
+
+| item | state |
+|---|---|
+| TCC page range | **closed** — PMLR 306:26291-26318, from the PMLR index; booktitle corrected to 43rd ICML |
+| FlowDPS page range | **closed as non-existent** — CVF does not paginate |
+| Barrett & Myers year | **closed by decision** — keeping 2004, evidence recorded |
+| MRM equal-contribution note | open, minor, not inferable from PubMed |
+| Zhao et al. version | **standing** — recheck at submission, six revisions so far |
+| `% VERIFY:` lines | 10 → **2** |
+| Fields departing from source | **0** |

@@ -107,8 +107,9 @@ layer rather than as the criterion.
   as support for a negative result of ours rather than as competing work.
 - **Prabhat Kc, Rongping Zeng, Nirmal Soni and Aldo Badano**, *sFRC for assessing
   hallucinations in medical image restoration* (arXiv:2603.04673), produced at the U.S. FDA's
-  Center for Devices and Radiological Health. It is the external criterion we name as
-  available and have not yet run — an open item, stated rather than quietly omitted.
+  Center for Devices and Radiological Health. It is the external criterion this work was
+  measured against — and it did not confirm our label. That it disagrees is recorded here with
+  the same prominence it would have been given had it agreed.
 - **Sayantan Bhadra, Varun A. Kelkar, Frank J. Brooks and Mark A. Anastasio**, *On
   hallucinations in tomographic image reconstruction*, IEEE Transactions on Medical Imaging,
   2021. **The definition of hallucination this project uses is theirs** — the null-space
