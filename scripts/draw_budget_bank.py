@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import sys
 import time
+from dataclasses import fields, replace
 from pathlib import Path
 
 import numpy as np
@@ -76,6 +77,9 @@ def first_volume_per_patient(dataset, n: int) -> list[int]:
 
 def score_of(samples, y, op, grid, scales=None):
     comps = compute_score_components(samples, y, op, grid)
+    # The scales are made on the CPU, and the bank may score on the GPU.
+    comps = replace(comps, **{f.name: getattr(comps, f.name).cpu() for f in fields(comps)
+                              if isinstance(getattr(comps, f.name), torch.Tensor)})
     scales = scales or ScoreScales.from_components(comps)
     values = {
         "score": combine_components(comps, ScoreWeights(), scales),
