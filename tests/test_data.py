@@ -32,16 +32,78 @@ from caliber.data.fastmri import (  # noqa: E402
 )
 
 
+def centred_fft2(image):
+    axes = (-2, -1)
+    return np.fft.fftshift(
+        np.fft.fft2(np.fft.ifftshift(image, axes=axes), norm="ortho"), axes=axes)
+
+
 def write_volume(path, n_slices=4, shape=(64, 64), coils=None, seed=0):
-    """A minimal fastMRI-layout volume: fully-sampled k-space of a smooth image."""
+    """A minimal fastMRI-layout volume: fully-sampled k-space, zero frequency mid-array.
+
+    The files store it that way. Writing it with the zero frequency at index 0 here is what
+    let the loader's missing shift pass every test for four months (P-47).
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(seed)
     image_shape = (n_slices, *shape) if coils is None else (n_slices, coils, *shape)
     image = rng.random(image_shape).astype(np.float32)
-    kspace = np.fft.fft2(image, norm="ortho").astype(np.complex64)
+    kspace = centred_fft2(image).astype(np.complex64)
     with h5py.File(path, "w") as fh:
         fh.create_dataset("kspace", data=kspace)
     return path
+
+
+# -- centring (P-47) ---------------------------------------------------------------
+
+
+@pytest.mark.parametrize("coils", [None, 3])
+def test_an_object_in_the_middle_of_the_scan_is_in_the_middle_of_the_item(tmp_path, coils):
+    """An off-centre block, so a flip or a quadrant swap both move it."""
+    image = np.zeros((2, 96, 64), dtype=np.float32)
+    image[:, 40:52, 30:38] = 1.0
+    stored = image if coils is None else np.repeat(image[:, None], coils, axis=1)
+    with h5py.File(tmp_path / "file1.h5", "w") as fh:
+        fh.create_dataset("kspace", data=centred_fft2(stored).astype(np.complex64))
+    kwargs = dict(root=tmp_path, image_shape=(32, 32), annotation_grid=(64, 64),
+                  normalisation="max")
+    item = FastMRIDataset(**kwargs)[0]
+    expected = np.zeros((32, 32))
+    expected[8:20, 14:22] = 1.0
+    assert np.allclose(item.image.numpy(), expected, atol=1e-5)
+    # the legacy images: the same crop holds the edge of the field of view, not the object
+    legacy = FastMRIDataset(**kwargs, centred=False)[0]
+    assert abs(np.corrcoef(legacy.image.numpy().ravel(), expected.ravel())[0, 1]) < 0.3
+
+
+@pytest.mark.parametrize("cls, root, shape", [
+    (FastMRIDataset, "data/raw/fastmri/singlecoil_val", (256, 256)),
+    (M4RawDataset, "data/raw/m4raw", (240, 240)),
+])
+def test_real_items_match_the_reference_stored_in_the_file(repo_root, cls, root, shape):
+    """The scanner's own reconstruction is in the file: the only check that is not ours."""
+    root = repo_root / root
+    if not root.is_dir() or not find_volumes(root):
+        pytest.skip(f"no volumes under {root}")
+    data = cls(root=root, image_shape=shape, normalisation="none", limit_volumes=2)
+    for index in range(len(data)):
+        item = data[index]
+        with h5py.File(item.meta["source"], "r") as fh:
+            key = "reconstruction_esc" if "reconstruction_esc" in fh else "reconstruction_rss"
+            reference = np.asarray(fh[key][item.slice_idx], dtype=float)
+        top, left = ((r - s) // 2 for r, s in zip(reference.shape, shape, strict=True))
+        reference = reference[top:top + shape[0], left:left + shape[1]]
+        assert np.corrcoef(item.image.numpy().ravel(), reference.ravel())[0, 1] > 0.99
+
+
+def test_only_banks_built_before_the_fix_ask_for_the_swapped_images(repo_root):
+    import yaml
+    for path in sorted((repo_root / "configs" / "experiments").glob("*.yaml")):
+        dataset = (yaml.safe_load(path.read_text(encoding="utf-8")).get("data") or {}).get(
+            "dataset") or {}
+        if dataset.get("name") in ("fastmri", "m4raw"):
+            old = int(path.name[1:3]) <= 11
+            assert dataset.get("centred", True) is (not old), path.name
 
 
 # -- volume discovery ------------------------------------------------------------

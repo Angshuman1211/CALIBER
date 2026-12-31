@@ -41,6 +41,7 @@ data:
   image_shape: [240, 240]
   dataset:
     name: m4raw
+    centred: false   # the quadrant-swapped images this bank was built on (P-47)
     root: data/raw/m4raw
     split: auto
     image_shape: [240, 240]
