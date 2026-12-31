@@ -23,6 +23,34 @@ the decision id in Part II where one exists, so the two halves cannot drift.
 
 ### Still open
 
+#### P-47 - The MRI loader put every image together with its quadrants exchanged
+
+**Loader fixed, banks rebuilt; open - decides:** Track 1 (the MRI numbers in the manuscript and the README) - **See:** T2.13 §1 and §2, P-46
+
+**How it showed up.** Track 1 asked for §6.4's table over anatomy only (A5). The foreground
+mask looked like a chest on CT and like four corners on MRI.
+
+**What was wrong.** fastMRI and M4Raw store k-space with the centre frequency mid-array.
+`FastMRIDataset` took `ifft2` without `ifftshift` before it or `fftshift` after it, from
+commit 8d38375 (17 August) until this week. The quadrants of the magnitude image come out
+exchanged, and the centre crop then keeps the edge of the field of view. Against the
+scanner's own reconstruction, stored in the same files, the median correlation was 0.011 on
+199 fastMRI slices and -0.387 on 240 M4Raw slices; with the shifts it is 1.000 on every one.
+The old fastMRI crop held a median 9.9% of the energy of the correct crop.
+
+**Why nothing caught it.** The test fixture wrote k-space in the same wrong order, so the
+test and the loader agreed. No check inside a bank compares its image with anything outside
+the bank. **Lesson:** a loader needs one test against a reference it did not produce, and
+someone has to look at a picture.
+
+**What it touches.** Every MRI bank from w02 to w11 and every number read from one. CT never
+passes through this code.
+
+**The fix.** `image_from_kspace` applies both shifts. `data.dataset.centred: false` gives the
+old images, and the 13 older MRI configs now pin it, so each still names what its bank was
+built on; their config hashes change and the banks do not. Tests check an off-centre block, and
+real files against the scanner's image.
+
 #### P-46 - A CT bank's numbers do not come back when its config is re-run on the GPU
 
 **Open - decides:** Track 2 (the cause and a fix), Track 1 (what the manuscript says about reproducibility) - **See:** D-041, D-012, P-45, T2.12 §3.2
@@ -56,6 +84,11 @@ residual exceeds four times the best one. Both are discrete choices on float32 s
 rounding difference can change which iterate is returned, and DDNM calls this inverse at
 every step. Not yet tried: a fixed iteration count with the last iterate returned, CG in
 float64, or an explicit adjoint that does not go through autograd.
+
+**Update, D120: traced.** Track 1 confirmed the source (the autograd adjoint of
+`grid_sample`) and found that the conjugate-gradient recurrence amplifies it, with the
+best-iterate choice only reporting the result. `pinv_cg` and the adjoint stay as they are
+until after submission.
 
 **What it touches.** The bank's stored numbers are what was computed, and everything read
 from them stands. What does not hold on CT is "the same config gives the same bank" beyond
