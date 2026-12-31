@@ -93,6 +93,7 @@ def generate(args) -> int:
     ops = [op for op in OperatorRegistry.from_specs(cfg["experiment"]["operators"], shape)
            if not args.operators or op.descriptor().operator_id in args.operators]
     solver = build_solver(cfg["experiment"]["solver"])
+    solver.max_draws_per_batch = args.batch
     dataset = build_dataset({**cfg["data"]["dataset"], "keep_splits": "test"})
     device = cfg["run"].get("scoring_device") or "cpu"
     out = Path(args.out) / "pairs"
@@ -199,6 +200,9 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--operators", nargs="*", default=None)
     g.add_argument("--reference", type=int, default=64)
     g.add_argument("--pool", type=int, default=32)
+    g.add_argument("--batch", type=int, default=4,
+                   help="draws per GPU batch; each draw has its own seed, so this changes memory "
+                        "and not the draws")
     e = sub.add_parser("evaluate")
     e.add_argument("dir")
     e.add_argument("--out", default=None)
