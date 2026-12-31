@@ -123,3 +123,12 @@ def test_more_draws_agree_better_with_the_reference(budget):
     means = rows.groupby("budget")["rho"].mean()
     assert means[16] > means[2]
     assert 0.98 < reliability <= 1.0
+
+
+def test_the_d42_score_leaves_the_residual_out(budget):
+    free, disagree = np.arange(1.0, 9.0), np.arange(8.0, 0.0, -1.0)
+    pair = pd.DataFrame({"s_free": free, "s_disagree": disagree, "score": np.nan,
+                         "role": "reference"})
+    got = budget.with_d42_score(pair)["score_d42"]
+    scale = np.quantile(free, 0.75)
+    assert np.allclose(got, (free + disagree) / (2 * scale))

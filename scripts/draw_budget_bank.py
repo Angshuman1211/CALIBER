@@ -55,7 +55,7 @@ BUDGETS = (2, 4, 8, 16)
 MAX_TRIALS = 5
 #: Q3's criterion: the smallest budget whose worst trial clears this.
 TOLERANCE = 0.95
-QUANTITIES = ("score", "s_disagree", "s_dispersion", "s_free")
+QUANTITIES = ("score", "score_d42", "s_disagree", "s_dispersion", "s_free")
 #: Added to the bank's seed, so the draws are not the bank's.
 SEED_OFFSET = 7_919
 
@@ -143,6 +143,17 @@ def generate(args) -> int:
     return 0
 
 
+def with_d42_score(pair: pd.DataFrame) -> pd.DataFrame:
+    """Add the score as D42 defines it, half `s_free` and half `s_disagree`.
+
+    ``score`` is the library default, equal thirds with the residual in it, because that is
+    what the coverage scripts compute. The scales are the reference's, as `score_of` sets them.
+    """
+    ref = pair[pair["role"] == "reference"]
+    return pair.assign(score_d42=sum(0.5 * pair[c] / ref[c].abs().quantile(0.75)
+                                     for c in ("s_free", "s_disagree")))
+
+
 def correlations(pair: pd.DataFrame, quantity: str) -> tuple[pd.DataFrame, float]:
     """Every trial's rank correlation with the reference, and the reference's reliability."""
     ref = pair[pair["role"] == "reference"].sort_values("region_id")[quantity].to_numpy()
@@ -162,7 +173,7 @@ def evaluate(args) -> int:
         return 1
     trials, ceilings = [], []
     for path in files:
-        pair = pd.read_parquet(path)
+        pair = with_d42_score(pd.read_parquet(path))
         key = {"sample_id": pair["sample_id"].iloc[0], "operator_id": pair["operator_id"].iloc[0]}
         for q in QUANTITIES:
             rows, reliability = correlations(pair, q)
