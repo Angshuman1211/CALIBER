@@ -65,6 +65,7 @@ data:
   image_shape: [256, 256]
   dataset:
     name: fastmri
+    centred: false   # the quadrant-swapped images this bank was built on (P-47)
     # The .h5 search is recursive, so this may point at the directory the
     # archive was unpacked into rather than the exact one holding the files.
     # It stays split-specific on purpose: pointing it at data/raw/fastmri would

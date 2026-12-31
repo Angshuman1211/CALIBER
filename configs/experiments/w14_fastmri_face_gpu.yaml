@@ -1,0 +1,61 @@
+# Week 14 (T2.13) - the fastMRI bank on the natural-image prior, rebuilt on centred images.
+#
+#   D:/venvs/caliber-gpu/Scripts/python.exe -u -m caliber.runner \
+#       configs/experiments/w14_fastmri_face_gpu.yaml
+#
+# w05_mri_full_val_gpu.yaml with one thing changed: `centred: true` (P-47). The old bank's
+# 256 x 256 crop held the edge of the field of view, a median tenth of the energy of the
+# crop it should have held, and not the knee. Development only, as w05 was: the prior is a
+# natural-image one. 1,791 pairs, about 6.5 h.
+
+include: base
+
+experiment:
+  name: w14_fastmri_face_gpu
+  solver:
+    # DDNM, 24 steps, 4 draws: identical to W03/W04, so the banks are comparable.
+    # Sec. 13 requires the solver held fixed across the curve.
+    name: ddnm
+    checkpoint: checkpoints/ddpm-celebahq-256
+    n_steps: 24
+    # Only the UNet runs on the GPU; operators, FFTs and scoring stay on CPU, at
+    # 0.1% of the time per pair. GPU arithmetic is not bit-identical to CPU, which is
+    # one more reason the device is part of the config hash: a CUDA run can never be
+    # resumed on CPU, or mixed with a CPU bank, by accident.
+    device: cuda
+    # One draw through the UNet at a time, measured on the RTX 3050 6 GB:
+    #   1 draw : 12.0 s/pair, 2.8 GB of GPU memory
+    #   2 draws: 11.9 s/pair, 5.1 GB   - no faster, and no headroom left on a 6.4 GB card
+    #   4 draws: out of GPU memory
+    # The card is already fully busy at one draw, so batching buys nothing here. The
+    # bank is identical either way because every draw carries its own seed (D-041,
+    # D-044). On a 16 GB GPU, 0 (all four at once) is worth re-measuring.
+    max_draws_per_batch: 1
+  n_posterior: 4
+  operators:
+    - modality: mri
+      family: [random1d, equispaced1d, variable_density2d]
+      acceleration: [2, 4, 8]
+      center_fraction: 0.08
+      mask_seed: 0
+
+data:
+  image_shape: [256, 256]
+  dataset:
+    name: fastmri
+    centred: true
+    root: data/raw/fastmri/singlecoil_val
+    annotations_csv: data/annotations/fastmri_plus/knee.csv
+    split: auto
+    image_shape: [256, 256]
+    slices_per_volume: 1
+    calib_fraction: 0.5     # Track 1, Week 5 (see header)
+    design_fraction: 0.10   # Track 1, Week 5: 8 design / 44 calib / 44 test patients
+
+run:
+  limit: null               # every volume in singlecoil_val: 199 volumes, 96 patients
+  cache_reconstructions: 6
+  checkpoint_every: 10
+  # The preflight (D-043) asks 6.0 GB here. Measured on 31 Dec with one slice at 7 operators:
+  # peak commit 3.6 GB. In the file, not an override, because it is part of the config hash.
+  skip_memory_check: true

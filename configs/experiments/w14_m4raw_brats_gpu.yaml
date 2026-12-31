@@ -1,0 +1,49 @@
+# Week 14 (T2.13) - the M4Raw bank on the BraTS prior, rebuilt on centred images (P-47).
+#
+#   D:/venvs/caliber-gpu/Scripts/python.exe -u -m caliber.runner \
+#       configs/experiments/w14_m4raw_brats_gpu.yaml
+#
+# w11_m4raw_brats_gpu.yaml with one thing changed: `centred: true`. Up to Week 13 the MRI
+# loader skipped the FFT shift, so every slice reached the solver with its quadrants swapped
+# and the middle of the head cut by the crop. Solver, prior, operators, draws, seed, split
+# and normalisation are w11's, so a difference between the two banks is the image.
+# 2,160 pairs, about 2 h. See w11's header for the three things that do not match the prior.
+
+include: base
+
+experiment:
+  name: w14_m4raw_brats_gpu
+  solver:
+    name: ddnm
+    checkpoint: checkpoints/song_inverse_problems/brats_ncsnpp_ve
+    n_steps: 24
+    device: cuda
+  n_posterior: 4
+  operators:
+    - modality: mri
+      family: [random1d, equispaced1d, variable_density2d]
+      acceleration: [2, 4, 8]
+      center_fraction: 0.08
+      mask_seed: 0
+
+data:
+  image_shape: [240, 240]
+  dataset:
+    name: m4raw
+    centred: true
+    root: data/raw/m4raw
+    split: auto
+    image_shape: [240, 240]
+    slices_per_volume: 1
+    normalisation: max
+    calib_fraction: 0.5
+    design_fraction: 0.10
+
+run:
+  limit: null               # every M4Raw validation volume: 240 volumes, 30 patients
+  cache_reconstructions: 6
+  checkpoint_every: 10
+  # The preflight (D-043) is fitted to the 113M-parameter DDPM UNet and asks 16 GB here;
+  # this NCSN++ has 2.7M parameters and the smoke run went through with 2.3 GB available.
+  # In the file, not an override, because it is part of the config hash (D-042).
+  skip_memory_check: true

@@ -219,6 +219,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="the image range's top, for the air rule")
     ap.add_argument("--matched-only", action="store_true",
                     help="read only the pairs whose regenerated s_disagree is inside the tolerance")
+    ap.add_argument("--err-from", choices=("bank", "image"), default="bank",
+                    help="read err_free and the label from the bank's row, or from the same "
+                         "reconstruction sFRC is given (ask A7)")
     ap.add_argument("--label-quantile", type=float, default=0.75)
     ap.add_argument("--n-boot", type=int, default=500)
     ap.add_argument("--seed", type=int, default=0)
@@ -242,6 +245,19 @@ def main(argv: list[str] | None = None) -> int:
     print(f"[sfrc] rows      {len(table):,} patches, {table['sample_id'].nunique()} subjects, "
           f"{table['operator_id'].nunique()} operators; {table['tissue'].mean():.1%} pass the "
           "air rule")
+
+    own = table["err_free_regenerated"]
+    if own.notna().all():
+        read = table["tissue"] & ~table["x_ct"].isna()
+        flips = (own > threshold) != table["positive"]
+        print(f"[sfrc] label     {int(flips[read].sum())} of {int(read.sum()):,} tissue patches "
+              "change label between the bank's err_free and the image's own")
+    if args.err_from == "image":
+        if own.isna().any():
+            print("[sfrc] these reconstructions carry no err_free of their own", file=sys.stderr)
+            return 1
+        table["err_free"], table["positive"] = own, own > threshold
+    print(f"[sfrc] err_free  from {'the bank' if args.err_from == 'bank' else 'the same image'}")
 
     summary = []
     for op, frame in table.groupby("operator_id"):

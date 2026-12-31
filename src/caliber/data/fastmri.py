@@ -94,6 +94,23 @@ def load_annotations(csv_path: str | Path) -> dict[str, list[dict]]:
 ANNOTATION_GRID = (320, 320)
 
 
+def image_from_kspace(kspace: Tensor, centred: bool = True) -> Tensor:
+    """The complex image of fully-sampled k-space, laid out as the scanner lays it out.
+
+    fastMRI and M4Raw store k-space with the zero frequency in the **middle** of the array
+    and expect the image's origin in the middle too. ``ifft2`` assumes both sit at index 0.
+    Skipping the first shift only puts a sign on alternate pixels, which the magnitude
+    hides; skipping the second swaps the image's quadrants, which the magnitude does not
+    hide, and the centre crop that follows then keeps the *edges* of the field of view
+    (P-47). ``centred=False`` is that bug, kept so that old banks stay re-runnable.
+    """
+    if not centred:
+        return torch.fft.ifft2(kspace, norm="ortho")
+    dims = (-2, -1)
+    return torch.fft.fftshift(
+        torch.fft.ifft2(torch.fft.ifftshift(kspace, dim=dims), norm="ortho"), dim=dims)
+
+
 def boxes_to_mask(
     boxes: list[dict],
     grid_shape: tuple[int, int],
@@ -145,8 +162,12 @@ class FastMRIDataset(SliceDataset):
         design_fraction: float = 0.0,
         split_salt: str = DEFAULT_SALT,
         keep_splits: str | Sequence[str] | None = None,
+        centred: bool = True,
     ):
         self.root = Path(root)
+        # False reproduces the images every MRI bank up to Week 13 was built on, whose
+        # quadrants are swapped (P-47). Only those configs set it; nothing new should.
+        self.centred = bool(centred)
         # ``split="auto"`` is the D-022 path: the side is decided per *patient*
         # by the split registry, identically in every run and every operator.
         # An explicit "calib"/"test" forces the whole dataset onto one side,
@@ -225,11 +246,11 @@ class FastMRIDataset(SliceDataset):
             # volumes come from 96 patients (D-027).
             patient = str(fh.attrs.get("patient_id", "")) or path.stem
 
-        if raw.dim() == 3:  # multi-coil (coils, H, W) -> root sum of squares
-            coil_images = torch.fft.ifft2(raw, norm="ortho")
+        coil_images = image_from_kspace(raw, centred=self.centred)
+        if coil_images.dim() == 3:  # multi-coil (coils, H, W) -> root sum of squares
             image = coil_images.abs().pow(2).sum(dim=0).sqrt()
         else:
-            image = torch.fft.ifft2(raw, norm="ortho").abs()
+            image = coil_images.abs()
 
         raw_shape = tuple(image.shape[-2:])
         # Two crops, deliberately. The image lands on the annotation grid first,

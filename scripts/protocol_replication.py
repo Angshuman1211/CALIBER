@@ -37,6 +37,15 @@ the same spread measured in the operator's null space. On a data-consistent solv
 two agree closely, because DDNM pins the range component (T2.6: within 0.012 AUROC on
 the fastMRI bank); the output says which one was used.
 
+**Restricting it to the object** (``--inside``, ask A5). The regions are a grid over the
+whole image, and Zhao et al. (arXiv 2607.13682) show the correlation this protocol reports
+falling from 0.809 to 0.146 once air is left out. ``--inside fg_coverage --min-inside 0.5
+--foreground <file>`` keeps the regions at least half inside the object, from
+``region_foreground.py``; ``--inside ann_coverage`` keeps those on the bank's own overlay,
+which is organs on TotalSegmentator, pathology boxes on fastMRI+ and empty on M4Raw. The
+label is re-valued on the rows that are kept, so the question stays "which of *these*
+regions are worst"; ``--label-rows all`` keeps the whole-image threshold instead.
+
 Every number here is a detection-type reading of a magnitude label. It is a statement
 about the *protocol*, not a detection result, and a bank need not carry detection claims
 for it to be made (D80, D82): what is reported is that the protocol cannot tell the
@@ -55,6 +64,7 @@ import pandas as pd
 from caliber.evaluation.baselines import auroc
 from caliber.reportability import describe
 from caliber.scorebank import read_bank, read_manifest
+from caliber.scoring.attribution import content_alignment
 
 KEYS = ["sample_id", "slice_idx", "operator_id", "region_id"]
 #: The high-error label's quantile, per operator. Primary first.
@@ -80,21 +90,40 @@ def high_error(err, quantile: float) -> np.ndarray:
     return err >= np.quantile(err, quantile)
 
 
-def protocol_row(group: pd.DataFrame, detectors: list[str]) -> dict[str, float]:
+def protocol_row(group: pd.DataFrame, detectors: list[str],
+                 thresholds: dict[float, float] | None = None) -> dict[str, float]:
     """The protocol on one operator's rows: Spearman against ``err_total`` and the AUROC
-    for the high-error label, for every detector."""
+    for the high-error label, for every detector. ``thresholds`` fixes the label's error
+    values; without it they are the quantiles of these rows."""
     out: dict[str, float] = {"n_regions": int(len(group))}
     err = group["err_total"].to_numpy()
     for det in detectors:
         values = group[det].to_numpy()
         out[f"rho_{det}"] = spearman(values, err)
         for q in QUANTILES:
-            out[f"auroc{int(q * 100)}_{det}"] = auroc(values, high_error(err, q))
+            label = high_error(err, q) if thresholds is None else err >= thresholds[q]
+            out[f"auroc{int(q * 100)}_{det}"] = auroc(values, label)
     return out
 
 
+def keep_inside(df: pd.DataFrame, column: str, minimum: float,
+                foreground: str | None) -> pd.DataFrame:
+    """The rows at least ``minimum`` inside the object. Refuses a partial mask file: an inner
+    join would drop the rows it does not cover and look like a restriction."""
+    if foreground:
+        mask = pd.read_parquet(foreground)
+        joined = df.merge(mask, on=["sample_id", "slice_idx", "region_id"], how="left",
+                          validate="many_to_one")
+        if joined[column].isna().any():
+            raise ValueError(f"{foreground} has no {column} for "
+                             f"{int(joined[column].isna().sum()):,} of {len(df):,} rows")
+        df = joined
+    return df[df[column] >= minimum]
+
+
 def cluster_interval(group: pd.DataFrame, cluster: str, column_a: str, column_b: str,
-                     n_boot: int, seed: int) -> tuple[float, float]:
+                     n_boot: int, seed: int, threshold: float | None = None,
+                     ) -> tuple[float, float]:
     """95% interval for AUROC(a) - AUROC(b) at the primary quantile, resampling whole
     clusters. The label is re-valued inside every resample, as the threshold it depends
     on is a quantile of the resampled rows (D-070's rule for T3-A, applied here)."""
@@ -106,7 +135,8 @@ def cluster_interval(group: pd.DataFrame, cluster: str, column_a: str, column_b:
     draws = []
     for _ in range(n_boot):
         pick = np.concatenate([members[k] for k in rng.integers(0, len(ids), len(ids))])
-        label = high_error(err[pick], QUANTILES[0])
+        label = (high_error(err[pick], QUANTILES[0]) if threshold is None
+                 else err[pick] >= threshold)
         draws.append(auroc(a[pick], label) - auroc(b[pick], label))
     draws = np.asarray(draws, dtype=float)
     draws = draws[np.isfinite(draws)]
@@ -124,6 +154,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--splits", nargs="+", default=["test"])
     ap.add_argument("--cluster", default="patient_id",
                     help="column to resample for intervals (sample_id on CT)")
+    ap.add_argument("--inside", default=None,
+                    help="keep only regions with this coverage column at --min-inside or more")
+    ap.add_argument("--min-inside", type=float, default=0.5)
+    ap.add_argument("--foreground", default=None,
+                    help="region_foreground.py's output, when --inside names a column of it")
+    ap.add_argument("--label-rows", choices=("kept", "all"), default="kept",
+                    help="value the label's quantile on the kept rows, or on the whole image")
     ap.add_argument("--n-boot", type=int, default=500)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=None, help="write the per-operator table here as CSV")
@@ -137,6 +174,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[protocol] no {args.cluster!r} column; pass --cluster sample_id, or build "
               "the _by_patient bank (add_patient_ids.py)", file=sys.stderr)
         return 1
+
+    whole = {op: {q: float(np.quantile(g["err_total"], q)) for q in QUANTILES}
+             for op, g in df.groupby("operator_id")}
+    n_whole = len(df)
+    if args.inside:
+        df = keep_inside(df, args.inside, args.min_inside, args.foreground)
 
     spread = "s_disagree"
     if args.dispersion:
@@ -159,6 +202,10 @@ def main(argv: list[str] | None = None) -> int:
     print(f"[protocol] spread      {spread}"
           + ("  (null-space spread standing in for the full-image one)"
              if spread == "s_disagree" else "  (full-image, the literature's quantity)"))
+    if args.inside:
+        print(f"[protocol] inside      {args.inside} >= {args.min_inside:g}: {len(df):,} of "
+              f"{n_whole:,} rows kept; label valued on "
+              f"{'the kept rows' if args.label_rows == 'kept' else 'the whole image'}")
     for c in controls:
         print(f"[protocol] control     {c}: {CONTROLS[c]}")
     print(f"[protocol] label       err_total at or above its q{int(QUANTILES[0] * 100)} "
@@ -167,9 +214,14 @@ def main(argv: list[str] | None = None) -> int:
     primary = int(QUANTILES[0] * 100)
     rows = []
     for op, group in df.groupby("operator_id", sort=True):
-        row = {"operator_id": op, **protocol_row(group, detectors)}
+        fixed = whole[op] if args.label_rows == "all" else None
+        row = {"operator_id": op, **protocol_row(group, detectors, fixed)}
+        if {"free_content", "err_free"} <= set(group.columns):
+            row["cos_theta_median"] = float(np.nanmedian(content_alignment(
+                group["s_free"], group["free_content"], group["err_free"])))
         for c in controls:
-            lo, hi = cluster_interval(group, args.cluster, c, spread, args.n_boot, args.seed)
+            lo, hi = cluster_interval(group, args.cluster, c, spread, args.n_boot, args.seed,
+                                      None if fixed is None else fixed[QUANTILES[0]])
             row[f"diff{primary}_{c}_lo"], row[f"diff{primary}_{c}_hi"] = lo, hi
         rows.append(row)
     table = pd.DataFrame(rows)
@@ -191,11 +243,16 @@ def main(argv: list[str] | None = None) -> int:
         diff = table[f"auroc{primary}_{c}"] - table[f"auroc{primary}_{spread}"]
         matches = int((diff >= -MATCH_MARGIN).sum())
         beats = int((table[f"diff{primary}_{c}_lo"] > 0).sum())
+        behind = int((table[f"diff{primary}_{c}_hi"] < 0).sum())
         summary[c] = (matches, beats)
         print(f"  {c:<8} median AUROC {table[f'auroc{primary}_{c}'].median():.3f} against "
               f"{table[f'auroc{primary}_{spread}'].median():.3f}; within {MATCH_MARGIN} of the "
               f"spread or above it at {matches} of {len(table)} operators; above it with the "
-              f"interval clear of zero at {beats}")
+              f"interval clear of zero at {beats}, below it at {behind}; "
+              f"median difference {diff.median():+.3f}")
+    if "cos_theta_median" in table:
+        print(f"  cos theta, median region: {table['cos_theta_median'].median():+.3f} "
+              "(median over operators)")
     best = max(summary.values())[0]
     print("[protocol] reading     " + (
         f"a detector with no posterior information matches the posterior spread at {best} of "

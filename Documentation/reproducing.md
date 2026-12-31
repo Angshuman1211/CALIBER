@@ -26,7 +26,7 @@ The medical-prior results need M4Raw, TotalSegmentator and the two score models.
 
 ```bash
 pip install -e ".[dev,solvers,convert,figures]"
-python -m pytest -q          # 1,270 passed, 14 skipped at T2.12
+python -m pytest -q          # 1,287 passed, 14 skipped at T2.13
 ```
 
 The banks were built on one laptop GPU (RTX 3050, 6 GB) with `torch 2.13.0+cu126`. Every analysis runs on the CPU from a finished bank (score-bank rule 1). Two things from the problem log save time on Windows:
@@ -60,13 +60,15 @@ A bank is a function of its config (D-041): the same config gives the same draws
 
 | Bank | Config | Run id | Pairs | GPU time |
 |---|---|---|---|---|
-| MRI, M4Raw + BraTS prior | `w11_m4raw_brats_gpu.yaml` | `w11_m4raw_brats_gpu-2643c9bfa71f4793` | 2,160 | 2.3 h |
+| MRI, M4Raw + BraTS prior | `w14_m4raw_brats_gpu.yaml` | `w14_m4raw_brats_gpu-e7371776be091a7e` | 2,160 | 2.6 h |
 | CT, TotalSegmentator + LIDC prior | `w12_ct_lidc_gpu.yaml` | `w12_ct_lidc_gpu-e2d9d249aab63e6b` | 900 | ≈ 21 h |
 
 ```bash
-python -u -m caliber.runner configs/experiments/w11_m4raw_brats_gpu.yaml
+python -u -m caliber.runner configs/experiments/w14_m4raw_brats_gpu.yaml
 python -u -m caliber.runner configs/experiments/w12_ct_lidc_gpu.yaml
 ```
+
+The Week 11 M4Raw bank (`w11_m4raw_brats_gpu-2643c9bfa71f4793`) and every earlier MRI bank were built on images with their quadrants exchanged (P-47, T2.13 §1). They are kept as records and are not quoted.
 
 Both checkpoint every 10 pairs and resume from the checkpoint when the same command is run again (D-042). `--dry-run` builds the operators, runs their health check and prints the run id without touching the GPU.
 
@@ -84,21 +86,22 @@ python scripts/restamp_bank.py runs/<run_id>     # prints the claims; --write ap
 
 ```bash
 export OPENBLAS_NUM_THREADS=1
-python scripts/add_patient_ids.py runs/w11_m4raw_brats_gpu-2643c9bfa71f4793 --data-root data/raw/m4raw/multicoil_val
-M=runs/w11_m4raw_brats_gpu-2643c9bfa71f4793_by_patient
+python scripts/add_patient_ids.py runs/w14_m4raw_brats_gpu-e7371776be091a7e --data-root data/raw/m4raw/multicoil_val
+M=runs/w14_m4raw_brats_gpu-e7371776be091a7e_by_patient
 C=runs/w12_ct_lidc_gpu-e2d9d249aab63e6b
 MLOW=mri.random1d.R2.c0.08.s0;  MHIGH=mri.random1d.R8.c0.08.s0
 CLOW=ct.sparse_view.v180.a180.dfull;  CHIGH=ct.sparse_view.v30.a180.dfull
 ```
 
-### MRI, medical prior (recorded in T2.10 §6)
+### MRI, medical prior (T2.13 §2a; T2.10 §6 records the superseded bank)
 
 | Number | Value | Command |
 |---|---|---|
-| Naive coverage, 1-D mask → `variable_density2d` R2 / R4 / R8 | 0.000 / 0.016 / 0.118 | `coverage_by_patient.py $M --low $MLOW --high $MHIGH --transfer` |
-| Group-conditional, same cells | 0.857 / 0.890 / 0.901 | same |
+| Naive coverage, 1-D R2 → `variable_density2d` R2 / R4 / R8 | 0.000 / 0.008 / 0.123 | `coverage_by_patient.py $M --low $MLOW --high $MHIGH --transfer` |
+| Naive coverage, 1-D R8 → the same three | 0.000 / 0.217 / 0.584 | same |
+| Group-conditional, across-split mean, R4 / R8 (2-D R2 has too few positives) | 0.893 / 0.895 | `split_noise_floor.py`, next row |
 | Below nominal on every one of 13 patient splits | 13 of 13 | `split_noise_floor.py $M --low $MLOW --high $MHIGH` |
-| cos θ, median | +0.596 | `label_comparison.py $M --calibration-operator $MLOW` |
+| cos θ, median over operators | +0.695 | `label_comparison.py $M --calibration-operator $MLOW` |
 
 Thirty patients resampled 13 ways is a robustness check against the choice of split. It is not 13 replications (D82).
 
@@ -129,9 +132,9 @@ The last row is `transfer_spread_ratio.py $C --cluster sample_id --pair-dir <dir
 
 | Bank | Scale-only control against the posterior spread, AUROC | Command |
 |---|---|---|
-| fastMRI, face prior | 0.978 against 0.932; above at 9 of 9 operators | `protocol_replication.py <fastmri bank>_by_patient --dispersion <dispersion.parquet>` |
+| fastMRI, face prior (rebuilt, `w14_fastmri_face_gpu.yaml`) | 0.921 against 0.859 (full-image spread); above at 9 of 9 operators | `protocol_replication.py <fastmri bank>_by_patient --dispersion <dispersion.parquet>` |
 | TotalSegmentator, face prior | 0.997 against 0.994; above at 9 of 9 | `protocol_replication.py <ct bank> --cluster sample_id` |
-| M4Raw, BraTS prior | 0.895 against 0.937; matches at 7 of 9 | `protocol_replication.py $M` |
+| M4Raw, BraTS prior | 0.911 against 0.927 (full-image spread); below at 6 of 9, above at 3 | `protocol_replication.py $M --dispersion <dispersion.parquet>` |
 
 ---
 
