@@ -51,6 +51,25 @@ old images, and the 13 older MRI configs now pin it, so each still names what it
 built on; their config hashes change and the banks do not. Tests check an off-centre block, and
 real files against the scanner's image.
 
+#### P-48 - The coverage scripts score with the residual that D42 took out
+
+**Open - decides:** Track 1 (which score the paper reports) - **See:** D42, D35, T2.13 §6b
+
+**How it showed up.** On CT the score was less stable across draws than either of the two
+parts it is supposed to be made of (A8).
+
+**What is wrong.** D42 gives `s_residual` no weight. `ScoreWeights()` is still equal thirds,
+`derive_score_and_label` falls back to it, and the coverage scripts pass no weights. The
+residual is live on every bank, so it is one third of the score behind every printed coverage
+number.
+
+**What it touches.** No conclusion: on LIDC 36 of 72 pairs are below nominal either way and
+the matched arm stays at 0.892 to 0.905, and M4Raw still fails on 13 of 13 splits. Single
+numbers move; the worst CT cell goes from 0.269 to 0.216.
+
+**The fix.** None yet, on purpose: changing the default would change every printed number.
+**Lesson:** a ruling about a definition has to reach the default, or the default wins.
+
 #### P-46 - A CT bank's numbers do not come back when its config is re-run on the GPU
 
 **Open - decides:** Track 2 (the cause and a fix), Track 1 (what the manuscript says about reproducibility) - **See:** D-041, D-012, P-45, T2.12 §3.2
