@@ -1,0 +1,13 @@
+protocol,scope,baseline,n_common,n_dropped,mae_distance,mae_baseline,delta_mae,delta_lo,delta_hi,beaten,verdict,prereg_fingerprint,coverage_arm
+cross_family,within_family,constant,36,0,0.11910118750461038,0.11910118750461038,0.0,0.0,0.0,False,indistinguishable,65e39284b403,coverage_across
+cross_family,within_family,acquisition_parameter,36,0,0.11910118750461038,0.11910118750461038,0.0,0.0,0.0,False,indistinguishable,65e39284b403,coverage_across
+cross_family,within_family,null_space_dimension,36,0,0.11910118750461038,0.11910118750461038,0.0,0.0,0.0,False,indistinguishable,65e39284b403,coverage_across
+cross_family,cross_family,constant,72,0,0.16482586803658658,0.16482586803658658,0.0,0.0,0.0,False,indistinguishable,65e39284b403,coverage_across
+cross_family,cross_family,acquisition_parameter,0,72,,,,,,False,undefined_here,65e39284b403,coverage_across
+cross_family,cross_family,null_space_dimension,72,0,0.16482586803658658,0.16482586803658658,0.0,0.0,0.0,False,indistinguishable,65e39284b403,coverage_across
+leave_one_operator_out,within_family,constant,72,0,0.12570263072352528,0.12541474051364696,-0.00028789020987832203,-0.0009277280420631473,1.3877787807814457e-17,False,indistinguishable,65e39284b403,coverage_across
+leave_one_operator_out,within_family,acquisition_parameter,72,0,0.12570263072352528,0.12012007935661323,-0.0055825513669120475,-0.012738787788109607,-0.0007612882103635865,False,baseline_better,65e39284b403,coverage_across
+leave_one_operator_out,within_family,null_space_dimension,72,0,0.12570263072352528,0.1271805860935084,0.0014779553699831305,-2.7755575615628914e-17,0.0037768381042466437,False,indistinguishable,65e39284b403,coverage_across
+leave_one_operator_out,cross_family,constant,72,0,0.1717377153628087,0.1715006293076148,-0.00023708605519390247,-0.0007112581655817352,2.7755575615628914e-17,False,indistinguishable,65e39284b403,coverage_across
+leave_one_operator_out,cross_family,acquisition_parameter,0,72,,,,,,False,undefined_here,65e39284b403,coverage_across
+leave_one_operator_out,cross_family,null_space_dimension,72,0,0.1717377153628087,0.17268192488887035,0.0009442095260616401,-1.3877787807814457e-17,0.002832628578184976,False,indistinguishable,65e39284b403,coverage_across

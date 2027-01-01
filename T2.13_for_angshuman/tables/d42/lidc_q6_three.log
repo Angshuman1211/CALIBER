@@ -1,0 +1,4 @@
+[q6] the three free-component columns do not satisfy the exact identity. They were probably normalised by different reference intensities, in which case every ratio below compares quantities in different units. Fix the bank before reading further.
+[q6] 360,000 region rows, 9 operators
+[q6] NOT REPORTABLE -- dataset=totalsegmentator, solver_family=diffusion. Q6's answer from this bank is a development reading, not a result.
+[q6] identity check on 358,309 regions: median relative residual 0.00e+00, max 3.36e-01

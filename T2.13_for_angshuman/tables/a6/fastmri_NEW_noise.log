@@ -1,0 +1,11 @@
+== fastmri_NEW_noise
+      where     op      n  rho_anatomy  partial_invention  rho_err  rho_err_content  rho_disagree_anatomy   cos  fill
+      whole POOLED 458496        0.600              0.932    0.946            0.739                 0.540 0.107 1.441
+ test whole POOLED 209664        0.617              0.922    0.941            0.758                 0.557 0.107 1.409
+test inside POOLED 192348        0.624              0.920    0.940            0.766                 0.565 0.107 1.389
+            rho_anatomy               partial_invention               rho_err               rho_err_content                  cos                 fill              
+                 median    min    max            median    min    max  median    min    max          median    min    max median    min    max median    min    max
+where                                                                                                                                                              
+whole             0.561  0.412  0.743             0.901  0.774  0.929   0.906  0.890  0.930           0.764  0.680  0.912  0.112  0.036  0.352  1.503  1.052  1.924
+test whole        0.593  0.447  0.768             0.883  0.737  0.913   0.905  0.878  0.925           0.782  0.725  0.932  0.114  0.035  0.356  1.467  1.016  1.876
+test inside       0.592  0.453  0.776             0.883  0.740  0.916   0.905  0.878  0.928           0.783  0.733  0.937  0.114  0.034  0.355  1.446  1.003  1.849

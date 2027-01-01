@@ -1,0 +1,46 @@
+[splits] label threshold re-valued per split on its own design side: 0.1756-0.1908 (absolute)
+
+[splits] 13 patient splits; coverage per cell as mean, sd, range, and where the project's split ranks (1 = lowest)
+
+[splits] ascending
+   mri.equispaced1d.R2.c0.08.s0         naive  mean nan sd nan [nan, nan]  project nan (rank  1/13), below 0.90 in  0
+   mri.equispaced1d.R2.c0.08.s0         group  mean nan sd nan [nan, nan]  project nan (rank  1/13), below 0.90 in  0
+   mri.equispaced1d.R4.c0.08.s0         naive  mean 0.825 sd 0.040 [0.761, 0.881]  project 0.783 (rank  2/13), below 0.90 in 13
+   mri.equispaced1d.R4.c0.08.s0         group  mean 0.892 sd 0.015 [0.862, 0.918]  project 0.887 (rank  5/13), below 0.90 in  9
+   mri.equispaced1d.R8.c0.08.s0         naive  mean 0.633 sd 0.041 [0.557, 0.684]  project 0.593 (rank  3/13), below 0.90 in 13
+   mri.equispaced1d.R8.c0.08.s0         group  mean 0.891 sd 0.019 [0.858, 0.920]  project 0.894 (rank  8/13), below 0.90 in  9
+   mri.random1d.R2.c0.08.s0             naive  mean 0.896 sd 0.037 [0.853, 0.948]  project 0.882 (rank  7/13), below 0.90 in  8
+   mri.random1d.R2.c0.08.s0             group  mean 0.896 sd 0.037 [0.853, 0.948]  project 0.882 (rank  7/13), below 0.90 in  8
+   mri.random1d.R4.c0.08.s0             naive  mean 0.747 sd 0.044 [0.674, 0.807]  project 0.698 (rank  2/13), below 0.90 in 13
+   mri.random1d.R4.c0.08.s0             group  mean 0.891 sd 0.020 [0.847, 0.928]  project 0.886 (rank  6/13), below 0.90 in  9
+   mri.random1d.R8.c0.08.s0             naive  mean 0.620 sd 0.043 [0.541, 0.676]  project 0.575 (rank  3/13), below 0.90 in 13
+   mri.random1d.R8.c0.08.s0             group  mean 0.891 sd 0.022 [0.855, 0.932]  project 0.886 (rank  7/13), below 0.90 in  9
+   mri.variable_density2d.R2.c0.08.s0   naive  mean 0.000 sd 0.000 [0.000, 0.000]  project 0.000 (rank  1/13), below 0.90 in 13
+   mri.variable_density2d.R2.c0.08.s0   group  mean 0.936 sd 0.091 [0.750, 1.000]  project 0.857 (rank  3/13), below 0.90 in  4
+   mri.variable_density2d.R4.c0.08.s0   naive  mean 0.015 sd 0.007 [0.007, 0.028]  project 0.008 (rank  2/13), below 0.90 in 13
+   mri.variable_density2d.R4.c0.08.s0   group  mean 0.893 sd 0.014 [0.871, 0.918]  project 0.904 (rank 10/13), below 0.90 in  9
+   mri.variable_density2d.R8.c0.08.s0   naive  mean 0.144 sd 0.032 [0.106, 0.194]  project 0.123 (rank  5/13), below 0.90 in 13
+   mri.variable_density2d.R8.c0.08.s0   group  mean 0.895 sd 0.023 [0.860, 0.937]  project 0.919 (rank 11/13), below 0.90 in  9
+
+[splits] descending
+   mri.equispaced1d.R2.c0.08.s0         naive  mean nan sd nan [nan, nan]  project nan (rank  1/13), below 0.90 in  0
+   mri.equispaced1d.R2.c0.08.s0         group  mean nan sd nan [nan, nan]  project nan (rank  1/13), below 0.90 in  0
+   mri.equispaced1d.R4.c0.08.s0         naive  mean 0.998 sd 0.001 [0.996, 1.000]  project 0.998 (rank  8/13), below 0.90 in  0
+   mri.equispaced1d.R4.c0.08.s0         group  mean 0.893 sd 0.019 [0.853, 0.924]  project 0.891 (rank  7/13), below 0.90 in  9
+   mri.equispaced1d.R8.c0.08.s0         naive  mean 0.897 sd 0.022 [0.862, 0.935]  project 0.899 (rank  8/13), below 0.90 in  8
+   mri.equispaced1d.R8.c0.08.s0         group  mean 0.890 sd 0.022 [0.852, 0.925]  project 0.895 (rank  8/13), below 0.90 in  9
+   mri.random1d.R2.c0.08.s0             naive  mean 1.000 sd 0.000 [0.999, 1.000]  project 1.000 (rank  3/13), below 0.90 in  0
+   mri.random1d.R2.c0.08.s0             group  mean 0.897 sd 0.046 [0.846, 0.968]  project 0.896 (rank  8/13), below 0.90 in  8
+   mri.random1d.R4.c0.08.s0             naive  mean 0.991 sd 0.004 [0.983, 0.998]  project 0.993 (rank  9/13), below 0.90 in  0
+   mri.random1d.R4.c0.08.s0             group  mean 0.890 sd 0.020 [0.849, 0.925]  project 0.886 (rank  7/13), below 0.90 in  9
+   mri.random1d.R8.c0.08.s0             naive  mean 0.891 sd 0.023 [0.854, 0.934]  project 0.890 (rank  7/13), below 0.90 in  9
+   mri.random1d.R8.c0.08.s0             group  mean 0.891 sd 0.023 [0.854, 0.934]  project 0.890 (rank  7/13), below 0.90 in  9
+   mri.variable_density2d.R2.c0.08.s0   naive  mean 0.000 sd 0.000 [0.000, 0.000]  project 0.000 (rank  1/13), below 0.90 in 13
+   mri.variable_density2d.R2.c0.08.s0   group  mean 0.879 sd 0.172 [0.500, 1.000]  project 0.714 (rank  3/13), below 0.90 in  5
+   mri.variable_density2d.R4.c0.08.s0   naive  mean 0.204 sd 0.038 [0.168, 0.297]  project 0.217 (rank 10/13), below 0.90 in 13
+   mri.variable_density2d.R4.c0.08.s0   group  mean 0.892 sd 0.018 [0.865, 0.921]  project 0.921 (rank 13/13), below 0.90 in  9
+   mri.variable_density2d.R8.c0.08.s0   naive  mean 0.574 sd 0.057 [0.509, 0.704]  project 0.584 (rank 10/13), below 0.90 in 13
+   mri.variable_density2d.R8.c0.08.s0   group  mean 0.895 sd 0.026 [0.857, 0.943]  project 0.925 (rank 11/13), below 0.90 in  9
+
+[splits] group-conditional, mean over cells per split: 0.894 (sd 0.016, range 0.865-0.930); project split 0.883, rank 3 of 13
+[splits] wrote runs/w14_requests/mri/m4raw_NEW/splits.csv

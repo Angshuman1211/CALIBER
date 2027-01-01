@@ -1,0 +1,56 @@
+[t1a] prereg 65e39284b403 frozen 2026-11-18 (amended 2026-11-18, 2026-11-20, 2026-11-20, 2026-11-20, 2026-11-21, 2026-11-21, 2026-11-21, 2026-11-21, 2026-11-22, 2026-11-22, 2026-11-22, 2026-11-22, 2026-11-22, 2026-11-23, 2026-11-23, 2026-11-24, 2026-11-24, 2026-11-24, 2026-11-24, 2026-11-24, 2026-11-26) alpha=0.1 threshold=0.0
+[t1a] bank claims: reportable for coverage ONLY - detection numbers below are development values (D80, D82)
+[t1a] 360000 regions, 96859 positives, label=absolute, scales frozen at ct.sparse_view.v180.a180.dfull
+
+== matched-operator control at 98% family-wise over 9 cells (per cell 99.778%); runs first and gates everything below 
+                     operator_id  n_clusters_calib  n_positives_calib  coverage    ci_lo    ci_hi  coverage_lo_uncorrected  coverage_hi_uncorrected  effective_n  design_effect  beta_sd status status_uncorrected                                                                                                                                                                                note
+ct.limited_angle.v120.a120.dfull                41               6080  0.855898 0.774202 0.917892                 0.793738                 0.906570   128.145568      47.446042 0.003847   pass               pass                                                                                                                                                                                    
+ct.limited_angle.v120.a150.dfull                41               3989  0.850430 0.699140 0.946547                 0.746962                 0.932956    45.353378      87.953757 0.004749   pass               pass                                                                                                                                                                                    
+ ct.limited_angle.v120.a90.dfull                41               9526  0.847336 0.779398 0.905620                 0.795127                 0.896324   154.309168      61.733208 0.003072   pass               fail passes the gate at its 98% family-wise level but not the uncorrected 98% per-cell one [0.795, 0.896]; with 9 cells the uncorrected band fires on a sound bank about 17% of the time
+  ct.sparse_view.v120.a180.dfull                39               2611  0.794804 0.518031 0.977939                 0.583624                 0.961929    14.046303     185.885209 0.005867   pass               pass                                                                                                                                                                                    
+  ct.sparse_view.v180.a180.dfull                37               1737  0.803521 0.504843 0.983055                 0.542420                 0.956610    13.413274     129.498583 0.007179   pass               pass                                                                                                                                                                                    
+   ct.sparse_view.v30.a180.dfull                41               6338  0.846972 0.737679 0.921854                 0.771326                 0.911215    78.875943      80.354032 0.003765   pass               pass                                                                                                                                                                                    
+   ct.sparse_view.v45.a180.dfull                41               5525  0.837443 0.681652 0.931986                 0.729438                 0.920139    44.309585     124.690854 0.004033   pass               pass                                                                                                                                                                                    
+   ct.sparse_view.v60.a180.dfull                41               4546  0.833254 0.616017 0.954594                 0.691206                 0.939130    25.106662     181.067479 0.004445   pass               pass                                                                                                                                                                                    
+   ct.sparse_view.v90.a180.dfull                39               3346  0.808596 0.596415 0.979316                 0.639241                 0.962674    20.008154     167.231816 0.005180   pass               pass                                                                                                                                                                                    
+[t1a] 1 cell(s) differ between the gate's corrected level and the uncorrected 98% per-cell band: ct.limited_angle.v120.a90.dfull. The correction makes the gate harder to fail, so both are printed; see D89.
+[t1a] The gate decides whether the rule's output is labelled diagnostic. It does not enter the false-safe rate, Youden's J, or the permutation p, all of which are computed from the pair table alone.
+
+[t1a] 72 ordered pairs, 0 without a null_space_growth distance; label = interval_upper_below_nominal at the 95% level
+[t1a] per-pair coverage sd: median 0.0485, design effect: median 54 regions per unit
+[t1a] threshold identity (D89): sign(gap) == sign(tau_a - tau_b) at 72 of 72 decidable pairs
+[t1a] label source = across_split_mean from runs/w14_requests/d42/pairs_three over 13 salted re-cuts, pairwise calibration overlap 40% (reconstructed from the salts, not read)
+[t1a] registry coverage agrees with this script's own bootstrap to 0.0000 at worst over 72 pairs (median 0.0000); the artefact's value is the one read
+[t1a] across-split se is 2.42x the naive one after the overlap correction (n_eff = 2.2)
+
+== T1-A ordered-pair safety rule =============================================
+                         cells  n_pairs  false_safe_rate  false_safe_lo  false_safe_hi  trivial_false_safe_rate  green_light_fraction  youden_j  p_value  beats_trivial                verdict
+                        pooled       72         0.361111       0.090909       0.666667                 0.319444              0.500000  -0.09583 0.812819          False no_better_than_trivial
+limited_angle -> limited_angle        6         0.666667            NaN            NaN                 0.333333              0.500000  -0.75000 0.670233          False no_better_than_trivial
+  limited_angle -> sparse_view       18         1.000000       1.000000       1.000000                 0.888889              0.333333  -0.37500      NaN          False no_better_than_trivial
+  sparse_view -> limited_angle       18         0.000000       0.000000       0.000000                 0.000000              0.666667       NaN      NaN          False        no_unsafe_pairs
+    sparse_view -> sparse_view       30         0.333333       0.000000       0.818182                 0.166667              0.500000  -0.60000 0.235476          False no_better_than_trivial
+
+== sensitivity to what counts as under-coverage (primary is tolerance=0) =====
+ tolerance  frozen_primary  n_unsafe  false_safe_rate  trivial_false_safe_rate  green_light_fraction  beats_trivial
+      0.00            True        23         0.361111                 0.319444                   0.5          False
+      0.01           False        22         0.333333                 0.305556                   0.5          False
+      0.02           False        22         0.333333                 0.305556                   0.5          False
+      0.05           False        18         0.277778                 0.250000                   0.5          False
+
+== which split the unsafe label is read from (D86) ===========================
+     label_source  frozen_primary  n_pairs  n_dropped  n_unsafe  false_safe_rate  trivial_false_safe_rate  green_light_fraction                verdict note
+across_split_mean            True       72          0        23         0.361111                 0.319444                   0.5 no_better_than_trivial     
+   registry_split           False       72          0        33         0.555556                 0.458333                   0.5 no_better_than_trivial     
+
+== T1-D worst cell ========================================================
+  matched   worst=ct.sparse_view.v120.a180.dfull
+            observed_min=0.7948 pointwise_lower=0.5619 simultaneous_lower=0.3968 over 9 cells -> certifiable_at_0.90=False
+            in EFFECTIVE UNITS at design effect 185.9 (median 124.7); the independent-regions idealisation would read 0.7725 and is not a certificate
+  transfer  worst=ct.limited_angle.v120.a90.dfull -> ct.sparse_view.v120.a180.dfull
+            observed_min=0.2690 pointwise_lower=0.1149 simultaneous_lower=0.0365 over 72 cells -> certifiable_at_0.90=False
+            in EFFECTIVE UNITS at design effect 94.8 (median 53.9); the independent-regions idealisation would read 0.2398 and is not a certificate
+
+[t1a] wrote runs\w14_requests\d42\t1a_three/matched_control.csv, ordered_pairs.csv, safety_rule.csv
+
+[t1a] pooled verdict: no_better_than_trivial [reportable]

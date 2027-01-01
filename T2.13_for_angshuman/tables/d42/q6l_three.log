@@ -1,0 +1,40 @@
+[direct] mode consistent; identity gate as written
+[direct] 1,744 of 360,000 regions imply |cos theta| > 1; by operator: {'ct.limited_angle.v120.a90.dfull': 714, 'ct.sparse_view.v30.a180.dfull': 329, 'ct.limited_angle.v120.a150.dfull': 230, 'ct.sparse_view.v180.a180.dfull': 176, 'ct.limited_angle.v120.a120.dfull': 156, 'ct.sparse_view.v90.a180.dfull': 76, 'ct.sparse_view.v45.a180.dfull': 63}
+[direct] kept 358,256 regions
+[q6] 358,256 region rows, 9 operators
+[q6] NOT REPORTABLE -- dataset=totalsegmentator, solver_family=diffusion. Q6's answer from this bank is a development reading, not a result.
+[q6] identity check on 358,256 regions: median relative residual 0.00e+00, max 7.84e-13
+fill ratio u         n=358256  min   0.045  median   0.854  max  46.335
+cos theta            n=358256  min  -1.000  median   0.890  max   1.000
+[q6] 1.0% of regions have u > 2, where err_free/free_content > 1 is forced regardless of alignment -- D37's pass/fail check is only diagnostic on the rest
+[q6] cos theta > 0.5 in 91.2% of regions: hidden content that agrees with the truth's, i.e. recovered anatomy rather than invention
+[q6] 4,418 hallucinated regions (1.2%) at err_free/free_content > 1.75
+
+[q6] per-component attribution
+                 component      n  n_positive      auc   auc_se  auc_detail_matched  auc_over_anatomy  strata_used  rho_anatomy  rho_invention  rho_invention_given_anatomy            verdict
+                    s_free 358256        4418 0.534044 0.004453            0.888642          0.527843            4     0.903822       0.509479                    -0.261659 anatomy-confounded
+                s_disagree 358256        4418 0.784730 0.004111            0.911353          0.550555            4     0.591013       0.817247                     0.705344   invention-driven
+                s_residual 358256        4418 0.473240 0.004286            0.555201          0.194403            4     0.012912       0.082166                     0.097752          ambiguous
+                     score 358256        4418 0.680621 0.004480            0.896929          0.536131            4     0.688080       0.608804                     0.286438   invention-driven
+ORACLE_s_free_over_content 358256        4418 0.960810 0.002045            0.946764          0.585966            4    -0.086499      -0.387434                    -0.440211          ambiguous
+         s_free_over_range 358256        4418 0.513780 0.004407            0.746005          0.385207            4     0.581650       0.091261                    -0.474452          ambiguous
+
+[q6] ablation at alpha=0.1 -- compare flag_area, not power
+                 candidate                     column  n_evaluated  flag_area      fdr    power  miss_rate  in_sample  reportable uncertifiable_groups
+ORACLE_s_free_over_content ORACLE_s_free_over_content       183082   0.034373 0.665025 0.920926   0.079074      False        True                     
+                s_disagree                 s_disagree       183082   0.381905 0.970338 0.906073   0.093927      False        True                     
+                     score                      score       183082   0.475967 0.976636 0.889471   0.110529      False        True                     
+         s_free_over_range          s_free_over_range       183082   0.561093 0.980803 0.861512   0.138488      False        True                     
+                    s_free                     s_free       183082   0.612065 0.982393 0.861948   0.138052      False        True                     
+                s_residual                 s_residual       183082   0.877645 0.987273 0.893403   0.106597      False        True                     
+
+Q6: anatomy-confounded -- rho(component, anatomy) 0.904 with partial rho against invention only -0.262
+  D2: cross-sample disagreement alone matches the combination's flagged area. The operator decomposition is not earning its place on this bank.
+  note: flagged area: combination 0.476 vs disagreement alone 0.382 -- within the 1.02x tie band or worse
+  s_free                       anatomy-confounded   rho(component, anatomy) 0.904 with partial rho against invention only -0.262
+  s_disagree                   invention-driven     detail-matched AUC 0.911 over 4 strata, +0.551 above the anatomy control, partial rho 0.705
+  s_residual                   ambiguous            AUC 0.473, detail-matched 0.555 (+0.194 over the anatomy control, 4 strata), partial rho 0.098 -- no verdict at the pre-registered thresholds
+  score                        invention-driven     detail-matched AUC 0.897 over 4 strata, +0.536 above the anatomy control, partial rho 0.286
+  ORACLE_s_free_over_content   ambiguous            AUC 0.961, detail-matched 0.947 (+0.586 over the anatomy control, 4 strata), partial rho -0.440 -- no verdict at the pre-registered thresholds
+  s_free_over_range            ambiguous            AUC 0.514, detail-matched 0.746 (+0.385 over the anatomy control, 4 strata), partial rho -0.474 -- no verdict at the pre-registered thresholds
+[q6] wrote three tables to runs\w14_requests\d42\q6l_three

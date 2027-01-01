@@ -1,0 +1,1 @@
+[fg] w14_m4raw_brats_gpu-e7371776be091a7e_by_patient: 240 slices, 54,000 regions; 46.7% at least half inside the object, 33.0% wholly interior, 42.4% wholly outside; wrote runs\w14_requests\mri\m4raw_NEW\fg.parquet

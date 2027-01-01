@@ -1,0 +1,5 @@
+protocol,scope,n_baselines_defined,n_baselines_beaten,unbeaten,reportable,prereg_fingerprint,coverage_arm
+cross_family,cross_family,2,0,"constant, null_space_dimension",False,65e39284b403,coverage_across
+cross_family,within_family,3,0,"acquisition_parameter, constant, null_space_dimension",False,65e39284b403,coverage_across
+leave_one_operator_out,cross_family,2,0,"constant, null_space_dimension",False,65e39284b403,coverage_across
+leave_one_operator_out,within_family,3,0,"acquisition_parameter, constant, null_space_dimension",False,65e39284b403,coverage_across

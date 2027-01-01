@@ -1,0 +1,27 @@
+[coverage] label: err_free > 0.1842 (q=0.75 of err_free on the design split, D-061)
+
+[coverage] ascending: calibrated at mri.random1d.R2.c0.08.s0
+deployed at                            naive            95% CI   area    group            95% CI   area
+mri.equispaced1d.R2.c0.08.s0             nan        [nan, nan]  0.037      nan        [nan, nan]  1.000
+mri.equispaced1d.R4.c0.08.s0           0.698    [0.665, 0.728]  0.299    0.890    [0.874, 0.905]  0.414
+mri.equispaced1d.R8.c0.08.s0           0.659    [0.621, 0.692]  0.346    0.893    [0.874, 0.910]  0.483
+mri.random1d.R2.c0.08.s0               0.869    [0.844, 0.898]  0.151    0.869    [0.844, 0.898]  0.151
+mri.random1d.R4.c0.08.s0               0.686    [0.651, 0.718]  0.330    0.889    [0.863, 0.913]  0.445
+mri.random1d.R8.c0.08.s0               0.664    [0.623, 0.703]  0.349    0.891    [0.867, 0.912]  0.481
+mri.variable_density2d.R2.c0.08.s0     0.000    [0.000, 0.000]  0.000    1.000    [1.000, 1.000]  0.240
+mri.variable_density2d.R4.c0.08.s0     0.036    [0.025, 0.052]  0.004    0.886    [0.866, 0.907]  0.205
+mri.variable_density2d.R8.c0.08.s0     0.223    [0.181, 0.268]  0.059    0.911    [0.888, 0.935]  0.332
+
+[coverage] descending: calibrated at mri.random1d.R8.c0.08.s0
+deployed at                            naive            95% CI   area    group            95% CI   area
+mri.equispaced1d.R2.c0.08.s0             nan        [nan, nan]  0.319      nan        [nan, nan]  1.000
+mri.equispaced1d.R4.c0.08.s0           0.961    [0.951, 0.970]  0.521    0.889    [0.867, 0.908]  0.440
+mri.equispaced1d.R8.c0.08.s0           0.874    [0.850, 0.897]  0.480    0.897    [0.877, 0.917]  0.497
+mri.random1d.R2.c0.08.s0               1.000    [1.000, 1.000]  0.477    0.887    [0.856, 0.918]  0.201
+mri.random1d.R4.c0.08.s0               0.953    [0.934, 0.969]  0.527    0.895    [0.865, 0.921]  0.471
+mri.random1d.R8.c0.08.s0               0.894    [0.868, 0.917]  0.492    0.894    [0.868, 0.917]  0.492
+mri.variable_density2d.R2.c0.08.s0     0.000    [0.000, 0.000]  0.000    1.000    [1.000, 1.000]  0.222
+mri.variable_density2d.R4.c0.08.s0     0.304    [0.263, 0.346]  0.047    0.901    [0.881, 0.919]  0.210
+mri.variable_density2d.R8.c0.08.s0     0.634    [0.587, 0.684]  0.186    0.914    [0.886, 0.940]  0.360
+
+[coverage] naive transfer misses nominal (0.90) with its whole interval in 14 of 18 cells

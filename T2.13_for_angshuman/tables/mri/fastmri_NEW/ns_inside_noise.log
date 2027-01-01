@@ -1,0 +1,26 @@
+[protocol] bank        w14_fastmri_face_gpu-4a2b756347657a4e_by_patient
+[protocol] stamp       NOT REPORTABLE - development only, no number below may appear in the write-up
+[protocol] rows        192,348 regions, 9 operators, 44 patient_ids, splits ['test']
+[protocol] spread      s_disagree  (null-space spread standing in for the full-image one)
+[protocol] inside      fg_coverage >= 0.5: 192,348 of 209,664 rows kept; label valued on the kept rows
+[protocol] control     s_free: ||P_N x_hat||, scale only
+[protocol] control     s_range: ||P_R x_hat||, brightness
+[protocol] label       err_total at or above its q90 within the operator (q75 beside it)
+
+operator                              rho s_disagree        rho s_free       rho s_range    AUC90 s_disagree        AUC90 s_free       AUC90 s_range
+mri.equispaced1d.R2.c0.08.s0                   0.857             0.905            -0.120               0.864               0.935               0.572
+mri.equispaced1d.R4.c0.08.s0                   0.858             0.905            -0.190               0.882               0.930               0.554
+mri.equispaced1d.R8.c0.08.s0                   0.847             0.887            -0.240               0.876               0.915               0.543
+mri.random1d.R2.c0.08.s0                       0.858             0.896            -0.095               0.876               0.948               0.585
+mri.random1d.R4.c0.08.s0                       0.842             0.892            -0.210               0.874               0.919               0.559
+mri.random1d.R8.c0.08.s0                       0.837             0.878            -0.246               0.864               0.903               0.539
+mri.variable_density2d.R2.c0.08.s0             0.859             0.916            -0.123               0.842               0.901               0.553
+mri.variable_density2d.R4.c0.08.s0             0.880             0.913            -0.225               0.876               0.896               0.502
+mri.variable_density2d.R8.c0.08.s0             0.896             0.927            -0.250               0.911               0.934               0.491
+
+[protocol] the control against the posterior spread, AUROC at q90 (control - spread, 95% interval over patient_ids):
+  s_free   median AUROC 0.919 against 0.876; within 0.05 of the spread or above it at 9 of 9 operators; above it with the interval clear of zero at 9, below it at 0; median difference +0.045
+  s_range  median AUROC 0.553 against 0.876; within 0.05 of the spread or above it at 0 of 9 operators; above it with the interval clear of zero at 0, below it at 9; median difference -0.325
+  cos theta, median region: +0.114 (median over operators)
+[protocol] reading     a detector with no posterior information matches the posterior spread at 9 of 9 operators: on this bank the protocol does not separate them
+[protocol] wrote runs\w14_requests\mri\fastmri_NEW\ns_inside_noise.csv

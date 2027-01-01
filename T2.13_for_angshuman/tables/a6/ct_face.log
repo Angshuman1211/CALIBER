@@ -1,0 +1,11 @@
+== ct_face
+      where     op      n  rho_anatomy  partial_invention  rho_err  rho_err_content  rho_disagree_anatomy   cos  fill
+      whole POOLED 230400        0.582              0.980    0.985            0.635                 0.571 0.074 4.830
+ test whole POOLED 117504        0.583              0.981    0.986            0.631                 0.573 0.072 5.020
+test inside POOLED  55269        0.630              0.978    0.985            0.688                 0.625 0.047 4.559
+            rho_anatomy               partial_invention               rho_err               rho_err_content                  cos                 fill              
+                 median    min    max            median    min    max  median    min    max          median    min    max median    min    max median    min    max
+where                                                                                                                                                              
+whole             0.497  0.322  0.553             0.986  0.885  0.992   0.984  0.896  0.992           0.563  0.411  0.616  0.066  0.030  0.163  4.961  3.146  5.773
+test whole        0.494  0.329  0.536             0.985  0.881  0.991   0.983  0.894  0.991           0.546  0.402  0.600  0.065  0.028  0.163  5.164  3.201  5.857
+test inside       0.475  0.390  0.504             0.970  0.871  0.976   0.968  0.889  0.973           0.586  0.506  0.626  0.045  0.017  0.107  4.606  3.506  5.336

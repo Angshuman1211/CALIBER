@@ -1,0 +1,39 @@
+[strat] label: err_free > 0.4700 (q=0.75 of err_free on the design split, D-061)
+
+[strat] 3 free_content strata within each operator; excess = detail-matched AUC minus the anatomy control's
+excess over the anatomy control:
+component                           score  s_free  s_disagree  s_residual
+operator_id                                                              
+mri.equispaced1d.R2.c0.08.s0        0.058   0.103      -0.001      -0.105
+mri.equispaced1d.R4.c0.08.s0        0.276   0.278       0.245       0.237
+mri.equispaced1d.R8.c0.08.s0        0.305   0.292       0.292       0.260
+mri.random1d.R2.c0.08.s0           -0.012   0.019      -0.164      -0.050
+mri.random1d.R4.c0.08.s0            0.276   0.275       0.253       0.214
+mri.random1d.R8.c0.08.s0            0.307   0.294       0.294       0.245
+mri.variable_density2d.R4.c0.08.s0 -0.084  -0.070      -0.108      -0.142
+mri.variable_density2d.R8.c0.08.s0  0.098   0.109       0.081      -0.017
+
+detail-matched AUC (strata used in brackets for the combined score):
+component                           score  s_free  s_disagree  s_residual  anatomy control  strata
+operator_id                                                                                       
+mri.equispaced1d.R2.c0.08.s0        0.850   0.895       0.792       0.687            0.792       2
+mri.equispaced1d.R4.c0.08.s0        0.926   0.928       0.895       0.887            0.650       3
+mri.equispaced1d.R8.c0.08.s0        0.949   0.936       0.936       0.904            0.644       3
+mri.random1d.R2.c0.08.s0            0.851   0.882       0.699       0.813            0.863       2
+mri.random1d.R4.c0.08.s0            0.922   0.922       0.900       0.860            0.647       3
+mri.random1d.R8.c0.08.s0            0.951   0.938       0.938       0.888            0.644       3
+mri.variable_density2d.R4.c0.08.s0  0.764   0.779       0.741       0.706            0.848       1
+mri.variable_density2d.R8.c0.08.s0  0.858   0.868       0.841       0.742            0.759       2
+
+Q6 verdicts:
+component                                      score            s_free        s_disagree        s_residual
+operator_id                                                                                               
+mri.equispaced1d.R2.c0.08.s0        invention-driven  invention-driven         ambiguous         ambiguous
+mri.equispaced1d.R4.c0.08.s0        invention-driven  invention-driven  invention-driven  invention-driven
+mri.equispaced1d.R8.c0.08.s0        invention-driven  invention-driven  invention-driven  invention-driven
+mri.random1d.R2.c0.08.s0                   ambiguous         ambiguous         ambiguous         ambiguous
+mri.random1d.R4.c0.08.s0            invention-driven  invention-driven  invention-driven  invention-driven
+mri.random1d.R8.c0.08.s0            invention-driven  invention-driven  invention-driven  invention-driven
+mri.variable_density2d.R4.c0.08.s0         ambiguous         ambiguous         ambiguous         ambiguous
+mri.variable_density2d.R8.c0.08.s0  invention-driven  invention-driven  invention-driven         ambiguous
+[strat] wrote runs/w14_requests/mri/fastmri_NEW/stratified.csv

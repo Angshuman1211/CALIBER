@@ -1,0 +1,50 @@
+[budget] 12 pairs, 4 patients, 3 operators; rank correlation with the reference, within one image
+
+[budget] score: ceiling set by the finite reference, median 0.968, lowest pair 0.928
+ draws     mean   median  5th pct    worst  trials >= 0.95
+     2    0.764    0.766    0.641    0.554            0.0%
+     4    0.829    0.822    0.718    0.681            0.0%
+     8    0.879    0.886    0.801    0.790            4.2%
+    16    0.912    0.919    0.838    0.810           16.7%
+[budget] smallest budget whose worst trial clears 0.95: none measured
+
+[budget] score_d42: ceiling set by the finite reference, median 0.996, lowest pair 0.973
+ draws     mean   median  5th pct    worst  trials >= 0.95
+     2    0.957    0.968    0.903    0.863           65.0%
+     4    0.974    0.978    0.936    0.929           87.5%
+     8    0.984    0.989    0.961    0.960          100.0%
+    16    0.991    0.992    0.978    0.977          100.0%
+[budget] smallest budget whose worst trial clears 0.95: 8
+
+[budget] s_disagree: ceiling set by the finite reference, median 0.992, lowest pair 0.963
+ draws     mean   median  5th pct    worst  trials >= 0.95
+     2    0.877    0.893    0.775    0.699            8.3%
+     4    0.934    0.950    0.860    0.850           50.0%
+     8    0.959    0.973    0.912    0.878           70.8%
+    16    0.975    0.981    0.946    0.935           91.7%
+[budget] smallest budget whose worst trial clears 0.95: none measured
+
+[budget] s_dispersion: ceiling set by the finite reference, median 0.993, lowest pair 0.976
+ draws     mean   median  5th pct    worst  trials >= 0.95
+     2    0.894    0.919    0.774    0.700           10.0%
+     4    0.947    0.960    0.870    0.849           66.7%
+     8    0.968    0.975    0.920    0.914           79.2%
+    16    0.980    0.984    0.952    0.949           91.7%
+[budget] smallest budget whose worst trial clears 0.95: none measured
+
+[budget] s_free: ceiling set by the finite reference, median 0.999, lowest pair 0.978
+ draws     mean   median  5th pct    worst  trials >= 0.95
+     2    0.963    0.989    0.830    0.776           76.7%
+     4    0.976    0.994    0.881    0.865           85.4%
+     8    0.986    0.996    0.933    0.921           91.7%
+    16    0.989    0.997    0.960    0.944           91.7%
+[budget] smallest budget whose worst trial clears 0.95: none measured
+
+[budget] the score, by operator
+                                  mean                         min                     
+budget                              2      4      8      16     2      4      8      16
+operator_id                                                                            
+ct.limited_angle.v120.a90.dfull  0.768  0.845  0.897  0.927  0.554  0.712  0.856  0.906
+ct.sparse_view.v180.a180.dfull   0.773  0.832  0.885  0.922  0.644  0.681  0.790  0.862
+ct.sparse_view.v60.a180.dfull    0.751  0.811  0.856  0.887  0.608  0.702  0.801  0.810
+[budget] wrote runs/w14_requests/a8_lidc/draw_budget.csv

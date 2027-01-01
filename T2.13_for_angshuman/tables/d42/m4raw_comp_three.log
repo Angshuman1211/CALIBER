@@ -1,0 +1,41 @@
+C:\Users\kuchu\AppData\Local\Programs\Python\Python310\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1601: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+[components] label: err_free > 0.1842 (q=0.75 of err_free on the design split, D-061)
+
+[components] AUROC on test patients (15 patients), combined score scaled at mri.random1d.R2.c0.08.s0
+detector                            s_free  s_disagree  s_residual  combined (equal)  -free_content (label check)
+operator_id                                                                                                      
+mri.equispaced1d.R2.c0.08.s0           NaN         NaN         NaN               NaN                          NaN
+mri.equispaced1d.R4.c0.08.s0         0.854       0.965       0.702             0.953                        0.081
+mri.equispaced1d.R8.c0.08.s0         0.914       0.990       0.687             0.986                        0.024
+mri.random1d.R2.c0.08.s0             0.858       0.967       0.671             0.937                        0.083
+mri.random1d.R4.c0.08.s0             0.857       0.981       0.631             0.970                        0.054
+mri.random1d.R8.c0.08.s0             0.914       0.989       0.643             0.985                        0.027
+mri.variable_density2d.R2.c0.08.s0   0.919       0.931       0.504             0.913                        0.001
+mri.variable_density2d.R4.c0.08.s0   0.933       0.938       0.695             0.944                        0.017
+mri.variable_density2d.R8.c0.08.s0   0.884       0.958       0.625             0.958                        0.018
+
+[components] ordering: top two, and the paired 95% interval on their gap
+   mri.equispaced1d.R2.c0.08.s0         s_free            > s_disagree        by +nan [+nan, +nan]  tied
+   mri.equispaced1d.R4.c0.08.s0         s_disagree        > combined (equal)  by +0.013 [+0.010, +0.015]  separated
+   mri.equispaced1d.R8.c0.08.s0         s_disagree        > combined (equal)  by +0.004 [+0.002, +0.005]  separated
+   mri.random1d.R2.c0.08.s0             s_disagree        > combined (equal)  by +0.030 [+0.021, +0.039]  separated
+   mri.random1d.R4.c0.08.s0             s_disagree        > combined (equal)  by +0.012 [+0.009, +0.014]  separated
+   mri.random1d.R8.c0.08.s0             s_disagree        > combined (equal)  by +0.004 [+0.002, +0.005]  separated
+   mri.variable_density2d.R2.c0.08.s0   s_disagree        > s_free            by +0.011 [-0.023, +0.036]  tied
+   mri.variable_density2d.R4.c0.08.s0   combined (equal)  > s_disagree        by +0.006 [+0.004, +0.008]  separated
+   mri.variable_density2d.R8.c0.08.s0   combined (equal)  > s_disagree        by +0.000 [-0.003, +0.003]  tied
+
+[components] equal-weight combination against the best single component
+   mri.equispaced1d.R2.c0.08.s0         combined - s_free      +nan [+nan, +nan]
+   mri.equispaced1d.R4.c0.08.s0         combined - s_disagree  -0.013 [-0.015, -0.010]
+   mri.equispaced1d.R8.c0.08.s0         combined - s_disagree  -0.004 [-0.005, -0.002]
+   mri.random1d.R2.c0.08.s0             combined - s_disagree  -0.030 [-0.039, -0.021]
+   mri.random1d.R4.c0.08.s0             combined - s_disagree  -0.012 [-0.014, -0.009]
+   mri.random1d.R8.c0.08.s0             combined - s_disagree  -0.004 [-0.005, -0.002]
+   mri.variable_density2d.R2.c0.08.s0   combined - s_disagree  -0.018 [-0.045, +0.010]
+   mri.variable_density2d.R4.c0.08.s0   combined - s_disagree  +0.006 [+0.004, +0.008]
+   mri.variable_density2d.R8.c0.08.s0   combined - s_disagree  +0.000 [-0.003, +0.003]
+
+[components] first place: {'s_disagree': np.int64(6), 'combined (equal)': np.int64(2), 's_free': np.int64(1)}; separated from second in 6 of 9 operators
+[components] label check, AUROC(-free_content): 0.001-0.083 (chance is 0.5)

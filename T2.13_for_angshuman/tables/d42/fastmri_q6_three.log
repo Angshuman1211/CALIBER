@@ -1,0 +1,36 @@
+[q6] 458,496 region rows, 9 operators
+[q6] NOT REPORTABLE -- dataset=fastmri, solver_family=diffusion. Q6's answer from this bank is a development reading, not a result.
+[q6] identity check on 458,496 regions: median relative residual 0.00e+00, max 8.75e-16
+fill ratio u         n=458496  min   0.181  median   1.441  max  10.277
+cos theta            n=458496  min  -0.923  median   0.107  max   0.970
+[q6] 22.7% of regions have u > 2, where err_free/free_content > 1 is forced regardless of alignment -- D37's pass/fail check is only diagnostic on the rest
+[q6] cos theta > 0.5 in 3.1% of regions: hidden content that agrees with the truth's, i.e. recovered anatomy rather than invention
+[q6] 200,450 hallucinated regions (43.7%) at err_free/free_content > 1.75
+
+[q6] per-component attribution
+                 component      n  n_positive      auc   auc_se  auc_detail_matched  auc_over_anatomy  strata_used  rho_anatomy  rho_invention  rho_invention_given_anatomy          verdict
+                    s_free 458496      200450 0.547739 0.000858            0.835061          0.456501            4     0.600363       0.945622                     0.931610 invention-driven
+                s_disagree 458496      200450 0.564932 0.000855            0.814875          0.436315            4     0.539540       0.926287                     0.930017 invention-driven
+                s_residual 458496      200450 0.435399 0.000846            0.698594          0.320033            4     0.508126       0.361464                    -0.024112        ambiguous
+                     score 458496      200450 0.540369 0.000859            0.827996          0.449435            4     0.626274       0.933705                     0.896525 invention-driven
+ORACLE_s_free_over_content 458496      200450 0.909393 0.000471            0.854793          0.476233            4    -0.468507       0.165797                     0.860060 invention-driven
+         s_free_over_range 458496      200450 0.637548 0.000829            0.765640          0.387080            4     0.324157       0.673369                     0.680624 invention-driven
+
+[q6] ablation at alpha=0.1 -- compare flag_area, not power
+                 candidate                     column  n_evaluated  flag_area      fdr    power  miss_rate  in_sample  reportable uncertifiable_groups
+ORACLE_s_free_over_content ORACLE_s_free_over_content       209664   0.379522 0.038154 0.880240   0.119760      False        True                     
+         s_free_over_range          s_free_over_range       209664   0.818409 0.547849 0.892305   0.107695      False        True                     
+                s_disagree                 s_disagree       209664   0.835084 0.556221 0.893627   0.106373      False        True                     
+                     score                      score       209664   0.860062 0.568588 0.894708   0.105292      False        True                     
+                    s_free                     s_free       209664   0.863801 0.569450 0.896802   0.103198      False        True                     
+                s_residual                 s_residual       209664   0.913318 0.596271 0.889142   0.110858      False        True                     
+
+Q6: invention-driven -- detail-matched AUC 0.835 over 4 strata, +0.457 above the anatomy control, partial rho 0.932
+  D2: cross-sample disagreement alone matches the combination's flagged area. The operator decomposition is not earning its place on this bank.
+  note: flagged area: combination 0.860 vs disagreement alone 0.835 -- within the 1.02x tie band or worse
+  s_free                       invention-driven     detail-matched AUC 0.835 over 4 strata, +0.457 above the anatomy control, partial rho 0.932
+  s_disagree                   invention-driven     detail-matched AUC 0.815 over 4 strata, +0.436 above the anatomy control, partial rho 0.930
+  s_residual                   ambiguous            AUC 0.435, detail-matched 0.699 (+0.320 over the anatomy control, 4 strata), partial rho -0.024 -- no verdict at the pre-registered thresholds
+  score                        invention-driven     detail-matched AUC 0.828 over 4 strata, +0.449 above the anatomy control, partial rho 0.897
+  ORACLE_s_free_over_content   invention-driven     detail-matched AUC 0.855 over 4 strata, +0.476 above the anatomy control, partial rho 0.860
+  s_free_over_range            invention-driven     detail-matched AUC 0.766 over 4 strata, +0.387 above the anatomy control, partial rho 0.681

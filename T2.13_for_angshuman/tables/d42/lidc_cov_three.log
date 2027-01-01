@@ -1,0 +1,27 @@
+[coverage] label: err_free > 0.0329 (q=0.75 of err_free on the design split, D-061)
+
+[coverage] ascending: calibrated at ct.sparse_view.v180.a180.dfull
+deployed at                            naive            95% CI   area    group            95% CI   area
+ct.limited_angle.v120.a120.dfull       0.974    [0.965, 0.982]  0.720    0.856    [0.827, 0.885]  0.468
+ct.limited_angle.v120.a150.dfull       0.955    [0.927, 0.980]  0.526    0.850    [0.781, 0.913]  0.346
+ct.limited_angle.v120.a90.dfull        0.988    [0.981, 0.993]  0.958    0.847    [0.820, 0.877]  0.716
+ct.sparse_view.v120.a180.dfull         0.729    [0.592, 0.854]  0.223    0.795    [0.670, 0.905]  0.275
+ct.sparse_view.v180.a180.dfull         0.804    [0.707, 0.913]  0.208    0.804    [0.707, 0.913]  0.208
+ct.sparse_view.v30.a180.dfull          0.939    [0.904, 0.967]  0.696    0.847    [0.802, 0.890]  0.491
+ct.sparse_view.v45.a180.dfull          0.888    [0.836, 0.933]  0.516    0.837    [0.778, 0.891]  0.438
+ct.sparse_view.v60.a180.dfull          0.846    [0.768, 0.916]  0.411    0.833    [0.752, 0.906]  0.393
+ct.sparse_view.v90.a180.dfull          0.778    [0.671, 0.875]  0.294    0.809    [0.710, 0.899]  0.323
+
+[coverage] descending: calibrated at ct.sparse_view.v30.a180.dfull
+deployed at                            naive            95% CI   area    group            95% CI   area
+ct.limited_angle.v120.a120.dfull       1.000    [1.000, 1.000]  1.000    0.864    [0.829, 0.897]  0.673
+ct.limited_angle.v120.a150.dfull       1.000    [1.000, 1.000]  1.000    0.869    [0.822, 0.910]  0.611
+ct.limited_angle.v120.a90.dfull        1.000    [1.000, 1.000]  1.000    0.860    [0.826, 0.893]  0.781
+ct.sparse_view.v120.a180.dfull         1.000    [1.000, 1.000]  0.995    0.866    [0.804, 0.916]  0.516
+ct.sparse_view.v180.a180.dfull         1.000    [1.000, 1.000]  1.000    0.798    [0.699, 0.893]  0.431
+ct.sparse_view.v30.a180.dfull          0.845    [0.798, 0.890]  0.554    0.845    [0.798, 0.890]  0.554
+ct.sparse_view.v45.a180.dfull          0.920    [0.886, 0.948]  0.681    0.858    [0.813, 0.899]  0.564
+ct.sparse_view.v60.a180.dfull          0.975    [0.956, 0.989]  0.803    0.857    [0.804, 0.904]  0.574
+ct.sparse_view.v90.a180.dfull          1.000    [1.000, 1.000]  0.968    0.883    [0.820, 0.931]  0.572
+
+[coverage] naive transfer misses nominal (0.90) with its whole interval in 3 of 18 cells

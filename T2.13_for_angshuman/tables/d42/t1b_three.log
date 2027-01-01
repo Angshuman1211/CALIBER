@@ -1,0 +1,172 @@
+[t1b] prereg 65e39284b403 frozen 2026-11-18 (amended 2026-11-18, 2026-11-20, 2026-11-20, 2026-11-20, 2026-11-21, 2026-11-21, 2026-11-21, 2026-11-21, 2026-11-22, 2026-11-22, 2026-11-22, 2026-11-22, 2026-11-22, 2026-11-23, 2026-11-23, 2026-11-24, 2026-11-24, 2026-11-24, 2026-11-24, 2026-11-24, 2026-11-26)
+[t1b] distance=null_space_growth form=isotonic gap=matched_minus_transfer metric=mae cluster=operator
+[t1b] what Track 1 already knew when the gap was declared (D88):
+         - naive transfer below nominal at 36 of 72 ordered pairs, 22 of them below 0.80
+         - worst single pair 0.377, at limited-angle 90 deg -> sparse-view 120
+         - matched arm 0.892 to 0.905 across the nine operators, on the 13-split mean -- on the registry split, which is the reporting split, the same arm is 0.795 to 0.856
+         - downhill transfers over-cover: from sparse-view 180, 0.964 at sv 30 and 0.994 at la 90
+         - uphill transfers under-cover: from sparse-view 30, 0.731 at sv 180 and 0.676 at sv 120
+         - sv 120 is out of order -- hardest to cover from almost every row (a known violation)
+
+[t1b] primary arm: gap=matched_minus_transfer on coverage_across over 72 ordered pairs
+
+== held-out accuracy (mae_over_gap_sd above 1 is worse than saying nothing) ====
+              protocol         scope             predictor  n_pairs  n_observations      mae     rmse  mae_over_gap_sd  extrapolated  defined
+          cross_family within_family       signed_distance       36              36 0.070728 0.083142         0.840101      0.777778     True
+          cross_family within_family              constant       36              36 0.070728 0.083142         0.840101      0.000000     True
+          cross_family within_family acquisition_parameter       36              36 0.070728 0.083142         0.840101      0.333333     True
+          cross_family within_family  null_space_dimension       36              36 0.070728 0.083142         0.840101      0.833333     True
+          cross_family within_family       signed_distance       36              36 0.062725 0.084019         0.745034      0.777778     True
+          cross_family  cross_family       signed_distance       36              72 0.170873 0.210759         0.850619      0.388889     True
+          cross_family  cross_family              constant       36              72 0.170873 0.210759         0.850619      0.000000     True
+          cross_family  cross_family acquisition_parameter        0               0      NaN      NaN              NaN           NaN    False
+          cross_family  cross_family  null_space_dimension       36              72 0.170873 0.210759         0.850619      0.416667     True
+          cross_family  cross_family       signed_distance       36              72 0.202157 0.235786         1.006349      0.388889     True
+leave_one_operator_out within_family       signed_distance       36              72 0.088378 0.103272         1.049745      0.111111     True
+leave_one_operator_out within_family              constant       36              72 0.079192 0.091749         0.940635      0.000000     True
+leave_one_operator_out within_family acquisition_parameter       36              72 0.070478 0.083536         0.837129      0.111111     True
+leave_one_operator_out within_family  null_space_dimension       36              72 0.092947 0.108768         1.104009      0.111111     True
+leave_one_operator_out within_family       signed_distance       36              72 0.073286 0.085468         0.870477      0.111111     True
+leave_one_operator_out  cross_family       signed_distance       36              72 0.173876 0.206334         0.865565      0.000000     True
+leave_one_operator_out  cross_family              constant       36              72 0.173101 0.203482         0.861710      0.000000     True
+leave_one_operator_out  cross_family acquisition_parameter        0               0      NaN      NaN              NaN           NaN    False
+leave_one_operator_out  cross_family  null_space_dimension       36              72 0.171932 0.205841         0.855887      0.000000     True
+leave_one_operator_out  cross_family       signed_distance       36              72 0.189305 0.213694         0.942374      0.000000     True
+
+== by fold: 'fit on one family, predict the other' in both directions ==========
+              protocol                                     fold         scope             predictor  n_pairs      mae  extrapolated
+          cross_family                      train_limited_angle within_family       signed_distance       30 0.069974      0.933333
+          cross_family                        train_sparse_view within_family       signed_distance        6 0.074501      0.000000
+          cross_family                      train_limited_angle within_family              constant       30 0.069974      0.000000
+          cross_family                        train_sparse_view within_family              constant        6 0.074501      0.000000
+          cross_family                      train_limited_angle within_family acquisition_parameter       30 0.069974      0.400000
+          cross_family                        train_sparse_view within_family acquisition_parameter        6 0.074501      0.000000
+          cross_family                      train_limited_angle within_family  null_space_dimension       30 0.069974      1.000000
+          cross_family                        train_sparse_view within_family  null_space_dimension        6 0.074501      0.000000
+          cross_family                      train_limited_angle  cross_family       signed_distance       36 0.170992      0.777778
+          cross_family                        train_sparse_view  cross_family       signed_distance       36 0.170755      0.000000
+          cross_family                      train_limited_angle  cross_family              constant       36 0.170992      0.000000
+          cross_family                        train_sparse_view  cross_family              constant       36 0.170755      0.000000
+          cross_family                      train_limited_angle  cross_family acquisition_parameter        0      NaN           NaN
+          cross_family                        train_sparse_view  cross_family acquisition_parameter        0      NaN           NaN
+          cross_family                      train_limited_angle  cross_family  null_space_dimension       36 0.170992      0.833333
+          cross_family                        train_sparse_view  cross_family  null_space_dimension       36 0.170755      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a120.dfull within_family       signed_distance        4 0.061409      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a150.dfull within_family       signed_distance        4 0.087271      0.000000
+leave_one_operator_out  holdout_ct.limited_angle.v120.a90.dfull within_family       signed_distance        4 0.092539      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v120.a180.dfull within_family       signed_distance       10 0.101250      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v180.a180.dfull within_family       signed_distance       10 0.082029      0.600000
+leave_one_operator_out    holdout_ct.sparse_view.v30.a180.dfull within_family       signed_distance       10 0.132952      0.200000
+leave_one_operator_out    holdout_ct.sparse_view.v45.a180.dfull within_family       signed_distance       10 0.080159      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v60.a180.dfull within_family       signed_distance       10 0.064482      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v90.a180.dfull within_family       signed_distance       10 0.078964      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a120.dfull within_family              constant        4 0.060652      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a150.dfull within_family              constant        4 0.086705      0.000000
+leave_one_operator_out  holdout_ct.limited_angle.v120.a90.dfull within_family              constant        4 0.092539      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v120.a180.dfull within_family              constant       10 0.083610      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v180.a180.dfull within_family              constant       10 0.069292      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v30.a180.dfull within_family              constant       10 0.109804      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v45.a180.dfull within_family              constant       10 0.071185      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v60.a180.dfull within_family              constant       10 0.064361      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v90.a180.dfull within_family              constant       10 0.075973      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a120.dfull within_family acquisition_parameter        4 0.053926      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a150.dfull within_family acquisition_parameter        4 0.077038      0.000000
+leave_one_operator_out  holdout_ct.limited_angle.v120.a90.dfull within_family acquisition_parameter        4 0.092539      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v120.a180.dfull within_family acquisition_parameter       10 0.076689      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v180.a180.dfull within_family acquisition_parameter       10 0.056345      0.600000
+leave_one_operator_out    holdout_ct.sparse_view.v30.a180.dfull within_family acquisition_parameter       10 0.108922      0.200000
+leave_one_operator_out    holdout_ct.sparse_view.v45.a180.dfull within_family acquisition_parameter       10 0.065119      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v60.a180.dfull within_family acquisition_parameter       10 0.049092      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v90.a180.dfull within_family acquisition_parameter       10 0.061874      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a120.dfull within_family  null_space_dimension        4 0.062934      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a150.dfull within_family  null_space_dimension        4 0.090911      0.000000
+leave_one_operator_out  holdout_ct.limited_angle.v120.a90.dfull within_family  null_space_dimension        4 0.092539      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v120.a180.dfull within_family  null_space_dimension       10 0.114158      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v180.a180.dfull within_family  null_space_dimension       10 0.091687      0.600000
+leave_one_operator_out    holdout_ct.sparse_view.v30.a180.dfull within_family  null_space_dimension       10 0.139702      0.200000
+leave_one_operator_out    holdout_ct.sparse_view.v45.a180.dfull within_family  null_space_dimension       10 0.082389      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v60.a180.dfull within_family  null_space_dimension       10 0.066007      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v90.a180.dfull within_family  null_space_dimension       10 0.076719      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a120.dfull  cross_family       signed_distance       12 0.157898      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a150.dfull  cross_family       signed_distance       12 0.115219      0.000000
+leave_one_operator_out  holdout_ct.limited_angle.v120.a90.dfull  cross_family       signed_distance       12 0.244394      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v120.a180.dfull  cross_family       signed_distance        6 0.242047      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v180.a180.dfull  cross_family       signed_distance        6 0.244847      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v30.a180.dfull  cross_family       signed_distance        6 0.060769      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v45.a180.dfull  cross_family       signed_distance        6 0.122759      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v60.a180.dfull  cross_family       signed_distance        6 0.166727      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v90.a180.dfull  cross_family       signed_distance        6 0.214338      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a120.dfull  cross_family              constant       12 0.158683      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a150.dfull  cross_family              constant       12 0.116113      0.000000
+leave_one_operator_out  holdout_ct.limited_angle.v120.a90.dfull  cross_family              constant       12 0.244394      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v120.a180.dfull  cross_family              constant        6 0.236385      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v180.a180.dfull  cross_family              constant        6 0.203221      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v30.a180.dfull  cross_family              constant        6 0.089422      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v45.a180.dfull  cross_family              constant        6 0.128741      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v60.a180.dfull  cross_family              constant        6 0.166727      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v90.a180.dfull  cross_family              constant        6 0.214338      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a120.dfull  cross_family acquisition_parameter        0      NaN           NaN
+leave_one_operator_out holdout_ct.limited_angle.v120.a150.dfull  cross_family acquisition_parameter        0      NaN           NaN
+leave_one_operator_out  holdout_ct.limited_angle.v120.a90.dfull  cross_family acquisition_parameter        0      NaN           NaN
+leave_one_operator_out   holdout_ct.sparse_view.v120.a180.dfull  cross_family acquisition_parameter        0      NaN           NaN
+leave_one_operator_out   holdout_ct.sparse_view.v180.a180.dfull  cross_family acquisition_parameter        0      NaN           NaN
+leave_one_operator_out    holdout_ct.sparse_view.v30.a180.dfull  cross_family acquisition_parameter        0      NaN           NaN
+leave_one_operator_out    holdout_ct.sparse_view.v45.a180.dfull  cross_family acquisition_parameter        0      NaN           NaN
+leave_one_operator_out    holdout_ct.sparse_view.v60.a180.dfull  cross_family acquisition_parameter        0      NaN           NaN
+leave_one_operator_out    holdout_ct.sparse_view.v90.a180.dfull  cross_family acquisition_parameter        0      NaN           NaN
+leave_one_operator_out holdout_ct.limited_angle.v120.a120.dfull  cross_family  null_space_dimension       12 0.154423      0.000000
+leave_one_operator_out holdout_ct.limited_angle.v120.a150.dfull  cross_family  null_space_dimension       12 0.110369      0.000000
+leave_one_operator_out  holdout_ct.limited_angle.v120.a90.dfull  cross_family  null_space_dimension       12 0.244394      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v120.a180.dfull  cross_family  null_space_dimension        6 0.236385      0.000000
+leave_one_operator_out   holdout_ct.sparse_view.v180.a180.dfull  cross_family  null_space_dimension        6 0.257214      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v30.a180.dfull  cross_family  null_space_dimension        6 0.056394      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v45.a180.dfull  cross_family  null_space_dimension        6 0.113749      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v60.a180.dfull  cross_family  null_space_dimension        6 0.166727      0.000000
+leave_one_operator_out    holdout_ct.sparse_view.v90.a180.dfull  cross_family  null_space_dimension        6 0.214338      0.000000
+
+== distance vs each baseline, operator-clustered interval ======================
+              protocol         scope              baseline  n_common  n_dropped  mae_distance  mae_baseline  delta_mae  delta_lo  delta_hi           verdict
+          cross_family within_family              constant        36          0      0.070728      0.070728   0.000000  0.000000  0.000000 indistinguishable
+          cross_family within_family acquisition_parameter        36          0      0.070728      0.070728   0.000000  0.000000  0.000000 indistinguishable
+          cross_family within_family  null_space_dimension        36          0      0.070728      0.070728   0.000000  0.000000  0.000000 indistinguishable
+          cross_family  cross_family              constant        72          0      0.170873      0.170873   0.000000  0.000000  0.000000 indistinguishable
+          cross_family  cross_family acquisition_parameter         0         72           NaN           NaN        NaN       NaN       NaN    undefined_here
+          cross_family  cross_family  null_space_dimension        72          0      0.170873      0.170873   0.000000  0.000000  0.000000 indistinguishable
+leave_one_operator_out within_family              constant        72          0      0.088378      0.079192  -0.009186 -0.020938  0.001124 indistinguishable
+leave_one_operator_out within_family acquisition_parameter        72          0      0.088378      0.070478  -0.017900 -0.026246 -0.006337   baseline_better
+leave_one_operator_out within_family  null_space_dimension        72          0      0.088378      0.092947   0.004568  0.000051  0.009246   distance_better
+leave_one_operator_out  cross_family              constant        72          0      0.173876      0.173101  -0.000774 -0.010406  0.007779 indistinguishable
+leave_one_operator_out  cross_family acquisition_parameter         0         72           NaN           NaN        NaN       NaN       NaN    undefined_here
+leave_one_operator_out  cross_family  null_space_dimension        72          0      0.173876      0.171932  -0.001944 -0.006138  0.002295 indistinguishable
+
+== verdict (conjunctive: every defined baseline must be beaten) ================
+              protocol         scope  n_baselines_defined  n_baselines_beaten                                              unbeaten  reportable
+          cross_family  cross_family                    2                   0                        constant, null_space_dimension       False
+          cross_family within_family                    3                   0 acquisition_parameter, constant, null_space_dimension       False
+leave_one_operator_out  cross_family                    2                   0                        constant, null_space_dimension       False
+leave_one_operator_out within_family                    3                   1                       acquisition_parameter, constant       False
+
+[t1b] WARNING: 2 reported cell(s) are over half extrapolated. Outside its training range a monotone fit is clamped, so it is a constant predictor there and must not be read as skill.
+
+== sensitivity: both coverage arms x both gap definitions (D88) ================
+   coverage_arm         gap_definition  frozen_primary               protocol         scope  n_baselines_beaten                                              unbeaten  reportable
+       coverage matched_minus_transfer           False           cross_family  cross_family                   0                        constant, null_space_dimension       False
+       coverage matched_minus_transfer           False           cross_family within_family                   0 acquisition_parameter, constant, null_space_dimension       False
+       coverage matched_minus_transfer           False leave_one_operator_out  cross_family                   0                        constant, null_space_dimension       False
+       coverage matched_minus_transfer           False leave_one_operator_out within_family                   1                       acquisition_parameter, constant       False
+       coverage nominal_minus_transfer           False           cross_family  cross_family                   0                        constant, null_space_dimension       False
+       coverage nominal_minus_transfer           False           cross_family within_family                   0 acquisition_parameter, constant, null_space_dimension       False
+       coverage nominal_minus_transfer           False leave_one_operator_out  cross_family                   0                        constant, null_space_dimension       False
+       coverage nominal_minus_transfer           False leave_one_operator_out within_family                   1                       acquisition_parameter, constant       False
+coverage_across matched_minus_transfer            True           cross_family  cross_family                   0                        constant, null_space_dimension       False
+coverage_across matched_minus_transfer            True           cross_family within_family                   0 acquisition_parameter, constant, null_space_dimension       False
+coverage_across matched_minus_transfer            True leave_one_operator_out  cross_family                   0                        constant, null_space_dimension       False
+coverage_across matched_minus_transfer            True leave_one_operator_out within_family                   1                       acquisition_parameter, constant       False
+coverage_across nominal_minus_transfer           False           cross_family  cross_family                   0                        constant, null_space_dimension       False
+coverage_across nominal_minus_transfer           False           cross_family within_family                   0 acquisition_parameter, constant, null_space_dimension       False
+coverage_across nominal_minus_transfer           False leave_one_operator_out  cross_family                   0                        constant, null_space_dimension       False
+coverage_across nominal_minus_transfer           False leave_one_operator_out within_family                   1                       acquisition_parameter, constant       False
+
+[t1b] wrote runs\w14_requests\d42\t1b_three/t1b_accuracy.csv, t1b_accuracy_by_fold.csv, t1b_comparisons.csv, t1b_verdict.csv, t1b_sensitivity.csv
+
+[t1b] reportable on 0 of 4 protocol x scope cells

@@ -1,0 +1,46 @@
+[splits] label threshold re-valued per split on its own design side: 0.2880-0.4324 (absolute)
+
+[splits] 13 patient splits; coverage per cell as mean, sd, range, and where the project's split ranks (1 = lowest)
+
+[splits] ascending
+   ct.limited_angle.v120.a120.dfull     naive  mean 0.837 sd 0.038 [0.787, 0.909]  project 0.831 (rank  7/13), below 0.90 in 12
+   ct.limited_angle.v120.a120.dfull     group  mean 0.907 sd 0.046 [0.777, 0.971]  project 0.903 (rank  6/13), below 0.90 in  5
+   ct.limited_angle.v120.a150.dfull     naive  mean 0.888 sd 0.037 [0.829, 0.941]  project 0.886 (rank  7/13), below 0.90 in  7
+   ct.limited_angle.v120.a150.dfull     group  mean 0.923 sd 0.033 [0.866, 0.973]  project 0.920 (rank  6/13), below 0.90 in  3
+   ct.limited_angle.v120.a90.dfull      naive  mean 0.796 sd 0.059 [0.682, 0.853]  project 0.714 (rank  3/13), below 0.90 in 13
+   ct.limited_angle.v120.a90.dfull      group  mean 0.912 sd 0.032 [0.854, 0.956]  project 0.855 (rank  2/13), below 0.90 in  4
+   ct.sparse_view.v120.a180.dfull       naive  mean 0.890 sd 0.042 [0.832, 0.950]  project 0.865 (rank  6/13), below 0.90 in  7
+   ct.sparse_view.v120.a180.dfull       group  mean 0.913 sd 0.033 [0.854, 0.957]  project 0.884 (rank  3/13), below 0.90 in  6
+   ct.sparse_view.v180.a180.dfull       naive  mean 0.919 sd 0.031 [0.865, 0.958]  project 0.888 (rank  3/13), below 0.90 in  3
+   ct.sparse_view.v180.a180.dfull       group  mean 0.919 sd 0.031 [0.865, 0.958]  project 0.888 (rank  3/13), below 0.90 in  3
+   ct.sparse_view.v30.a180.dfull        naive  mean 0.693 sd 0.070 [0.605, 0.816]  project 0.666 (rank  6/13), below 0.90 in 13
+   ct.sparse_view.v30.a180.dfull        group  mean 0.903 sd 0.030 [0.854, 0.951]  project 0.873 (rank  3/13), below 0.90 in  6
+   ct.sparse_view.v45.a180.dfull        naive  mean 0.728 sd 0.077 [0.623, 0.857]  project 0.711 (rank  6/13), below 0.90 in 13
+   ct.sparse_view.v45.a180.dfull        group  mean 0.907 sd 0.031 [0.846, 0.961]  project 0.884 (rank  4/13), below 0.90 in  6
+   ct.sparse_view.v60.a180.dfull        naive  mean 0.770 sd 0.068 [0.677, 0.886]  project 0.780 (rank  8/13), below 0.90 in 13
+   ct.sparse_view.v60.a180.dfull        group  mean 0.908 sd 0.026 [0.862, 0.947]  project 0.917 (rank  8/13), below 0.90 in  4
+   ct.sparse_view.v90.a180.dfull        naive  mean 0.847 sd 0.061 [0.756, 0.941]  project 0.845 (rank  7/13), below 0.90 in 10
+   ct.sparse_view.v90.a180.dfull        group  mean 0.913 sd 0.042 [0.828, 0.961]  project 0.915 (rank  6/13), below 0.90 in  4
+
+[splits] descending
+   ct.limited_angle.v120.a120.dfull     naive  mean 1.000 sd 0.000 [1.000, 1.000]  project 1.000 (rank  1/13), below 0.90 in  0
+   ct.limited_angle.v120.a120.dfull     group  mean 0.912 sd 0.034 [0.844, 0.962]  project 0.897 (rank  5/13), below 0.90 in  5
+   ct.limited_angle.v120.a150.dfull     naive  mean 1.000 sd 0.000 [1.000, 1.000]  project 1.000 (rank  1/13), below 0.90 in  0
+   ct.limited_angle.v120.a150.dfull     group  mean 0.914 sd 0.041 [0.819, 0.963]  project 0.905 (rank  5/13), below 0.90 in  3
+   ct.limited_angle.v120.a90.dfull      naive  mean 1.000 sd 0.000 [1.000, 1.000]  project 1.000 (rank  1/13), below 0.90 in  0
+   ct.limited_angle.v120.a90.dfull      group  mean 0.912 sd 0.025 [0.876, 0.963]  project 0.878 (rank  2/13), below 0.90 in  5
+   ct.sparse_view.v120.a180.dfull       naive  mean 1.000 sd 0.000 [1.000, 1.000]  project 1.000 (rank  1/13), below 0.90 in  0
+   ct.sparse_view.v120.a180.dfull       group  mean 0.914 sd 0.034 [0.849, 0.964]  project 0.885 (rank  3/13), below 0.90 in  5
+   ct.sparse_view.v180.a180.dfull       naive  mean 1.000 sd 0.000 [1.000, 1.000]  project 1.000 (rank  1/13), below 0.90 in  0
+   ct.sparse_view.v180.a180.dfull       group  mean 0.918 sd 0.021 [0.884, 0.947]  project 0.897 (rank  3/13), below 0.90 in  3
+   ct.sparse_view.v30.a180.dfull        naive  mean 0.902 sd 0.028 [0.840, 0.944]  project 0.868 (rank  2/13), below 0.90 in  5
+   ct.sparse_view.v30.a180.dfull        group  mean 0.902 sd 0.028 [0.840, 0.944]  project 0.868 (rank  2/13), below 0.90 in  5
+   ct.sparse_view.v45.a180.dfull        naive  mean 0.995 sd 0.003 [0.988, 0.999]  project 0.991 (rank  2/13), below 0.90 in  0
+   ct.sparse_view.v45.a180.dfull        group  mean 0.904 sd 0.034 [0.817, 0.946]  project 0.873 (rank  2/13), below 0.90 in  5
+   ct.sparse_view.v60.a180.dfull        naive  mean 1.000 sd 0.000 [0.999, 1.000]  project 1.000 (rank  4/13), below 0.90 in  0
+   ct.sparse_view.v60.a180.dfull        group  mean 0.909 sd 0.034 [0.826, 0.968]  project 0.899 (rank  4/13), below 0.90 in  4
+   ct.sparse_view.v90.a180.dfull        naive  mean 1.000 sd 0.000 [1.000, 1.000]  project 1.000 (rank  1/13), below 0.90 in  0
+   ct.sparse_view.v90.a180.dfull        group  mean 0.909 sd 0.044 [0.796, 0.967]  project 0.917 (rank  7/13), below 0.90 in  4
+
+[splits] group-conditional, mean over cells per split: 0.911 (sd 0.027, range 0.859-0.958); project split 0.892, rank 4 of 13
+[splits] wrote runs/w14_requests/a5/face_splits_whole.csv

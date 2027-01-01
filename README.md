@@ -21,14 +21,15 @@ intervals, in the same detail as the positives.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Documentation/figures/coverage-failure-dark.svg">
-  <img alt="Coverage of a transferred conformal threshold across 72 ordered operator pairs: naive transfer falls below nominal at 36 of them, while group-conditional calibration sits at 0.892 to 0.905 at all nine operators." src="Documentation/figures/coverage-failure-light.svg" width="100%">
+  <img alt="Coverage of a transferred conformal threshold across 72 ordered operator pairs: naive transfer falls below nominal at 36 of them, 24 of those below 0.80, while group-conditional calibration sits at 0.893 to 0.905 at all nine operators." src="Documentation/figures/coverage-failure-light.svg" width="100%">
 </picture>
 
 <sub>The hazard and the fix in one frame. Each row is a deployment operator and coverage runs
 left to right, so everything left of the 0.90 line is a certificate not being honoured. Blue
 dots are thresholds transferred in from each of the eight other operators — 36 of 72 land
-short, 22 of them below 0.80. The orange tick on each row is the same method calibrated at
-that operator instead: nominal at all nine.</sub>
+short, 24 of them below 0.80, the worst at 0.295. The orange tick on each row is the same
+method calibrated at that operator instead: nominal at all nine, 0.893 to 0.905. Scored with
+<code>s_free + s_disagree</code> (D42).</sub>
 
 ---
 
@@ -61,24 +62,26 @@ and a calibration set collected under one protocol is routinely used under anoth
 
 **1. The failure is real, large, and graded.** On sparse-view and limited-angle CT with a
 chest-CT diffusion prior, a conformal threshold transferred between acquisition operators falls
-below its nominal 0.90 coverage at **36 of 72 ordered operator pairs**, at 22 of them below
+below its nominal 0.90 coverage at **36 of 72 ordered operator pairs**, at 24 of them below
 0.80. Read as a certificate rather than as an average: in the worst pair, a flag promising to
-catch 90% of hallucinated regions **catches 26.9%** — a 63-point shortfall. On accelerated
+catch 90% of hallucinated regions **catches 21.6%** — a 68-point shortfall. On accelerated
 brain MRI with a brain-MRI prior, transfer from a 1-D mask to 2-D variable-density masks covers
-**0.000 to 0.159**.
+**0.000 to 0.634**, below nominal on 13 of 13 patient splits.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="Documentation/figures/certificate-dark.svg">
-  <img alt="The worst transfer cell catches 26.9 percent of hallucinated regions where the certificate promises 90 percent." src="Documentation/figures/certificate-light.svg" width="100%">
+  <img alt="The worst transfer cell catches 21.6 percent of hallucinated regions where the certificate promises 90 percent." src="Documentation/figures/certificate-light.svg" width="100%">
 </picture>
 
-<sub>Limited-angle 90° calibration deployed at sparse-view 120. This is the quantity a
-deployment certificate is actually read for, and it is the paper's motivating number.</sub>
+<sub>Limited-angle 90° calibration deployed at sparse-view 180. This is the quantity a
+deployment certificate is actually read for, and it is the paper's motivating number. Scored
+with <code>s_free + s_disagree</code>; the measurement residual carries no weight (D42).</sub>
 
 **2. Conditioning on the operator restores it.** Group-conditional (Mondrian) calibration —
 one threshold per operator, exact under exchangeability within each group — reaches nominal
-coverage at **all nine CT operators**, 0.892 to 0.905 as the mean over 13 patient splits, and
-0.80 to 0.91 on MRI. The cost is real and reported: flagged area and region-level false
+coverage at **all nine CT operators**, 0.893 to 0.905 as the mean over 13 patient splits, and
+0.891 to 0.898 on MRI at the seven operators with enough positive regions to quote. The cost is
+real and reported: flagged area and region-level false
 discovery rate both rise. This is the textbook estimator applied to a new partition; the
 contribution is the demonstration and the measurement, not the estimator.
 
@@ -162,11 +165,9 @@ buried.
   **disagrees patch by patch** — AUROC 0.379 for our label, below chance, with six sensitivity
   runs agreeing. The two criteria do agree on which *acquisitions* invent more, ranking the
   nine operators identically, and the disagreement appears to be about what each is sensitive
-  to rather than noise. Reported in full rather than held back — **and one check on it is still
-  open**: the run used regenerated reconstructions, and this repository has a separate finding
-  that regeneration does not reproduce the stored bank in the tail, so whether the patch-level
-  comparison is clean depends on which reconstruction the label was taken from. The
-  operator-level agreement is unaffected either way.
+  to rather than noise. Reported in full rather than held back. The one open check on it has
+  since closed: the label did come from the stored bank, and recomputing it from each
+  regenerated image changes 2 of 2,646 labels and leaves the median AUROC at 0.379.
 - **The non-conformity score is a posterior-spread detector**, which is a known baseline and
   not a contribution of this work. Its null-space component is measurably anatomy-confounded
   on both stamped banks, on a rule registered before the banks existed. No result here rests on

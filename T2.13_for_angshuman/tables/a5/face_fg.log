@@ -1,0 +1,26 @@
+[protocol] bank        w07_ct_onboarding-0389934dc7d7aaed
+[protocol] stamp       NOT REPORTABLE - development only, no number below may appear in the write-up
+[protocol] rows        55,269 regions, 9 operators, 51 sample_ids, splits ['test']
+[protocol] spread      s_disagree  (null-space spread standing in for the full-image one)
+[protocol] inside      fg_coverage >= 0.5: 55,269 of 117,504 rows kept; label valued on the kept rows
+[protocol] control     s_free: ||P_N x_hat||, scale only
+[protocol] control     s_range: ||P_R x_hat||, brightness
+[protocol] label       err_total at or above its q90 within the operator (q75 beside it)
+
+operator                              rho s_disagree        rho s_free       rho s_range    AUC90 s_disagree        AUC90 s_free       AUC90 s_range
+ct.limited_angle.v120.a120.dfull               0.640             0.923             0.221               0.951               0.972               0.638
+ct.limited_angle.v120.a150.dfull               0.826             0.951             0.367               0.983               0.989               0.705
+ct.limited_angle.v120.a90.dfull                0.552             0.887             0.090               0.909               0.958               0.636
+ct.sparse_view.v120.a180.dfull                 0.921             0.970             0.460               0.991               0.993               0.813
+ct.sparse_view.v180.a180.dfull                 0.920             0.967             0.367               0.987               0.992               0.791
+ct.sparse_view.v30.a180.dfull                  0.884             0.966             0.389               0.988               0.994               0.741
+ct.sparse_view.v45.a180.dfull                  0.909             0.973             0.438               0.993               0.996               0.762
+ct.sparse_view.v60.a180.dfull                  0.913             0.972             0.460               0.994               0.996               0.793
+ct.sparse_view.v90.a180.dfull                  0.922             0.973             0.474               0.994               0.995               0.800
+
+[protocol] the control against the posterior spread, AUROC at q90 (control - spread, 95% interval over sample_ids):
+  s_free   median AUROC 0.993 against 0.988; within 0.05 of the spread or above it at 9 of 9 operators; above it with the interval clear of zero at 8, below it at 0; median difference +0.005
+  s_range  median AUROC 0.762 against 0.988; within 0.05 of the spread or above it at 0 of 9 operators; above it with the interval clear of zero at 0, below it at 9; median difference -0.231
+  cos theta, median region: +0.045 (median over operators)
+[protocol] reading     a detector with no posterior information matches the posterior spread at 9 of 9 operators: on this bank the protocol does not separate them
+[protocol] wrote runs\w14_requests\a5\face_fg.csv

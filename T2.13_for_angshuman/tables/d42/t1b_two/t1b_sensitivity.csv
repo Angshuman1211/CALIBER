@@ -1,0 +1,17 @@
+coverage_arm,gap_definition,frozen_primary,protocol,scope,n_baselines_defined,n_baselines_beaten,unbeaten,reportable,prereg_fingerprint
+coverage,matched_minus_transfer,False,cross_family,cross_family,2,0,"constant, null_space_dimension",False,65e39284b403
+coverage,matched_minus_transfer,False,cross_family,within_family,3,0,"acquisition_parameter, constant, null_space_dimension",False,65e39284b403
+coverage,matched_minus_transfer,False,leave_one_operator_out,cross_family,2,0,"constant, null_space_dimension",False,65e39284b403
+coverage,matched_minus_transfer,False,leave_one_operator_out,within_family,3,0,"acquisition_parameter, constant, null_space_dimension",False,65e39284b403
+coverage,nominal_minus_transfer,False,cross_family,cross_family,2,0,"constant, null_space_dimension",False,65e39284b403
+coverage,nominal_minus_transfer,False,cross_family,within_family,3,0,"acquisition_parameter, constant, null_space_dimension",False,65e39284b403
+coverage,nominal_minus_transfer,False,leave_one_operator_out,cross_family,2,0,"constant, null_space_dimension",False,65e39284b403
+coverage,nominal_minus_transfer,False,leave_one_operator_out,within_family,3,0,"acquisition_parameter, constant, null_space_dimension",False,65e39284b403
+coverage_across,matched_minus_transfer,True,cross_family,cross_family,2,0,"constant, null_space_dimension",False,65e39284b403
+coverage_across,matched_minus_transfer,True,cross_family,within_family,3,0,"acquisition_parameter, constant, null_space_dimension",False,65e39284b403
+coverage_across,matched_minus_transfer,True,leave_one_operator_out,cross_family,2,0,"constant, null_space_dimension",False,65e39284b403
+coverage_across,matched_minus_transfer,True,leave_one_operator_out,within_family,3,0,"acquisition_parameter, constant, null_space_dimension",False,65e39284b403
+coverage_across,nominal_minus_transfer,False,cross_family,cross_family,2,0,"constant, null_space_dimension",False,65e39284b403
+coverage_across,nominal_minus_transfer,False,cross_family,within_family,3,0,"acquisition_parameter, constant, null_space_dimension",False,65e39284b403
+coverage_across,nominal_minus_transfer,False,leave_one_operator_out,cross_family,2,0,"constant, null_space_dimension",False,65e39284b403
+coverage_across,nominal_minus_transfer,False,leave_one_operator_out,within_family,3,0,"acquisition_parameter, constant, null_space_dimension",False,65e39284b403

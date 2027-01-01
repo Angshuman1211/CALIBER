@@ -54,7 +54,7 @@ file and the decision log disagree, the log is right.
 |---|---|
 | **The score does not beat a dispersion baseline** | Settled negative on both routes that were built to test it (D68 direction label 0 of 3; D73 12 cells to 1 of 32) |
 | **Detection is not reportable** | Even on the medical prior the score beats the anatomy control at 1 of 8 operators, and `s_disagree` alone out-ranks the combined score |
-| **The score is a posterior-spread detector** — **settled component-wise, D117** | Q6, on the pre-registered rule: `s_free` is **anatomy-confounded** on both stamped banks (ρ with anatomy +0.904 / +0.939; partial ρ with invention **−0.262 / −0.410**, the wrong sign). `s_disagree` and the combined score are invention-driven; `s_free` is not. With `s_residual` structurally dead, what remains is cross-sample disagreement — **a known baseline**. Reverses D43 |
+| **The score is a posterior-spread detector** — **settled component-wise, D117** | Q6, on the pre-registered rule: `s_free` is **anatomy-confounded** on both stamped banks (ρ with anatomy +0.904 / +0.939; partial ρ with invention **−0.262 / −0.410**, the wrong sign). `s_disagree` and the combined score are invention-driven; `s_free` is not. With `s_residual` structurally dead, what remains is cross-sample disagreement — **a known baseline**. Reverses D43. **Scoped by A6 (D123):** this holds on the two medical-prior banks; on the two face-prior banks `s_free` is invention-driven (partial ρ +0.980 / +0.932), and the residual is not "structurally dead" but merely unweighted |
 | **The external criterion does not confirm the label** — **D117** | sFRC run on CT at its authors' settings, nothing tuned on our data: AUROC **0.379**, correlation positive at 7 of 9 where agreement would be negative. Operator ordering agrees; patches do not |
 | **The strong cross-domain claim fails** | The two modalities' coverage curves do not collapse onto one; the MRI distance barely orders its gaps |
 | **The curve-collapse test is uninformative here** | It "collapses" in all three readings — and so does the `group_conditional` control, which should show no trend at all. A pass that the control also passes is a lack of power, not a demonstration |
@@ -142,10 +142,17 @@ All figures below are **development output** unless §5 says otherwise.
 `equispaced1d R8` 10/13. Group-conditional holds 0.884–0.901 wherever positives exist.
 
 **MRI, BraTS medical prior** (2,160 M4Raw pairs) — **much stronger**. Calibrated on a 1-D
-mask and deployed on 2-D `variable_density2d` masks, naive transfer covers **0.000–0.159**,
+mask and deployed on 2-D `variable_density2d` masks, naive transfer covers **0.000–0.634**,
 below nominal in **13 of 13 splits in both directions**; group-conditional restores
-**0.80–0.91**. The worst failure sits at **signed distance 0** — a mask-family change at
-matched acceleration.
+**0.891–0.898** at the seven operators with enough positive regions to quote. The worst
+failure sits at **signed distance 0** — a mask-family change at matched acceleration.
+
+> **Rebuilt, and these are the rebuilt numbers (P-47, D123).** The MRI loader dropped both
+> `fftshift` and `ifftshift`, so every MRI bank from week 2 to week 11 was reconstructed from
+> quadrant-exchanged images. Track 2 found it, fixed it and rebuilt both MRI banks; CT never
+> passed through that code and is unaffected. The figures above are on the corrected images
+> and under the ruled score (D42 weights, P-48). The pre-correction values — 0.000–0.159 and
+> 0.80–0.91 — must not be quoted.
 
 **What the fix costs** (CT, single split): at 30 views flag area 0.220 → 0.313 and region FDR
 0.029 → 0.106; at 90° 0.308 → 0.423 and 0.084 → 0.202. Naive transfer's near-zero FDR is not
@@ -158,7 +165,7 @@ precision — it flags too little and misses a quarter to a third of the positiv
 > results:
 >
 > - **The fix holds.** Group-conditional coverage is nominal at **9 of 9** operators,
->   **0.892–0.905**, mean **0.897**, to within 0.008 — *as the mean over 13 patient
+>   **0.893–0.905**, mean **0.897**, to within 0.008 — *as the mean over 13 patient
 >   splits*, which is the quantity split conformal actually promises (coverage over the
 >   draw of the calibration set). **Carry that qualifier.** On the single registry split
 >   the bank was built with, the same arm is **0.795–0.856** (mean 0.831) and reaches 0.90
@@ -169,9 +176,10 @@ precision — it flags too little and misses a quarter to a third of the positiv
 >   mean is the right estimate of it — but a single deployment draw can sit near 0.80, and
 >   why the spread is wider on this bank than on the face-prior one (0.051 against 0.034)
 >   is **not established**. State it as a limit; do not fill it quietly.
-> - **Naive transfer fails.** Below nominal at **36 of 72** ordered pairs, **22 below
->   0.80**, worst **0.377** (limited-angle 90° → sparse-view 120), on the across-split mean
->   (T2.11 §1g).
+> - **Naive transfer fails.** Below nominal at **36 of 72** ordered pairs, **24 below
+>   0.80**, worst **0.295** (limited-angle 90° → sparse-view 180), on the across-split mean
+>   (T2.11 §1g, re-read under the ruled score in D123). The certificate reading of that same
+>   pair is **21.6%** caught where 90% is promised — a 68-point shortfall.
 >
 > **The direction is the reverse of the face-prior bank's**, and the two banks may not be
 > cited as evidence about each other (`BANK_RESULTS_ARE_NOT_INTERCHANGEABLE`, D101).
@@ -289,9 +297,19 @@ reportable bank existed, **`s_free` is anatomy-confounded on both**: ρ with ana
 +0.904 (CT/LIDC) and +0.939 (M4Raw), partial ρ with invention −**0.262** and −**0.410** against
 a required +0.20. `s_disagree` and the combined score are invention-driven; `s_free` is not.
 On CT the decomposition also loses on efficiency — `s_disagree` alone flags 0.382 of area
-against 0.476 combined. **With `s_residual` structurally dead, what remains is cross-sample
-disagreement: a posterior-spread detector, a known baseline.** This reverses D43's
-development-bank "no", and Q6's own September note had written the consequence down in advance.
+against **0.430** combined (0.476 when the unweighted residual was still in the score; about
+half the apparent cost of `s_free` was the residual's, 0.046 of 0.094 — D123). **What remains
+once the residual carries no weight is cross-sample disagreement: a posterior-spread detector,
+a known baseline.** This reverses D43's development-bank "no", and Q6's own September note had
+written the consequence down in advance.
+
+> **Two corrections to this paragraph from T2.13 (D123).** The residual is **not**
+> "structurally dead" — it is live on all four banks, and removing it moves coverage by up to
+> 0.29 in a transfer cell. It is excluded because it double-counts the admissibility gate and
+> because its scale is operator-dependent, not because it is small. And the anatomy confound
+> reverses with the prior: on the two **face-prior** banks `s_free`'s partial ρ with invention
+> is **+0.980** and **+0.932**, so "anatomy-confounded" is a statement about the medical-prior
+> banks only.
 
 **Route 1 — the solver ablation (D68).** DDNM replaces the range component structurally, so
 the posterior spread is already confined to the null space. DPS leaves more room. Premise
@@ -352,6 +370,17 @@ to be reported as such.
 > in either direction — including this negative direction. So the honest statement is
 > narrower still: **weight sensitivity is unmeasured on any bank that may be quoted.** The
 > limitation goes in the paper as unmeasured, not as measured-and-mostly-fine.
+
+> **SUPERSEDED 31 Dec (T2.13, D123). It has now been measured on a stamped bank, and the
+> face-prior reading above is withdrawn outright.** On the rebuilt M4Raw bank (1-D R2 → R8)
+> group-conditional calibration restores coverage at **11 of 11** weightings — but by
+> **+0.040** with `s_disagree` alone and **+0.527** with `s_free` alone. The spread across
+> the grid, 0.488, is more than ten times one weighting's own interval, 0.042, so by §6.5's
+> own pre-stated rule this is **not** insensitivity: **the sign of the restoration is
+> weight-robust and its magnitude is not determined by the data.** The old 9-of-11 reading
+> came from a bank rebuilt under P-47; on the corrected images that same sweep over-covers
+> at all 11 points, so it may not be quoted in either direction. §6.5 and §7 item 5 now
+> report the measurement rather than the absence.
 
 ---
 
@@ -581,10 +610,9 @@ catch them:
   (FDA/CDRH), on CT at its authors' settings with nothing tuned on our data: AUROC **0.379**
   for our absolute label, correlation positive at 7 of 9 operators where agreement would be
   negative, six sensitivity runs agreeing. Operator-level ordering agrees; the patch-level
-  disagreement does not. **One check open (D119):** the run used 180 regenerated pairs and
-  P-46 found 108 of 180 regenerated CT pairs do not reproduce the bank, all of la120/la90
-  among them — so the patch-level number is provisional until it is known whether `err_free`
-  came from the regenerated reconstruction or the stored bank. The earlier published
+  disagreement does not. **D119's check closed (A7, D123):** `err_free` came from the stored
+  bank, and recomputing it per regenerated image moves 2 of 2,646 labels with the median AUROC
+  unchanged at 0.379. The disagreement is not an artefact of P-46. The earlier published
   alternative (Tivnan 2024) also disagrees at κ ≈ 0 and mostly flags background.
 - **`s_free` is anatomy-confounded** on both stamped banks (Q6/D117, pre-registered rule):
   ρ with anatomy +0.904 / +0.939, partial ρ with invention −0.262 / −0.410. The score is
@@ -639,7 +667,12 @@ catch them:
    being good.
 5. ~~**Final preprint cut (T1-F).**~~ **DONE 26 Nov (D106).** Every headline number moved to
    a bank that carries the claim; the abstract's ρ = +0.976 distance claim **withdrawn**;
-   §6.3 inverted into the four-refinement negative. **No blockers remain before submission.**
+   §6.3 inverted into the four-refinement negative. ~~**No blockers remain before
+   submission.**~~ **One blocker reopened 1 Jan 2027 (D124): the figure set.** Four of the
+   five manuscript figures are drawn from the face-prior fastMRI bank, which carries no
+   claims, and two of those plot the distance ordering §6.3 refutes; the fifth is on the
+   right bank at the superseded weighting. CPU-only to fix, but the paper cannot go out with
+   the figures it has. Tracked as ask **A9**.
 6. **Finish the DPS medical-prior bank** — completes D68 on the medical prior. *Status not
    re-checked in this sweep; confirm with Track 2 before relying on it.*
 7. ~~Decide M4Raw's substrate status at leisure, since it is no longer blocking.~~
@@ -662,10 +695,11 @@ What the paper can actually claim, all of it on stamped banks:
 
 - **The failure**: a conformal threshold calibrated at one acquisition operator loses
   coverage at another — CT LIDC naive transfer below nominal at 36 of 72 ordered pairs,
-  worst 0.377; MRI with a medical prior at 0.000–0.159, 13/13 in both directions.
+  24 of them below 0.80, worst 0.295; MRI with a medical prior at 0.000–0.634, 13/13 in
+  both directions.
 - **The fix**: group-conditional (Mondrian) calibration restores nominal — CT LIDC
-  0.892–0.905 at 9 of 9 operators over 13 patient splits, MRI 0.80–0.91 — at a measured
-  cost in flagged area and FDR.
+  0.893–0.905 at 9 of 9 operators over 13 patient splits, MRI 0.891–0.898 at the seven
+  operators with enough positives — at a measured cost in flagged area and FDR.
 - **Two modalities with structurally different operators**, and the cost of the fix
   quantified rather than asserted.
 - **The circularity caution** (§3d), which is a genuine service to the field.
@@ -690,10 +724,11 @@ The second (analytical) paper now has T3.6 and T3.7 to build on.
 | Operator grid | 9 MRI · 9 CT |
 | CT **face-prior** coverage, naive, 180 → 30 views | 0.890 → **0.693** — *development only* |
 | CT **face-prior** coverage, group-conditional | 0.902–0.923 — *development only* |
-| **CT LIDC** (stamped) coverage, group-conditional | **0.892–0.905**, mean 0.897, 9 of 9 — *mean over 13 patient splits*; on the registry split alone 0.795–0.856 |
-| **CT LIDC** (stamped) naive transfer | below nominal at **36 of 72** ordered pairs, 22 below 0.80, worst **0.377** |
-| MRI + medical prior, naive | **0.000–0.159**, 13/13 both directions |
-| MRI + medical prior, group-conditional | 0.80–0.91 |
+| **CT LIDC** (stamped) coverage, group-conditional | **0.893–0.905**, mean 0.897, 9 of 9 — *mean over 13 patient splits*; on the registry split alone 0.795–0.856 |
+| **CT LIDC** (stamped) naive transfer | below nominal at **36 of 72** ordered pairs, **24** below 0.80, worst **0.295** (la 90 → sv 180); certificate reading **21.6%** caught where 90% is promised |
+| MRI + medical prior, naive | **0.000–0.634**, 13/13 both directions |
+| MRI + medical prior, group-conditional | **0.891–0.898** at 7 of 9 operators (1-D equispaced R2 has no positives, 2-D R2 too few) |
+| Score behind every row above | `s_free` + `s_disagree`; residual unweighted (D42, enforced D123) |
 | CT distance ordering, signed | **ρ = +0.976** on the **face-prior** bank — **refuted on the stamped bank** (D102): arc ratio +0.8524 beats distance −0.5046 |
 | ~~Tool 2 vs `nearest`~~ | **Withdrawn, D101** — retired baseline, face-prior bank, single bandwidth |
 | ~~Tool 2 valid interior folds, 6/7~~ | **Withdrawn, D101/D102** — face-prior bank, and the `valid` flips sort by interval width |
@@ -709,7 +744,7 @@ The second (analytical) paper now has T3.6 and T3.7 to build on.
 
 | Document | Holds |
 |---|---|
-| `problems_and_decisions.md` | Track 1's log, **D1–D122**, open questions, cross-track contracts |
+| `problems_and_decisions.md` | Track 1's log, **D1–D124**, open questions, cross-track contracts |
 | `decision_log.md` | Cross-track decisions, **D-001–D-072** |
 | `T2_problems_and_decisions.md` | Track 2's problem log, **P-01–P-45**, plus the index of every cross-track decision |
 | `T1.1`–`T1.7` | Track 1's per-task records; `T1.7_preprint_draft.md` is the narrowed paper |

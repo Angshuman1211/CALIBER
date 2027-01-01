@@ -1,0 +1,9 @@
+[pairs] bank        w12_ct_lidc_gpu-e2d9d249aab63e6b
+[pairs] stamp       reportable for coverage ONLY - detection numbers below are development values (D80, D82); coverage numbers are reportable
+[pairs] cells       9 operators, 81 ordered pairs (9 matched), 100 sample_ids
+[pairs] label       err_free > 0.0329 (q=0.75 of err_free on the design split, D-061)
+[pairs] splits      13 (the registry split and 12 probes)
+[pairs] matched     registry 0.825, across-split mean 0.898 (range 0.893-0.905)
+[pairs] transfer    registry minus across-split mean over the 72 ordered pairs: median -0.053, 72 of 72 below
+[pairs] below nominal on the across-split mean: 36 of 72 pairs; on the registry point estimate: 43; registry interval wholly below: 36
+[pairs] wrote runs\w14_requests\d42\pairs_two

@@ -1,0 +1,56 @@
+[budget] 54 pairs, 6 patients, 9 operators; rank correlation with the reference, within one image
+
+[budget] score: ceiling set by the finite reference, median 0.999, lowest pair 0.999
+ draws     mean   median  5th pct    worst  trials >= 0.95
+     2    0.983    0.983    0.970    0.961          100.0%
+     4    0.991    0.991    0.983    0.977          100.0%
+     8    0.995    0.995    0.991    0.987          100.0%
+    16    0.997    0.997    0.994    0.993          100.0%
+[budget] smallest budget whose worst trial clears 0.95: 2
+
+[budget] score_d42: ceiling set by the finite reference, median 0.999, lowest pair 0.999
+ draws     mean   median  5th pct    worst  trials >= 0.95
+     2    0.984    0.985    0.970    0.962          100.0%
+     4    0.991    0.992    0.983    0.976          100.0%
+     8    0.995    0.995    0.991    0.986          100.0%
+    16    0.997    0.997    0.994    0.992          100.0%
+[budget] smallest budget whose worst trial clears 0.95: 2
+
+[budget] s_disagree: ceiling set by the finite reference, median 0.999, lowest pair 0.997
+ draws     mean   median  5th pct    worst  trials >= 0.95
+     2    0.965    0.965    0.943    0.933           89.6%
+     4    0.983    0.984    0.970    0.954          100.0%
+     8    0.990    0.991    0.982    0.977          100.0%
+    16    0.994    0.995    0.989    0.984          100.0%
+[budget] smallest budget whose worst trial clears 0.95: 4
+
+[budget] s_dispersion: ceiling set by the finite reference, median 0.998, lowest pair 0.996
+ draws     mean   median  5th pct    worst  trials >= 0.95
+     2    0.953    0.953    0.924    0.896           55.6%
+     4    0.976    0.977    0.958    0.945           99.3%
+     8    0.986    0.987    0.975    0.972          100.0%
+    16    0.992    0.993    0.985    0.983          100.0%
+[budget] smallest budget whose worst trial clears 0.95: 8
+
+[budget] s_free: ceiling set by the finite reference, median 0.999, lowest pair 0.998
+ draws     mean   median  5th pct    worst  trials >= 0.95
+     2    0.974    0.975    0.942    0.920           90.4%
+     4    0.987    0.987    0.971    0.961          100.0%
+     8    0.994    0.994    0.985    0.979          100.0%
+    16    0.996    0.997    0.992    0.990          100.0%
+[budget] smallest budget whose worst trial clears 0.95: 4
+
+[budget] the score, by operator
+                                     mean                         min                     
+budget                                 2      4      8      16     2      4      8      16
+operator_id                                                                               
+mri.equispaced1d.R2.c0.08.s0        0.994  0.997  0.999  0.999  0.990  0.996  0.998  0.999
+mri.equispaced1d.R4.c0.08.s0        0.986  0.992  0.996  0.997  0.978  0.988  0.993  0.996
+mri.equispaced1d.R8.c0.08.s0        0.975  0.986  0.992  0.995  0.962  0.977  0.987  0.993
+mri.random1d.R2.c0.08.s0            0.991  0.996  0.998  0.999  0.986  0.993  0.997  0.998
+mri.random1d.R4.c0.08.s0            0.982  0.989  0.994  0.996  0.969  0.980  0.991  0.995
+mri.random1d.R8.c0.08.s0            0.976  0.987  0.992  0.996  0.964  0.981  0.988  0.993
+mri.variable_density2d.R2.c0.08.s0  0.975  0.987  0.993  0.996  0.961  0.980  0.991  0.995
+mri.variable_density2d.R4.c0.08.s0  0.983  0.991  0.995  0.997  0.978  0.989  0.994  0.996
+mri.variable_density2d.R8.c0.08.s0  0.984  0.992  0.996  0.998  0.980  0.990  0.993  0.996
+[budget] wrote runs/w14_requests/a8_m4raw/draw_budget.csv

@@ -1,0 +1,52 @@
+[sfrc] bank      w12_ct_lidc_gpu-e2d9d249aab63e6b
+[sfrc] label     err_free > 0.0329 (q=0.75 on the design split), applied to the patch's own err_free
+[sfrc] sFRC      patch 64, stride 64, FRC threshold 0.5, Hann on, image: posterior mean; x_ct in fractions of Nyquist
+[sfrc] scope     a consistency check between two criteria. x_ht is not tuned and there is no expert annotation, so this is not external validation (D108)
+[sfrc] recons    180 regenerated pairs; 72 reproduce the bank's s_disagree to 1e-2 at the 99th percentile; median over pairs of the median relative difference in err_free 1.8e-03
+[sfrc] recons    err_free of the regenerated image against the bank's, per-region relative difference: median over pairs 1.8e-03, worst pair's 99th percentile 4.3e-01
+[sfrc] rows      4,500 patches, 20 subjects, 9 operators; 66.4% pass the air rule
+[sfrc] label     2 of 2,646 tissue patches change label between the bank's err_free and the image's own
+[sfrc] err_free  from the bank
+
+[sfrc] x_ct against the bank, tissue patches, per operator (agreement means NEGATIVE rho: a lower cutoff with a larger error)
+operator                      n  x_ct med  no cross  pos rate          rho err_free [95%]         rho err_total [95%]         AUROC label [95%]
+limited_angle.v120.a120     294     0.920     48.6%     59.2%     +0.038 [-0.118, +0.183]     +0.032 [-0.126, +0.173]      0.475 [0.391, 0.549]
+limited_angle.v120.a150     294       inf     56.1%     31.6%     +0.219 [+0.049, +0.365]     +0.209 [+0.043, +0.354]      0.486 [0.410, 0.565]
+limited_angle.v120.a90      294     0.334     35.4%     92.5%     -0.248 [-0.433, -0.067]     -0.249 [-0.433, -0.070]      0.613 [0.440, 0.775]
+sparse_view.v120.a180       294       inf     59.9%     11.2%     +0.376 [+0.274, +0.510]     +0.362 [+0.274, +0.492]      0.379 [0.304, 0.499]
+sparse_view.v180.a180       294       inf     70.7%      5.4%     +0.207 [+0.098, +0.348]     +0.217 [+0.107, +0.356]      0.473 [0.367, 0.606]
+sparse_view.v30.a180        294     0.602     11.6%     63.9%     +0.423 [+0.190, +0.599]     +0.423 [+0.189, +0.599]      0.260 [0.163, 0.393]
+sparse_view.v45.a180        294     0.759     19.0%     49.0%     +0.437 [+0.231, +0.586]     +0.437 [+0.231, +0.586]      0.286 [0.208, 0.395]
+sparse_view.v60.a180        294     0.866     35.0%     34.4%     +0.471 [+0.320, +0.586]     +0.470 [+0.319, +0.583]      0.300 [0.219, 0.384]
+sparse_view.v90.a180        294     0.927     48.6%     16.3%     +0.443 [+0.303, +0.569]     +0.428 [+0.298, +0.551]      0.303 [0.232, 0.388]
+
+[sfrc] marked at a fixed x_ht (fraction of Nyquist), and Cohen's kappa with the label (0.317 is the authors' CT value)
+operator                    marked 0.250  kappa 0.250  marked 0.317  kappa 0.317  marked 0.500  kappa 0.500
+limited_angle.v120.a120            23.8%       -0.080         25.9%       -0.062         26.5%       -0.052
+limited_angle.v120.a150            15.0%       -0.090         16.3%       -0.039         20.1%       -0.029
+limited_angle.v120.a90             46.9%       +0.056         49.7%       +0.067         52.7%       +0.066
+sparse_view.v120.a180              10.5%       -0.052         14.3%       -0.083         16.0%       -0.094
+sparse_view.v180.a180               9.5%       -0.026          9.5%       -0.026         13.9%       -0.047
+sparse_view.v30.a180               26.2%       -0.363         29.3%       -0.354         43.5%       -0.326
+sparse_view.v45.a180               18.7%       -0.289         21.1%       -0.322         32.0%       -0.384
+sparse_view.v60.a180               16.7%       -0.238         17.3%       -0.248         25.5%       -0.318
+sparse_view.v90.a180               15.0%       -0.159         15.6%       -0.165         19.7%       -0.195
+
+[sfrc] medians over 9 operators: rho(x_ct, err_free) +0.376, rho(x_ct, err_total) +0.362, AUROC for the label 0.379
+[sfrc] rho(x_ct, err_free): interval below zero at 1 of 9 operators, above zero at 7
+[sfrc] with err_free recomputed from the image sFRC read, instead of the bank's row, rho moves by at most 0.009 at any operator
+
+[sfrc] EXPLORATORY, added after the result was read: what x_ct follows (rank correlations, tissue patches)
+operator                    content  ref std  err~content    err_free / content [95%]   pixel error / ref std [95%]    err_free | content [95%]
+limited_angle.v120.a120      +0.160   +0.539       +0.864     -0.185 [-0.317, -0.024]       -0.620 [-0.703, -0.504]     -0.201 [-0.343, -0.038]
+limited_angle.v120.a150      +0.324   +0.579       +0.827     -0.180 [-0.301, -0.041]       -0.586 [-0.686, -0.426]     -0.092 [-0.249, +0.090]
+limited_angle.v120.a90       -0.097   +0.453       +0.755     -0.298 [-0.445, -0.119]       -0.654 [-0.719, -0.550]     -0.268 [-0.467, -0.056]
+sparse_view.v120.a180        +0.503   +0.651       +0.824     -0.349 [-0.475, -0.197]       -0.569 [-0.681, -0.344]     -0.078 [-0.267, +0.135]
+sparse_view.v180.a180        +0.385   +0.565       +0.800     -0.340 [-0.439, -0.214]       -0.514 [-0.638, -0.275]     -0.183 [-0.294, -0.047]
+sparse_view.v30.a180         +0.582   +0.772       +0.872     -0.342 [-0.556, -0.086]       -0.656 [-0.721, -0.568]     -0.212 [-0.430, +0.064]
+sparse_view.v45.a180         +0.586   +0.720       +0.865     -0.335 [-0.490, -0.154]       -0.621 [-0.713, -0.481]     -0.171 [-0.375, +0.057]
+sparse_view.v60.a180         +0.597   +0.738       +0.843     -0.300 [-0.441, -0.148]       -0.608 [-0.696, -0.470]     -0.073 [-0.261, +0.111]
+sparse_view.v90.a180         +0.557   +0.693       +0.848     -0.320 [-0.435, -0.184]       -0.592 [-0.685, -0.437]     -0.066 [-0.257, +0.127]
+[sfrc] medians: x_ct with content +0.503, with the reference's contrast +0.651; err_free with content +0.843; x_ct with err_free / content -0.320, with pixel error / contrast -0.608, with err_free at fixed content -0.171
+[sfrc] interval below zero: err_free / content at 9 of 9 operators, pixel error / contrast at 9, err_free at fixed content at 3
+[sfrc] wrote runs\w14_requests\a7\sfrc_bank_patches.csv and runs\w14_requests\a7\sfrc_bank_per_operator.csv

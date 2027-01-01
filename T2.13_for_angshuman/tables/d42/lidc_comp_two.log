@@ -1,0 +1,39 @@
+[components] label: err_free > 0.0329 (q=0.75 of err_free on the design split, D-061)
+
+[components] AUROC on test patients (51 patients), combined score scaled at ct.sparse_view.v180.a180.dfull
+detector                          s_free  s_disagree  s_residual  combined (equal)  -free_content (label check)
+operator_id                                                                                                    
+ct.limited_angle.v120.a120.dfull   0.722       0.914       0.624             0.884                        0.202
+ct.limited_angle.v120.a150.dfull   0.785       0.920       0.648             0.902                        0.151
+ct.limited_angle.v120.a90.dfull    0.534       0.892       0.584             0.794                        0.383
+ct.sparse_view.v120.a180.dfull     0.778       0.902       0.751             0.874                        0.087
+ct.sparse_view.v180.a180.dfull     0.828       0.909       0.759             0.903                        0.070
+ct.sparse_view.v30.a180.dfull      0.725       0.895       0.551             0.866                        0.129
+ct.sparse_view.v45.a180.dfull      0.747       0.903       0.587             0.863                        0.118
+ct.sparse_view.v60.a180.dfull      0.767       0.908       0.622             0.867                        0.103
+ct.sparse_view.v90.a180.dfull      0.768       0.903       0.729             0.866                        0.095
+
+[components] ordering: top two, and the paired 95% interval on their gap
+   ct.limited_angle.v120.a120.dfull     s_disagree        > combined (equal)  by +0.030 [+0.018, +0.045]  separated
+   ct.limited_angle.v120.a150.dfull     s_disagree        > combined (equal)  by +0.018 [+0.002, +0.033]  separated
+   ct.limited_angle.v120.a90.dfull      s_disagree        > combined (equal)  by +0.098 [+0.080, +0.116]  separated
+   ct.sparse_view.v120.a180.dfull       s_disagree        > combined (equal)  by +0.029 [-0.002, +0.057]  tied
+   ct.sparse_view.v180.a180.dfull       s_disagree        > combined (equal)  by +0.006 [-0.022, +0.026]  tied
+   ct.sparse_view.v30.a180.dfull        s_disagree        > combined (equal)  by +0.029 [+0.011, +0.049]  separated
+   ct.sparse_view.v45.a180.dfull        s_disagree        > combined (equal)  by +0.040 [+0.018, +0.064]  separated
+   ct.sparse_view.v60.a180.dfull        s_disagree        > combined (equal)  by +0.041 [+0.014, +0.069]  separated
+   ct.sparse_view.v90.a180.dfull        s_disagree        > combined (equal)  by +0.037 [+0.006, +0.069]  separated
+
+[components] equal-weight combination against the best single component
+   ct.limited_angle.v120.a120.dfull     combined - s_disagree  -0.030 [-0.045, -0.018]
+   ct.limited_angle.v120.a150.dfull     combined - s_disagree  -0.018 [-0.033, -0.002]
+   ct.limited_angle.v120.a90.dfull      combined - s_disagree  -0.098 [-0.116, -0.080]
+   ct.sparse_view.v120.a180.dfull       combined - s_disagree  -0.029 [-0.057, +0.002]
+   ct.sparse_view.v180.a180.dfull       combined - s_disagree  -0.006 [-0.026, +0.022]
+   ct.sparse_view.v30.a180.dfull        combined - s_disagree  -0.029 [-0.049, -0.011]
+   ct.sparse_view.v45.a180.dfull        combined - s_disagree  -0.040 [-0.064, -0.018]
+   ct.sparse_view.v60.a180.dfull        combined - s_disagree  -0.041 [-0.069, -0.014]
+   ct.sparse_view.v90.a180.dfull        combined - s_disagree  -0.037 [-0.069, -0.006]
+
+[components] first place: {'s_disagree': np.int64(9)}; separated from second in 7 of 9 operators
+[components] label check, AUROC(-free_content): 0.070-0.383 (chance is 0.5)

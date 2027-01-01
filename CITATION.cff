@@ -23,14 +23,17 @@ abstract: >-
   repository measures what happens when it is not. On sparse-view and
   limited-angle CT with a chest-CT diffusion prior, a transferred conformal
   threshold falls below its nominal 0.90 coverage at 36 of 72 ordered operator
-  pairs, and in the worst pair catches 26.9 percent of hallucinated regions
-  where it promises 90 percent. Group-conditional calibration restores nominal
-  coverage at all nine operators. Four refinements that condition on how far
+  pairs, and in the worst pair catches 21.6 percent of hallucinated regions
+  where it promises 90 percent. On accelerated brain MRI the same transfer
+  covers 0.000 to 0.634, below nominal on every one of 13 patient splits.
+  Group-conditional calibration restores nominal coverage at all nine CT
+  operators. Four refinements that condition on how far
   the operator moved, rather than on which operator it is, were specified in
   advance and are each unsupported. A separate result concerns evaluation
   practice: where the generative prior does not match the anatomy, the field's
   standard protocol for validating an uncertainty map is outscored by a
-  detector that reads no posterior information at all.
+  detector that reads no posterior information at all, because that detector
+  is close to the error it is scored against.
 keywords:
   - conformal prediction
   - distribution-free uncertainty quantification

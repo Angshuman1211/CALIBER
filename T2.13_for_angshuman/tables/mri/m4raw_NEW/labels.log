@@ -1,0 +1,33 @@
+[label] three-solve cos theta (diagnostic, no gate): 0 of 486,000 regions outside [-1, 1], largest excess 0.0000
+[label] cos theta below is the two-solve channel (err_free_two_solve)
+[label] identity check on 486,000 regions: median relative residual 0.00e+00, max 9.80e-14
+[label] spearman(err_free, hypot(s_free, free_content)) = +0.5980  <- what a magnitude label inherits
+[label] absolute: err_free > 0.1842 (q=0.75 of err_free on the design split, D-061)
+[label] cos theta defined on 100.0% of regions, sd 0.2420
+[label] spearman(cos theta, s_free) = +0.6404  <- what the direction label inherits
+[label] alignment: cos theta < 0.4422 (q=0.25 of cos theta on the design split, D74) -- a direction, not a magnitude, because every magnitude label is near-determined by the score (D67)
+
+[label] per operator, direction-agnostic AUC, on split(s) ['test']
+label      operator                        npos   score  anatomy  excess  verdict
+absolute   mri.equispaced1d.R2.c0.08.s0       0                           below the 12-per-class floor (D32)
+absolute   mri.equispaced1d.R4.c0.08.s0   10175  0.9526   0.9191 +0.0335  does NOT beat anatomy
+absolute   mri.equispaced1d.R8.c0.08.s0   14019  0.9861   0.9755 +0.0105  does NOT beat anatomy
+absolute   mri.random1d.R2.c0.08.s0         663  0.9370   0.9169 +0.0201  does NOT beat anatomy
+absolute   mri.random1d.R4.c0.08.s0       12228  0.9695   0.9462 +0.0234  does NOT beat anatomy
+absolute   mri.random1d.R8.c0.08.s0       13958  0.9849   0.9729 +0.0120  does NOT beat anatomy
+absolute   mri.variable_density2d.R2.c0.08.s0     7                           below the 12-per-class floor (D32)
+absolute   mri.variable_density2d.R4.c0.08.s0  2539  0.9443   0.9834 -0.0391  does NOT beat anatomy
+absolute   mri.variable_density2d.R8.c0.08.s0  6718  0.9579   0.9823 -0.0244  does NOT beat anatomy
+alignment  mri.equispaced1d.R2.c0.08.s0       0                           below the 12-per-class floor (D32)
+alignment  mri.equispaced1d.R4.c0.08.s0    4364  0.7582   0.8127 -0.0545  does NOT beat anatomy
+alignment  mri.equispaced1d.R8.c0.08.s0   12351  0.6631   0.7043 -0.0412  does NOT beat anatomy
+alignment  mri.random1d.R2.c0.08.s0         123  0.9047   0.9369 -0.0323  does NOT beat anatomy
+alignment  mri.random1d.R4.c0.08.s0        5793  0.8024   0.8356 -0.0332  does NOT beat anatomy
+alignment  mri.random1d.R8.c0.08.s0       11346  0.6914   0.7332 -0.0418  does NOT beat anatomy
+alignment  mri.variable_density2d.R2.c0.08.s0 17773  0.7207   0.6844 +0.0363  does NOT beat anatomy
+alignment  mri.variable_density2d.R4.c0.08.s0  7137  0.5820   0.5580 +0.0240  does NOT beat anatomy
+alignment  mri.variable_density2d.R8.c0.08.s0    25  0.5764   0.5282 +0.0482  does NOT beat anatomy
+
+[label] absolute: score clears anatomy by >= 0.05 at 0 of 7 operators; score AUC ranges 0.937 to 0.986
+[label] alignment: score clears anatomy by >= 0.05 at 0 of 8 operators; score AUC ranges 0.576 to 0.905
+[label] a label the score cannot fail against is not a test. Read the excess column, per operator, and not the AUC alone.

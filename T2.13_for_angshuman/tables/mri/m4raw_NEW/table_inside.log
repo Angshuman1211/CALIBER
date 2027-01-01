@@ -1,0 +1,27 @@
+[protocol] full-image spread joined: 114,453 of 114,453 rows have it
+[protocol] bank        w14_m4raw_brats_gpu-e7371776be091a7e_by_patient
+[protocol] stamp       reportable for coverage ONLY - detection numbers below are development values (D80, D82)
+[protocol] rows        114,453 regions, 9 operators, 15 patient_ids, splits ['test']
+[protocol] spread      s_dispersion  (full-image, the literature's quantity)
+[protocol] inside      fg_coverage >= 0.5: 114,453 of 243,000 rows kept; label valued on the kept rows
+[protocol] control     s_free: ||P_N x_hat||, scale only
+[protocol] control     s_range: ||P_R x_hat||, brightness
+[protocol] label       err_total at or above its q90 within the operator (q75 beside it)
+
+operator                            rho s_dispersion        rho s_free       rho s_range  AUC90 s_dispersion        AUC90 s_free       AUC90 s_range
+mri.equispaced1d.R2.c0.08.s0                   0.576             0.179            -0.284               0.788               0.604               0.307
+mri.equispaced1d.R4.c0.08.s0                   0.700             0.525             0.103               0.855               0.778               0.621
+mri.equispaced1d.R8.c0.08.s0                   0.612             0.718             0.034               0.740               0.850               0.534
+mri.random1d.R2.c0.08.s0                       0.854             0.412             0.064               0.940               0.761               0.609
+mri.random1d.R4.c0.08.s0                       0.669             0.614             0.068               0.835               0.826               0.591
+mri.random1d.R8.c0.08.s0                       0.594             0.717             0.032               0.750               0.855               0.538
+mri.variable_density2d.R2.c0.08.s0             0.744             0.730             0.121               0.873               0.874               0.645
+mri.variable_density2d.R4.c0.08.s0             0.797             0.767             0.125               0.887               0.884               0.676
+mri.variable_density2d.R8.c0.08.s0             0.835             0.655             0.057               0.903               0.888               0.624
+
+[protocol] the control against the posterior spread, AUROC at q90 (control - spread, 95% interval over patient_ids):
+  s_free   median AUROC 0.850 against 0.855; within 0.05 of the spread or above it at 6 of 9 operators; above it with the interval clear of zero at 2, below it at 4; median difference -0.009
+  s_range  median AUROC 0.609 against 0.855; within 0.05 of the spread or above it at 0 of 9 operators; above it with the interval clear of zero at 0, below it at 9; median difference -0.234
+  cos theta, median region: +0.669 (median over operators)
+[protocol] reading     a detector with no posterior information matches the posterior spread at 6 of 9 operators: on this bank the protocol does not separate them
+[protocol] wrote runs\w14_requests\mri\m4raw_NEW\table_inside.csv

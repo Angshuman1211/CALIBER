@@ -6331,3 +6331,282 @@ explicitly decided with its reasoning attached, or absent. There is no fourth ca
 | Zhao et al. version | **standing** — recheck at submission, six revisions so far |
 | `% VERIFY:` lines | 10 → **2** |
 | Fields departing from source | **0** |
+
+---
+
+### D123 — Track 2's T2.13: the MRI images were mis-ordered for four months, and the printed score was never the ruled one. RULING: D42's weights stand (1 Jan)
+
+Two faults, one bug and one of ours, plus four answered asks. Record:
+`Documentation/T2.13_image_order_fix_and_track1_asks.md`, merged to main.
+
+#### 1. P-47 — the MRI loader (Track 2's, and they found it)
+
+`FastMRIDataset` omitted both `fftshift`/`ifftshift` from commit 8d38375 on **17 August**, so
+every MRI magnitude image came out with its four quadrants exchanged and the centre crop kept
+the edge of the field of view. Correlation against the scanner's own reconstruction: **0.011**
+median on fastMRI (199 slices) and **−0.387** on M4Raw (240), against **1.000 on every slice**
+after the fix. The old fastMRI crop retained a median **9.9%** of the correct crop's energy.
+
+**So the fastMRI banks were built mostly on background and the M4Raw banks on a head cut into
+four corners.** The sentence in their record that matters most: *"the M4Raw bank was described
+as a matched prior, and a brain prior was never shown a brain."* **CT is untouched** — those
+images come from TotalSegmentator volumes and never enter this code.
+
+**Why nothing caught it, which is the part worth keeping:** the loader's test wrote its own
+k-space *without* the shift, so test and loader agreed with each other; and every in-bank check
+— operator health, the identity, coverage — compares an image with itself and passes on any
+image whatsoever. **A self-consistent pipeline cannot detect a shared premise.** That is the
+same shape as MIRAGE's circular validation and as D119's sFRC question: the check and the thing
+checked came from one source.
+
+#### 2. P-48 — and the ruling, which is mine
+
+D42 ruled: *"the score is `s_free` + `s_disagree`. `s_residual` stays computed, stays in the
+bank, and stays out of the score."* The library default (`ScoreWeights()`) remained **equal
+thirds**, and seven analysis scripts never passed weights. **Every printed coverage number, on
+all four banks, came from a score that was one third residual.**
+
+**RULING: D42's weights are primary. The equal-thirds numbers become the robustness check** —
+the opposite of Track 2's stated default, so it needed saying.
+
+This is not a choice between two defensible scores. D42 already decided; nothing in T2.13 is new
+evidence about whether the residual belongs, only evidence that the decision never reached the
+code. Taking the other branch would mean amending a pre-registered ruling to match what the
+software did by accident, which is the inversion of the thing this project is about. Four
+further reasons, none of them tidiness:
+
+- **The residual actively corrupts one path.** Its scale is operator-dependent — twenty times
+  larger at sparse-view 180 than at sparse-view 30 — so `coverage_by_patient.py`, which takes
+  scales from the calibrating operator, reports naive coverage of **1.000** at sparse-view 180
+  where the ruled score reports **0.374**. A structurally dead component manufacturing perfect
+  coverage. (The 72-pair table freezes scales at one operator and is unaffected; quote it.)
+- **It inflates a cost we attributed to `s_free`.** §7.3 said adding `s_free` takes flagged area
+  from 0.382 to 0.476. About half of that, **0.046 of 0.094**, is the residual. Corrected to
+  0.430.
+- **Every negative gets stronger.** Safety rule 0.472 against the trivial rule's 0.347 (was
+  0.361/0.319); pairs below 0.80 rise from 22 to **24**; the worst cell is a **68**-point
+  shortfall, not 63.
+- **It is better behaved on the draw budget** (A8): worst trial 0.929 against 0.681.
+- It also resolves Track 3's internal inconsistency: `t3_5_bank_check.py` passes D42's weights
+  and `t3_6_bound_vs_measurement.py` passes none.
+
+**What the ruling costs:** the headline certificate number becomes **21.6% at limited-angle 90 →
+sparse-view 180**, a different cell from the published 26.9% at sparse-view 120. Two README
+graphics now show superseded values and are **marked pending redraw** rather than silently left
+(D118's rule).
+
+#### 3. A6 — my predicted mechanism is refuted, and the measured one is worse for the protocol
+
+I predicted detector and label share *anatomy* at `cos θ ≈ 0`, and filed A6 to test it. **It is
+wrong.** With content held fixed, `s_free`'s partial correlation with invention is **+0.980** on
+face-prior CT and **+0.932** on face-prior MRI — invention-driven, not anatomy-confounded.
+
+What they share is the invented magnitude itself: `ρ(s_free, err_free)` = **0.985** and
+**0.946**, because the invented part is about **5×** the true hidden part on CT and **1.5×** on
+MRI and nearly orthogonal to it, so §4.2's identity collapses to `err_free ≈ s_free`. **The null
+wins under a mismatched prior because it nearly *is* the error it is scored against.**
+
+That is a sharper form of the same caution and it does not involve anatomy at all. **And the
+verdict flips with the prior**: anatomy-confounded on both medical-prior banks (−0.262, −0.634),
+invention-driven on both mismatched ones. So D117's sentence that `s_free` *"anti-correlates
+with the thing it is supposed to detect"* is true **only** of the medical-prior banks and is now
+scoped.
+
+#### 4. A5 — §6.4 survives the restriction, and the defence it leaned on does not
+
+Body-restricted, the ordering survives **in both directions on CT with no operator changing
+side**, the LIDC margin shrinking −0.119 → **−0.077**. On M4Raw it holds **on the median only**:
+inside the head the null is ahead at the two hardest 1-D masks with intervals clear of zero.
+Background inflates M4Raw's levels (spread 0.932 → 0.871) in Zhao et al.'s direction at a
+fraction of their size; **CT's levels rise slightly** rather than collapsing.
+
+**The brightness defence is withdrawn.** §6.4 argued brightness was below chance (0.427, 0.371)
+and that this made a background artifact unlikely. Both were whole-image: inside the body on
+face-prior CT brightness is **0.762**, and the 0.427 came from a bank since rebuilt (0.569 on
+corrected images). **The argument against a background artifact was itself a background
+artifact.** Replaced by the measured table.
+
+#### 5. A7 and A8
+
+**A7 closes the D119 question and the sFRC negative stands.** `err_free` did come from the
+stored bank, but using each image's own value changes **2 of 2,646** labels and the median AUROC
+stays **0.379**. The provisional markers come off.
+
+**A8:** four draws pass on M4Raw (worst trial 0.977) and **fail on CT** (0.929 ruled, 0.681 as
+printed, `s_disagree` alone 0.850 and failing even at 16). Coverage is unaffected since
+calibration and deployment share the draw count, but §7 item 8's caution stays for CT and now
+names §6.4's CT margins as the first thing it touches.
+
+#### 6. What was done here
+
+README and `CITATION.cff` (both public) corrected to the ruled score and the rebuilt MRI
+numbers, with two graphics marked pending redraw. In the manuscript: the abstract, §6.1, §6.2,
+the contributions list, §4.1 (which now states the ruling, the defect and the re-read), §6.4's
+table and both of its refuted arguments, §6.5 (now a measurement, not an absence), and §7 items
+4, 5 and 8.
+
+**Still to do, and not started:** §6.4's remaining prose on the 2 × 2 reads as though all four
+banks are equally quotable, which the 17-positive-region count on M4Raw no longer supports;
+Figures 1, 2, 3 and 5 are redrawn by Track 2 and need copying in; the two README SVGs need
+redrawing; `T1.7_manuscript_method_and_analysis.md` l. 108 still contradicts §4.1; and
+`PROJECT_STATUS.md` has not been touched.
+
+| item | state |
+|---|---|
+| P-47 | Track 2's bug, found and fixed by them; CT unaffected; both MRI banks rebuilt |
+| MRI headline | 0.000–0.159 → **0.000–0.634**; 0.80–0.91 → **0.891–0.898** at 7 operators |
+| P-48 ruling | **D42's weights primary**, equal thirds as robustness check |
+| Worst certificate cell | 26.9% at la90→sv120 → **21.6% at la90→sv180** |
+| A6 | **my mechanism refuted**; `s_free` is invention-driven under a mismatched prior |
+| A5 | §6.4 holds on CT both ways; median-only on M4Raw; **brightness defence withdrawn** |
+| A7 | sFRC negative **stands**; D119 closed |
+| A8 | 4 draws pass on MRI, **fail on CT** |
+| Public docs | README + CITATION.cff corrected; 2 graphics marked pending redraw |
+| New run requested | **None** |
+
+---
+
+### D124 — Finishing T2.13: the figure set is drawn from a bank the paper does not claim on, and "structurally near-zero" was the wrong reason for a right ruling (1 Jan)
+
+**Context.** D123 closed with a list headed *"Still to do, and not started"*. This entry
+finishes it. Four of the five items came out differently from how D123 described them, and
+one of them reopens a blocker D106 had closed.
+
+#### 1. P-49 — the manuscript figures are on the wrong bank, and two of them plot a retracted claim
+
+D123 recorded the action as *"Figures 1, 2, 3 and 5 are redrawn by Track 2 and need copying
+in."* They were copied in, looked at, and **none of the five can be used**.
+
+| figure | drawn from | verdict |
+|---|---|---|
+| `fig1_coverage_by_operator` | fastMRI knee, **face prior** | unusable: the bank carries no claims (D80, D82) |
+| `fig3_coverage_vs_flag_area` | fastMRI knee, face prior | unusable: same bank |
+| `fig2_gap_vs_signed_distance` | fastMRI knee, face prior | **withdrawn**: plots the distance ordering §6.3 refutes |
+| `fig5_gap_vs_distance_two_modalities` | fastMRI + face-prior CT | **withdrawn**: same claim, both panels |
+| `fig4_ct_coverage_by_operator` | **stamped LIDC CT** | regenerate: right bank, equal-thirds score |
+
+Track 2 did exactly what was asked — they rebuilt the fastMRI bank under P-47 and redrew the
+figures that came from it. The mismatch is ours: **D106 moved every headline number to a
+stamped bank in November and nobody moved the figures.** For two months the manuscript has
+named a figure set that illustrates, among other things, the one claim the same manuscript
+retracts.
+
+**How it was caught, and the part worth keeping.** Not from the titles. `make_figures.py`
+titles MRI panels `"fastMRI knee, 44 test patients"` **by default**, and its own comment at
+l. 68 warns that a figure of another bank will go out wearing that label unless `--mri-label`
+is passed. So a title is not evidence of a bank, and reading the titles would have confirmed
+the wrong answer either way. Figure 1 was identified by a **missing cell**: on M4Raw,
+`equispaced1d R2` has no positive regions and `variable_density2d R2` is 0.000; Figure 1 plots
+the first and leaves the second blank, which is the opposite pattern. Figure 4 was identified
+by its right-hand panel reproducing T2.13 §6b's 1.000-at-sparse-view-180 reading.
+
+**A third defect, independent of both.** Figures 1, 3 and 4 are all built from
+`coverage_by_patient.py`, which **re-estimates its scales on each calibrating operator** —
+the analysis path §6b showed turning over (1.000 against 0.374). The paper quotes the 72-pair
+table, which freezes its scales. So the figures and the text were computing different things
+before any of the above.
+
+**Ruled:** the figure set is a **blocker**, §"Before submission" is reopened, and the ask
+goes to Track 2 as **A9** with part (ii) written as a *don't*. Files kept at
+`Documentation/figures/manuscript/` with a README recording all of this, so the next person
+to open them does not wire them in.
+
+#### 2. P-50 — the residual was excluded for a reason our own measurement falsifies
+
+§4.1 and `T1.7_manuscript_method_and_analysis.md` l. 108 both justified the exclusion by
+calling `s_residual` *"structurally near-zero for a solver that enforces data consistency"*.
+D123's own evidence refutes that: the residual is **live on all four banks**, removing it
+moves coverage by up to **0.29** in a transfer cell, and its scale is twenty times larger at
+sparse-view 180 than at sparse-view 30. A near-zero quantity cannot do any of that.
+
+The **ruling is unchanged and the reasons are now the true ones**: (i) it double-counts the
+admissibility gate, and (ii) its scale is operator-dependent, so freezing its standardisation
+on the calibration operator imports the operator's identity directly into a score whose whole
+purpose is to measure operator shift. Reason (ii) is *stronger* than the one it replaces —
+the residual is not harmless, it is actively the wrong quantity.
+
+**The general form, and it is the third instance this month.** D118 swept for claims a ruling
+had superseded. This is the adjacent failure: **a conclusion that survives while the argument
+for it dies.** The ruling was right, so nothing downstream broke, so nothing forced a re-read
+of why. Worth a standing check: when a measurement overturns a premise, grep for the premise,
+not only for the conclusion.
+
+#### 3. Four more stale numbers in the manuscript, found by re-running D118's sweep
+
+D123 corrected the abstract but not everything below it. The sweep found:
+
+| place | was | is |
+|---|---|---|
+| §6.1 | 22 below 0.80 | **24** |
+| §6.1 | worst pair **0.377**, la 90 → sv **120** | **0.295**, la 90 → sv **180** |
+| §6.1 and the abstract | a **63**-point shortfall beside 21.6% | **68** (90 − 21.6) |
+| §6.2 | MRI group-conditional **0.80–0.91** | **0.891–0.898** at 7 of 9 operators |
+
+The 63-against-21.6 one is the sharpest: D123 corrected the percentage and left the
+subtraction beside it, so the abstract carried two numbers that could not both be true. All
+four computed here from Track 2's own `pairs_two/pair_coverage_split_mean.csv` rather than
+quoted, and the matched range reproduces to 0.8925–0.9052 (the paper's 0.893–0.905).
+
+#### 4. §6.4: the flagged prose, plus a stale paragraph D123 missed
+
+The 17-positive caveat is narrower than D123 assumed, and stating it precisely **strengthens**
+the section. Two different labels are in play: the four-bank protocol table uses `err_total`
+at its within-operator q90, which makes ~48,600 positives on M4Raw and is unaffected; only the
+**ratio** criterion (`err_free / free_content > 1.75`) leaves 17. And the verdict rule is a
+**conjunction**, so both medical-prior rows fail on the partial correlation — computed over
+every region — and the half that 17 positives make unreliable is the half M4Raw *passes*.
+
+**Separately, the "honest limit" paragraph was stale** and T2.13 had flagged it (their l. 326).
+It still said `ρ(s_free, anatomy)` *"has not been measured"* on the face-prior banks and that
+the shared-anatomy mechanism was *"one CPU re-analysis away, and not claimed here"* — two
+paragraphs below a table reporting that quantity for all four banks, and in the same section
+as the measurement refuting the mechanism. Rewritten to record the prediction and its
+refutation, because the argument was published as plausible-and-untested and a reader who saw
+it is owed the result.
+
+**And §6.4 never stated what its banks are stamped for.** Every AUROC in the paper's one
+standalone contribution is a **development reading** under D80/D82 — the harness refuses a
+detection claim from these banks by construction — and the manuscript did not say so. Now
+stated, with the argument for why the section survives it: the claim is about the protocol's
+structure, resting on an identity exact to 9.8e-14 and on an *ordering* computed on identical
+rows, not on any detection rate being certified.
+
+#### 5. Graphics: all three README pairs redrawn, not two
+
+D123 marked two graphics pending redraw. A third pair, `coverage-failure-{light,dark}.svg` —
+the README's **lead figure** — was not marked and was also stale: worst 0.377, 22 below 0.80,
+0.892–0.905, and nine per-operator counts of which **five move** under the ruled score
+(la 150 2→3, sv 180 6→8, sv 120 8→7, sv 90 7→6, sv 30 3→2). Regenerated from the delivered
+CSV rather than patched, with the axis extended to 0.3 so the new worst cell fits on it. The
+D42 counts are also monotone in view count where the equal-thirds ones were not.
+
+All three pairs now carry the score in their own subtitle, so a graphic lifted out of the
+README cannot lose the qualifier.
+
+#### 6. Two new asks, both CPU-only
+
+**A9** (figures, above) and **A10**: §6.1's one-dimensional-family range and its 12-of-18
+interval count are still the equal-thirds reading, because §6b's table did not cover them.
+Both are marked as such **in the paper text** rather than silently carried — a mixed-weighting
+paragraph that says it is mixed is honest; one that does not is the defect this project keeps
+finding.
+
+#### 7. The circular-validation pattern, recorded as the third instance
+
+Track 2's diagnosis of why nothing caught P-47 for four months: **the loader's test wrote its
+own k-space without the shift, so the test and the loader agreed.** The test could not fail.
+That is the same shape as MIRAGE's circular validation and as the §6.4 caution this paper is
+built on — a check whose reference is produced by the thing it checks. Three instances in one
+project, in three different places (a unit test, an evaluation protocol, a detector's label),
+is no longer a coincidence; it is the project's characteristic failure and should be named as
+such in the paper's discussion rather than left as three separate anecdotes.
+
+| item | state |
+|---|---|
+| P-49 figures | **blocker**, ask A9 raised, files quarantined with a README |
+| P-50 justification | ruling unchanged, **reasons replaced**, both documents |
+| Stale numbers | 4 found and fixed, all recomputed from the delivered CSV |
+| §6.4 | 17-positive caveat scoped, stale paragraph rewritten, **stamping stated for the first time** |
+| README graphics | **3 pairs** redrawn (D123 had identified 2), all now carry the score |
+| New asks | **A9, A10** — both CPU-only |
+| New run requested | **None with a GPU** |

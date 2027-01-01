@@ -1,0 +1,1 @@
+[fg] w14_fastmri_face_gpu-4a2b756347657a4e_by_patient: 199 slices, 50,944 regions; 49.3% at least half inside the object, 30.4% wholly interior, 38.1% wholly outside; wrote runs\w14_requests\mri\fastmri_NEW\fg.parquet
